@@ -84,25 +84,36 @@ inputs:
     description: |
       Scope the run to only changed lines. One input, interpreted by value:
         - 'false' (default) — analyze the whole solution.
-        - 'true' — the lines changed by the triggering event. On pull requests,
-          the base branch against the head (merge-base..head). On pushes, the
-          merge-base of `before` and sha against sha, so a force push does not
+        - 'true' — the lines changed by the triggering event. On pull requests
+          the range follows the checked-out commit, so that its line numbers are
+          those of the files being checked: on the pull request head it is the
+          base branch against the head (merge-base..head); on a merge commit
+          whose second parent is that head (the default checkout of
+          actions/checkout) it is the merge commit against its first parent
+          (HEAD^1..HEAD). Any other checked-out commit (the base branch, as
+          `pull_request_target` checks out by default, or a newer or locally
+          changed commit), or one that cannot be read, fails the step. On
+          pushes, the merge-base of `before` and sha against sha, so a force push does not
           count the commits it dropped (needs fetch-depth: 0). When `before` is
           empty or all zeros (a new branch), or, with a warning, not in the
           checkout or without a merge-base with sha (rewritten history, or a
           shallow checkout), the pushed commit against its parent (sha~1..sha).
           If that parent is missing too (a root commit, or a depth-1 checkout)
           and on any other event type the run falls back to the whole solution
-          with a warning. In coverage mode a pull request whose merge-base is
-          not in the checkout fails the step before any test runs (use
-          fetch-depth: 0); analyze mode then diffs the base tip directly.
-        - a git ref range, e.g. 'main..HEAD' or 'origin/main..HEAD'.
+          with a warning. In coverage mode a pull request whose range is not
+          connected in the checkout fails the step before any test runs: a merge
+          commit needs fetch-depth 2 or 0, a head checkout fetch-depth 0. Analyze
+          mode works at the default fetch-depth 1 on a merge commit, and on a
+          head checkout without the merge-base diffs the base tip directly.
+        - a git ref range, e.g. 'main..HEAD' or 'origin/main..HEAD'. It has to
+          end at the checked-out commit, as line numbers are read from the files
+          in the checkout.
         - a path to a unified diff file in the repository (analyze mode only).
       In analyze mode both the reported findings and the fail-on gate apply only
       to changed lines. In coverage mode the gate applies to the changed lines
       (see `min-diff-coverage`) and whole-solution coverage is only reported.
-      Check out enough history (actions/checkout with fetch-depth: 0) for the
-      compared commits to be reachable.
+      Check out enough history (actions/checkout with fetch-depth: 0 covers
+      every case) for the compared commits to be reachable.
     required: false
     default: 'false'
   baseline:
@@ -211,8 +222,8 @@ inputs:
       `codecharter coverage`, so only the test projects reachable from the changed
       files run. The range is exactly the one passed as `--git-ref`, so it needs
       `diff: true` (or a git ref range); with `diff` off, or on an event where
-      `diff: true` finds no range, the step fails. Needs `actions/checkout` with
-      `fetch-depth: 0` so the merge base is in the checkout. A value other than
+      `diff: true` finds no range, the step fails. Needs the range in the
+      checkout, as `diff` does (`fetch-depth: 0` covers every case). A value other than
       `true` or `false` fails the step. The summary then names the selection: the
       test projects that ran and, when the CLI reports them (`coverageScope`), the
       ones it skipped, and the overall coverage is labelled as measured over that
