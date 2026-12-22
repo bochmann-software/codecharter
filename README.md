@@ -394,10 +394,13 @@ tested:
 | the pull request head (`ref: ${{ github.event.pull_request.head.sha }}`) | `merge-base..head` | `0`; with less, coverage mode fails and analyze mode diffs the base tip against the head |
 | anything else, or unreadable | none: the step fails and names both commits | |
 
-"Anything else" covers the base branch (what `pull_request_target` checks out by
-default), a head or merge commit that is newer than the one the run was started
-for, and a commit that a workflow step made on top of, or by merging into, the
-checkout before this action.
+"Anything else" covers the default branch (what `pull_request_target` checks out
+by default), the base branch, a head or merge commit that is newer than the one
+the run was started for, and a commit that a workflow step made on top of, or by
+merging into, the checkout before this action. On `pull_request_target`, do not
+take the table's second row: checking out the pull request head there runs its
+code with the workflow's secrets. Run this action on the `pull_request` event
+instead.
 
 The diff is computed on the runner, so check out enough history for the compared
 commits:

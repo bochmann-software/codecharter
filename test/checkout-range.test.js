@@ -104,6 +104,28 @@ before(() => {
   write('E.cs', ['e']);
   commit('mention', `mention\n\nparent ${sha.head}`);
 
+  // Parent lines that git does not read: after the committer. git sees a root
+  // commit in both.
+  const craft = (name, ...parents) => {
+    const object = [
+      `tree ${git(origin, 'rev-parse', `${sha.merge}^{tree}`)}`,
+      'author t <t@example.com> 0 +0000',
+      'committer t <t@example.com> 0 +0000',
+      ...parents.map((id) => `parent ${id}`),
+      '',
+      name,
+      '',
+    ].join('\n');
+    sha[name] = execFileSync('git', ['hash-object', '-t', 'commit', '-w', '--stdin'], {
+      cwd: origin,
+      encoding: 'utf8',
+      input: object,
+    }).trim();
+    git(origin, 'branch', name, sha[name]);
+  };
+  craft('lateParents', sha.base, sha.head);
+  craft('lateOption', '--upload-pack=touch injected', sha.head);
+
   git(origin, 'checkout', '-q', 'main');
   originUrl = pathToFileURL(origin).href;
 });
@@ -311,6 +333,14 @@ const foreignStart = (checkedOut, head) =>
   `pull request head ${head} nor a merge commit with that head as its second parent, so the line numbers of ` +
   'the pull request would not match the files in the checkout.';
 
+/** How the advice on a foreign checkout continues, outside `pull_request_target`. */
+const REST =
+  'out the head with `ref: ${{ github.event.pull_request.head.sha }}`. On a `closed` run after a squash or ' +
+  'rebase merge the checkout does not hold the pull request: run on `push` instead of `closed`. If an earlier ' +
+  'step committed on top of the checkout, run this action before that step, or set `diff: <base>...HEAD`, ' +
+  'where `<base>` is the base branch in the checkout (such as `origin/main` with `fetch-depth: 0`). If the ' +
+  'pull request got new commits after this run started, the run for those commits gates them.';
+
 /** Runs both modes on `dir` and asserts both fail with the one message, without diffing or fetching anything. */
 async function assertBothModesFail(dir, expected) {
   calls = [];
@@ -333,28 +363,50 @@ for (const [label, commit] of [
   ['a commit on top of the merge commit', 'onTopOfMerge'],
   ['a merge with three parents', 'octopus'],
   ['a commit whose message only mentions the head as a parent', 'mention'],
+  ['a commit with parent lines after its committer', 'lateParents'],
+  ['a commit with a git option as a late parent line', 'lateOption'],
 ]) {
   test(`foreign checkout, ${label}: both modes fail`, async () => {
     const dir = checkout(sha[commit]);
     await assertBothModesFail(
       dir,
-      `${foreignStart(sha[commit], sha.head)} What to do: keep the default checkout of actions/checkout, or check ` +
-        'out the head with `ref: ${{ github.event.pull_request.head.sha }}`. If the pull request got new commits ' +
-        'after this run started, the run for those commits gates them.'
+      `${foreignStart(sha[commit], sha.head)} What to do: keep the default checkout of actions/checkout, or check ${REST}`
     );
   });
 }
 
-test('pull_request_target with its default checkout (the base): both modes fail and say why', async () => {
+test('pull_request_target with its default checkout (the default branch): both modes fail and say why', async () => {
   pullRequest({ eventName: 'pull_request_target' });
   const dir = checkout(sha.base, 1);
   await assertBothModesFail(
     dir,
-    `${foreignStart(sha.base, sha.head)} A \`pull_request_target\` workflow checks out the base branch by default. ` +
+    `${foreignStart(sha.base, sha.head)} A \`pull_request_target\` workflow checks out the default branch by ` +
+      'default. ' +
       'What to do: run this action on the `pull_request` event. Checking out the pull request head here instead ' +
       "runs its code with this workflow's secrets."
   );
 });
+
+// git itself refuses such an object, so it is answered in place of cat-file's.
+for (const [label, parent] of [
+  ['a git option', '--upload-pack=touch injected'],
+  ['an abbreviated id', 'abc1234'],
+]) {
+  test(`${label} as a parent line directly after the tree is not taken for a parent`, async () => {
+    const dir = checkout(sha.merge);
+    const recording = exec.exec;
+    exec.exec = (cmd, args, opts) => {
+      if (!args.includes('-p')) return recording(cmd, args, opts);
+      const tree = git(dir, 'rev-parse', 'HEAD^{tree}');
+      opts.listeners.stdout(Buffer.from(`tree ${tree}\nparent ${parent}\nparent ${sha.head}\nauthor t\n`));
+      return 0;
+    };
+    await assertBothModesFail(
+      dir,
+      `${foreignStart(sha.merge, sha.head)} What to do: keep the default checkout of actions/checkout, or check ${REST}`
+    );
+  });
+}
 
 test('a payload without a head sha never matches a checkout', async () => {
   github.context.payload = { pull_request: { number: 1, base: { sha: sha.base } } };

@@ -76,7 +76,7 @@ the latest release in its line.
   such a change were judged at the wrong place. The range now follows the
   checked-out commit: `HEAD^1..HEAD` on a merge commit whose second parent is
   the head, `merge-base..head` on the head itself. CLI 1.9.0 refuses the old
-  range for coverage.
+  range for coverage only when both sides changed the same file.
 - The file links of the comment, the job summary and the check run text point
   at the checked-out commit, which the line numbers belong to, instead of the
   pull request head. On the default checkout a link missed its line when the
@@ -84,7 +84,7 @@ the latest release in its line.
   commit that only exists on the runner gives a link GitHub cannot resolve.
 - **Behaviour change:** with `diff: true` on a pull request, the step now fails
   when the checked-out commit is neither of those, or cannot be read. This
-  includes `pull_request_target` with its default checkout (the base branch), a
+  includes `pull_request_target` with its default checkout (the default branch), a
   checkout of a newer head than the run was started for, a commit made on top of
   the checkout by an earlier step, and a `closed` run after a squash or rebase
   merge. These runs compared line numbers with files they did not belong to.

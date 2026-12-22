@@ -70439,10 +70439,10 @@ async function reportShas(workspace) {
   return { headSha, linkSha: await checkedOutCommit(workspace) || headSha };
 }
 var ZERO_SHA = /^0+$/;
+var OBJECT_ID = "(?:[0-9a-f]{40}|[0-9a-f]{64})";
+var PARENT_LINE = new RegExp(`(?<=^tree ${OBJECT_ID}\\n(?:parent ${OBJECT_ID}\\n)*)parent (${OBJECT_ID})\\n`, "g");
 function commitParents(commit) {
-  const lines = commit.split(/\r?\n/);
-  const end = lines.indexOf("");
-  return lines.slice(0, end === -1 ? lines.length : end).filter((line) => line.startsWith("parent ")).map((line) => line.slice("parent ".length).trim());
+  return Array.from(commit.matchAll(PARENT_LINE), (match2) => match2[1]);
 }
 function unreadableCheckoutMessage(workspace, prHead) {
   return `Cannot tell which lines this pull request changed: the checked-out commit (HEAD) in ${workspace} cannot be read, so it cannot be compared with the pull request head ${prHead}. What to do: run actions/checkout into the workspace before this action.`;
@@ -70450,9 +70450,9 @@ function unreadableCheckoutMessage(workspace, prHead) {
 function foreignCheckoutMessage(checkedOut, prHead) {
   const message = `Cannot tell which lines this pull request changed: the checked-out commit ${checkedOut} is neither the pull request head ${prHead} nor a merge commit with that head as its second parent, so the line numbers of the pull request would not match the files in the checkout.`;
   if (github.context.eventName === "pull_request_target") {
-    return `${message} A \`pull_request_target\` workflow checks out the base branch by default. What to do: run this action on the \`pull_request\` event. Checking out the pull request head here instead runs its code with this workflow's secrets.`;
+    return `${message} A \`pull_request_target\` workflow checks out the default branch by default. What to do: run this action on the \`pull_request\` event. Checking out the pull request head here instead runs its code with this workflow's secrets.`;
   }
-  return `${message} What to do: keep the default checkout of actions/checkout, or check out the head with \`ref: \${{ github.event.pull_request.head.sha }}\`. If the pull request got new commits after this run started, the run for those commits gates them.`;
+  return `${message} What to do: keep the default checkout of actions/checkout, or check out the head with \`ref: \${{ github.event.pull_request.head.sha }}\`. On a \`closed\` run after a squash or rebase merge the checkout does not hold the pull request: run on \`push\` instead of \`closed\`. If an earlier step committed on top of the checkout, run this action before that step, or set \`diff: <base>...HEAD\`, where \`<base>\` is the base branch in the checkout (such as \`origin/main\` with \`fetch-depth: 0\`). If the pull request got new commits after this run started, the run for those commits gates them.`;
 }
 async function resolveMergeCommitRange(workspace, checkedOut, prHead) {
   const commit = await gitCapture(["-C", workspace, "cat-file", "-p", checkedOut]);
@@ -70463,7 +70463,7 @@ async function resolveMergeCommitRange(workspace, checkedOut, prHead) {
   }
   const range2 = { base: parents[0], head: checkedOut, mergeCommit: true };
   const mb = await gitCapture(["-C", workspace, "merge-base", range2.base, checkedOut]);
-  if (mb.code === 0 && mb.out === range2.base) return range2;
+  if (mb.code === 0) return range2;
   const present = await gitCapture(["-C", workspace, "cat-file", "-e", `${range2.base}^{commit}`]);
   if (present.code !== 0) await fetchBestEffort(workspace, range2.base);
   return { ...range2, unconnected: true };

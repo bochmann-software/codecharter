@@ -90,11 +90,12 @@ inputs:
           base branch against the head (merge-base..head); on a merge commit
           whose second parent is that head (the default checkout of
           actions/checkout) it is the merge commit against its first parent
-          (HEAD^1..HEAD). Any other checked-out commit (the base branch, as
-          `pull_request_target` checks out by default, or a newer or locally
-          changed commit), or one that cannot be read, fails the step. On
-          pushes, the merge-base of `before` and sha against sha, so a force push does not
-          count the commits it dropped (needs fetch-depth: 0). When `before` is
+          (HEAD^1..HEAD). Any other checked-out commit (the default branch, as
+          `pull_request_target` checks out by default, the base branch, or a
+          newer or locally changed commit), or one that cannot be read, fails
+          the step. On pushes, the merge-base of `before` and sha against sha,
+          so a force push does not count the commits it dropped (needs
+          fetch-depth: 0). When `before` is
           empty or all zeros (a new branch), or, with a warning, not in the
           checkout or without a merge-base with sha (rewritten history, or a
           shallow checkout), the pushed commit against its parent (sha~1..sha).

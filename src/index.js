@@ -506,14 +506,19 @@ async function reportShas(workspace) {
 /** `before` of a push that has no previous tip: a new branch, or a missing value. */
 const ZERO_SHA = /^0+$/;
 
-/** The parent ids of a commit object as `git cat-file -p` prints it: the `parent` lines of its header. */
+/** A full object id as a commit object writes it: SHA-1 or SHA-256. */
+const OBJECT_ID = '(?:[0-9a-f]{40}|[0-9a-f]{64})';
+
+/**
+ * A parent line as git reads it: a full id, directly after the `tree` line or
+ * another such line. git takes no `parent` line from anywhere else, and only an
+ * id may reach the git commands that use it.
+ */
+const PARENT_LINE = new RegExp(`(?<=^tree ${OBJECT_ID}\\n(?:parent ${OBJECT_ID}\\n)*)parent (${OBJECT_ID})\\n`, 'g');
+
+/** The parent ids of a commit object as `git cat-file -p` prints it. */
 function commitParents(commit) {
-  const lines = commit.split(/\r?\n/);
-  const end = lines.indexOf('');
-  return lines
-    .slice(0, end === -1 ? lines.length : end)
-    .filter((line) => line.startsWith('parent '))
-    .map((line) => line.slice('parent '.length).trim());
+  return Array.from(commit.matchAll(PARENT_LINE), (match) => match[1]);
 }
 
 /** Why a pull request has no range when the checked-out commit cannot be read. */
@@ -537,15 +542,18 @@ function foreignCheckoutMessage(checkedOut, prHead) {
     'the pull request would not match the files in the checkout.';
   if (github.context.eventName === 'pull_request_target') {
     return (
-      `${message} A \`pull_request_target\` workflow checks out the base branch by default. What to do: run ` +
+      `${message} A \`pull_request_target\` workflow checks out the default branch by default. What to do: run ` +
       'this action on the `pull_request` event. Checking out the pull request head here instead runs its code ' +
       "with this workflow's secrets."
     );
   }
   return (
     `${message} What to do: keep the default checkout of actions/checkout, or check out the head with ` +
-    '`ref: ${{ github.event.pull_request.head.sha }}`. If the pull request got new commits after this run ' +
-    'started, the run for those commits gates them.'
+    '`ref: ${{ github.event.pull_request.head.sha }}`. On a `closed` run after a squash or rebase merge the ' +
+    'checkout does not hold the pull request: run on `push` instead of `closed`. If an earlier step committed on ' +
+    'top of the checkout, run this action before that step, or set `diff: <base>...HEAD`, where `<base>` is the ' +
+    'base branch in the checkout (such as `origin/main` with `fetch-depth: 0`). If the pull request got new ' +
+    'commits after this run started, the run for those commits gates them.'
   );
 }
 
@@ -567,7 +575,8 @@ async function resolveMergeCommitRange(workspace, checkedOut, prHead) {
   // merge-base honors the shallow boundary, as the CLI's own diff will: a first
   // parent that is merely present (fetched on its own) does not connect.
   const mb = await gitCapture(['-C', workspace, 'merge-base', range.base, checkedOut]);
-  if (mb.code === 0 && mb.out === range.base) return range;
+  // A first parent that connects is the merge base itself.
+  if (mb.code === 0) return range;
   // Analyze mode only needs the first parent's tree. A commit that is already
   // there is left alone, as a --depth=1 fetch would cut off its history.
   const present = await gitCapture(['-C', workspace, 'cat-file', '-e', `${range.base}^{commit}`]);
