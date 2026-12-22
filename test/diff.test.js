@@ -135,6 +135,10 @@ test('resolveDiffArgs: "true" on a PR uses the merge-base when reachable', async
   const seen = [];
   exec.exec = async (cmd, args, opts) => {
     seen.push(args.join(' '));
+    if (args.includes('HEAD^{commit}')) {
+      opts.listeners.stdout(Buffer.from('HEADSHA\n'));
+      return 0;
+    }
     if (args.includes('merge-base')) {
       opts.listeners.stdout(Buffer.from('MERGEBASE\n'));
       return 0;
@@ -158,6 +162,10 @@ test('resolveDiffArgs: "true" on a PR falls back to the base tip when merge-base
   };
   let diffCall;
   exec.exec = async (cmd, args, opts) => {
+    if (args.includes('HEAD^{commit}')) {
+      opts.listeners.stdout(Buffer.from('HEADSHA\n'));
+      return 0;
+    }
     if (args.includes('merge-base')) return 1; // unreachable in a shallow clone
     if (args.includes('diff')) {
       diffCall = args.join(' ');
@@ -178,8 +186,8 @@ test('resolveDiffArgs: "true" on a PR falls back to the base tip when merge-base
 
 // Records every git call and answers them like a checkout with history: the
 // merge-base of anything is MERGEBASE, PUSHSHA~1 resolves to PARENTSHA, the
-// checkout is shallow, and `before` is a commit in it, unless the test says
-// otherwise.
+// checkout is shallow, stands on the pull request head HEADSHA, and `before` is a
+// commit in it, unless the test says otherwise.
 function recordGit({ parent = 'PARENTSHA', mergeBase = 'MERGEBASE', reachable = true, shallow = true } = {}) {
   const calls = [];
   exec.exec = async (cmd, args, opts) => {
@@ -187,6 +195,10 @@ function recordGit({ parent = 'PARENTSHA', mergeBase = 'MERGEBASE', reachable = 
     if (args.includes('cat-file')) return reachable ? 0 : 128;
     if (args.includes('--is-shallow-repository')) {
       opts.listeners.stdout(Buffer.from(`${shallow}\n`));
+      return 0;
+    }
+    if (args.includes('HEAD^{commit}')) {
+      opts.listeners.stdout(Buffer.from('HEADSHA\n'));
       return 0;
     }
     if (args.includes('rev-parse')) {
@@ -276,7 +288,7 @@ test('resolveDiffArgs: "true" on a PR fetches the base with --depth=1 only in a 
   github.context.payload = { pull_request: { base: { sha: 'BASESHA' }, head: { sha: 'HEADSHA' } } };
   let calls = recordGit({ shallow: true });
   await resolveDiffArgs('true', workspace, tmp);
-  assert.deepEqual(calls.slice(0, 3), [
+  assert.deepEqual(calls.slice(1, 4), [
     ['git', '-C', workspace, 'rev-parse', '--is-shallow-repository'],
     ['git', '-C', workspace, 'fetch', '--no-tags', '--depth=1', 'origin', 'BASESHA'],
     ['git', '-C', workspace, 'merge-base', 'BASESHA', 'HEADSHA'],
@@ -284,7 +296,7 @@ test('resolveDiffArgs: "true" on a PR fetches the base with --depth=1 only in a 
 
   calls = recordGit({ shallow: false });
   await resolveDiffArgs('true', workspace, tmp);
-  assert.deepEqual(calls.slice(0, 3), [
+  assert.deepEqual(calls.slice(1, 4), [
     ['git', '-C', workspace, 'rev-parse', '--is-shallow-repository'],
     ['git', '-C', workspace, 'fetch', '--no-tags', 'origin', 'BASESHA'],
     ['git', '-C', workspace, 'merge-base', 'BASESHA', 'HEADSHA'],
@@ -298,7 +310,7 @@ test('resolveDiffArgs: an unknown shallowness fetches without --depth', async ()
   exec.exec = async (cmd, args, opts) =>
     args.includes('--is-shallow-repository') ? (calls.push(args), 129) : real(cmd, args, opts);
   await resolveDiffArgs('true', workspace, tmp);
-  assert.deepEqual(calls[1], ['git', '-C', workspace, 'fetch', '--no-tags', 'origin', 'BASESHA']);
+  assert.deepEqual(calls[2], ['git', '-C', workspace, 'fetch', '--no-tags', 'origin', 'BASESHA']);
 });
 
 test('resolveDiffArgs: "true" on a push with the all-zero before diffs the commit against its parent', async () => {
@@ -351,7 +363,7 @@ test('resolveEventRange: a pull request wins over the push fields', async () => 
   };
   const calls = recordGit();
   assert.deepEqual(await resolveEventRange(workspace), { base: 'MERGEBASE', head: 'HEADSHA' });
-  assert.deepEqual(calls[2], ['git', '-C', workspace, 'merge-base', 'BASESHA', 'HEADSHA']);
+  assert.deepEqual(calls[3], ['git', '-C', workspace, 'merge-base', 'BASESHA', 'HEADSHA']);
 });
 
 test('resolveEventRange: names an unknown event when the context has none', async () => {

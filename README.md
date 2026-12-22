@@ -70,7 +70,7 @@ jobs:
 | `coverage-root` | no | `''` (repo root) | Coverage mode only. Directory tree searched for test projects |
 | `min-coverage` | no | `''` (repo config) | Coverage mode only. Minimum required line coverage (0-100), e.g. `99.5`. Overrides `coverage.minimum-percent` from `.codecharter/config.yml` for this run |
 | `min-diff-coverage` | no | `''` (effective `min-coverage`) | Coverage mode only. Minimum required coverage of the changed lines (0-100), e.g. `100`. Needs `diff`; the changed-lines gate then decides the result and whole-solution coverage is only reported (see below) |
-| `affected-by` | no | `false` | Coverage mode only. Also pass `--affected-by <range>` so only the test projects reachable from the changed files run. Uses exactly the range passed as `--git-ref`, so it needs `diff`; the step fails when `diff` is off or resolves no range, and on a value other than `true`/`false`. See [Testing only the affected projects](#testing-only-the-affected-projects). Needs `actions/checkout` with `fetch-depth: 0`. Requires CLI 1.9.0+ for the double gate (the affected selection and the changed lines both decide the run, read from the report's `gates` section); older CLIs still run, but the action then reads the verdict from the exit code. The action does not check the CLI version, because it only knows it for exact pins or a resolved manifest, so pin `version` accordingly |
+| `affected-by` | no | `false` | Coverage mode only. Also pass `--affected-by <range>` so only the test projects reachable from the changed files run. Uses exactly the range passed as `--git-ref`, so it needs `diff`; the step fails when `diff` is off or resolves no range, and on a value other than `true`/`false`. See [Testing only the affected projects](#testing-only-the-affected-projects). Needs the range in the checkout, as `diff` does (`fetch-depth: 0` covers every case). Requires CLI 1.9.0+ for the double gate (the affected selection and the changed lines both decide the run, read from the report's `gates` section); older CLIs still run, but the action then reads the verdict from the exit code. The action does not check the CLI version, because it only knows it for exact pins or a resolved manifest, so pin `version` accordingly |
 | `fail-on-unmeasured-projects` | no | `false` | Coverage mode only. Pass `--fail-on-unmeasured-projects`: changed production projects that no test project references fail the gate. Needs `diff`, same validation as `affected-by`, including the `true`/`false` check. Requires CLI 1.8.0+; the action does not check the CLI version, so an older CLI fails with its own unknown-option error |
 | `skip-tests` | no | `false` | Coverage mode only. Analyze the coverage files already present under the results root instead of running the tests |
 | `results-root` | no | `''` (CLI default) | Coverage mode only. Directory for test and coverage artifacts |
@@ -162,10 +162,11 @@ lines. `diff` takes `true` or a git ref range here; a diff file is rejected,
 because the CLI computes the changed lines of a range itself. On a push,
 `diff: true` gates the pushed commits; on other events (`workflow_dispatch`,
 `schedule`, ...) it warns and the whole-solution gate runs as without `diff`.
-On a pull request the gate needs the merge-base of base and head in the
-checkout; without it (a shallow checkout) the step fails before any test runs
-and asks for `fetch-depth: 0`, rather than running the tests into a range the
-CLI cannot resolve.
+On a pull request the gate needs the history between the two compared commits
+(see [Diff mode](#diff-mode-changed-lines-only)): `fetch-depth: 2` or `0` on the
+default merge commit checkout, `fetch-depth: 0` on a head checkout. Without it
+the step fails before any test runs and says which depth it needs, rather than
+running the tests into a range the CLI cannot resolve.
 `fail-on-threshold: false` reports a missed changed-lines minimum without
 failing, exactly as it does for the whole-solution minimum. The `badge` payload
 keeps reporting whole-solution coverage. Requires a CLI with changed-line
@@ -379,9 +380,27 @@ changed-lines gate described above.) The single value is interpreted by content:
 | `diff` value | Behavior |
 |---|---|
 | `false` (default) | Analyze the whole solution. |
-| `true` | On pull requests, diff against the base branch (`merge-base..head`). On pushes, diff from the merge-base of `before` and the pushed commit, so a force push does not count the commits it dropped (this needs `fetch-depth: 0`). A push that creates a branch (`before` empty or all zeros) diffs the pushed commit against its parent; so does, with a warning, a push whose `before` is not in the checkout or has no merge-base with it (rewritten history, or a shallow checkout, where a multi-commit push is then scoped to its last commit). If the parent is missing too (a root commit, or a depth-1 checkout), and on every other event type, the whole solution is analyzed, with a warning that says why. On a pull request whose merge-base is not in the checkout, analyze mode diffs the base tip directly, while coverage mode fails the step (see above). |
-| a git ref range, e.g. `main..HEAD` | Diff that range. |
+| `true` | On pull requests, the lines the pull request changed, numbered like the files in the checkout (see below). On pushes, diff from the merge-base of `before` and the pushed commit, so a force push does not count the commits it dropped (this needs `fetch-depth: 0`). A push that creates a branch (`before` empty or all zeros) diffs the pushed commit against its parent; so does, with a warning, a push whose `before` is not in the checkout or has no merge-base with it (rewritten history, or a shallow checkout, where a multi-commit push is then scoped to its last commit). If the parent is missing too (a root commit, or a depth-1 checkout), and on every other event type, the whole solution is analyzed, with a warning that says why. |
+| a git ref range, e.g. `main..HEAD` | Diff that range. It has to end at the checked-out commit, as line numbers are read from the files in the checkout. |
 | a path to a unified diff file | Use that diff as-is. |
+
+On a pull request the range of `diff: true` follows the checked-out commit,
+because its line numbers have to be those of the files being analysed and
+tested:
+
+| Checked-out commit | Range | `fetch-depth` |
+|---|---|---|
+| a merge commit whose second parent is the pull request head (the default of `actions/checkout`) | `HEAD^1..HEAD` | analyze: any (at `1` the first parent is fetched); coverage: `2` or `0` |
+| the pull request head (`ref: ${{ github.event.pull_request.head.sha }}`) | `merge-base..head` | `0`; with less, coverage mode fails and analyze mode diffs the base tip against the head |
+| anything else, or unreadable | none: the step fails and names both commits | |
+
+"Anything else" covers the default branch (what `pull_request_target` checks out
+by default), the base branch, a head or merge commit that is newer than the one
+the run was started for, and a commit that a workflow step made on top of, or by
+merging into, the checkout before this action. On `pull_request_target`, do not
+take the table's second row: checking out the pull request head there runs its
+code with the workflow's secrets. Run this action on the `pull_request` event
+instead.
 
 The diff is computed on the runner, so check out enough history for the compared
 commits:

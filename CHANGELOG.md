@@ -67,6 +67,31 @@ the latest release in its line.
   fails the step before the CLI download instead of silently counting as
   `false`.
 
+### Fixed
+
+- `diff: true` on a pull request, both modes: with the default checkout of
+  `actions/checkout` (the merge commit) the range was `merge-base..head`, so the
+  line numbers came from the pull request head while the analysed and tested
+  files also held what the base branch had changed since. Changed lines below
+  such a change were judged at the wrong place. The range now follows the
+  checked-out commit: `HEAD^1..HEAD` on a merge commit whose second parent is
+  the head, `merge-base..head` on the head itself. CLI 1.9.0 refuses the old
+  range for coverage only when both sides changed the same file.
+- The file links of the comment, the job summary and the check run text point
+  at the checked-out commit, which the line numbers belong to, instead of the
+  pull request head. On the default checkout a link missed its line when the
+  base branch had moved it. The check run stays on the pull request head. A
+  commit that only exists on the runner gives a link GitHub cannot resolve.
+- **Behaviour change:** with `diff: true` on a pull request, the step now fails
+  when the checked-out commit is neither of those, or cannot be read. This
+  includes `pull_request_target` with its default checkout (the default branch), a
+  checkout of a newer head than the run was started for, a commit made on top of
+  the checkout by an earlier step, and a `closed` run after a squash or rebase
+  merge. These runs compared line numbers with files they did not belong to.
+- Coverage mode on a merge commit needs `fetch-depth: 2` (or `0`) and fails
+  before any test runs without it. Analyze mode works at the default
+  `fetch-depth: 1`: it fetches the first parent and diffs it against `HEAD`.
+
 ## [1.12.0] - 2026-11-19
 
 ### Added
