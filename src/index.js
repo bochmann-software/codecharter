@@ -482,11 +482,105 @@ async function gitCapture(args) {
 /** `before` of a push that has no previous tip: a new branch, or a missing value. */
 const ZERO_SHA = /^0+$/;
 
+/** The parent ids of a commit object as `git cat-file -p` prints it: the `parent` lines of its header. */
+function commitParents(commit) {
+  const lines = commit.split(/\r?\n/);
+  const end = lines.indexOf('');
+  return lines
+    .slice(0, end === -1 ? lines.length : end)
+    .filter((line) => line.startsWith('parent '))
+    .map((line) => line.slice('parent '.length).trim());
+}
+
+/** Why a pull request has no range when the checked-out commit cannot be read. */
+function unreadableCheckoutMessage(workspace, prHead) {
+  return (
+    'Cannot tell which lines this pull request changed: the checked-out commit (HEAD) in ' +
+    `${workspace} cannot be read, so it cannot be compared with the pull request head ${prHead}. ` +
+    'What to do: run actions/checkout into the workspace before this action.'
+  );
+}
+
+/**
+ * Why a pull request has no range when the checkout is neither its head nor a
+ * merge of its head: the files on disk are not the ones the pull request's line
+ * numbers belong to.
+ */
+function foreignCheckoutMessage(checkedOut, prHead) {
+  const message =
+    `Cannot tell which lines this pull request changed: the checked-out commit ${checkedOut} is neither the ` +
+    `pull request head ${prHead} nor a merge commit with that head as its second parent, so the line numbers of ` +
+    'the pull request would not match the files in the checkout.';
+  if (github.context.eventName === 'pull_request_target') {
+    return (
+      `${message} A \`pull_request_target\` workflow checks out the base branch by default. What to do: run ` +
+      'this action on the `pull_request` event. Checking out the pull request head here instead runs its code ' +
+      "with this workflow's secrets."
+    );
+  }
+  return (
+    `${message} What to do: keep the default checkout of actions/checkout, or check out the head with ` +
+    '`ref: ${{ github.event.pull_request.head.sha }}`. If the pull request got new commits after this run ' +
+    'started, the run for those commits gates them.'
+  );
+}
+
+/**
+ * The range of a pull request whose checkout is not its head. The only other
+ * checkout with usable line numbers is a merge of that head (the default of
+ * actions/checkout on `pull_request`): what it changes against its first parent
+ * is the pull request, numbered like the files on disk. The parents come from
+ * the commit object, which lists them in a shallow checkout too.
+ */
+async function resolveMergeCommitRange(workspace, checkedOut, prHead) {
+  const commit = await gitCapture(['-C', workspace, 'cat-file', '-p', checkedOut]);
+  if (commit.code !== 0) return { failed: unreadableCheckoutMessage(workspace, prHead) };
+  const parents = commitParents(commit.out);
+  if (parents.length !== 2 || parents[1] !== prHead) {
+    return { failed: foreignCheckoutMessage(checkedOut, prHead) };
+  }
+  const range = { base: parents[0], head: checkedOut, mergeCommit: true };
+  // merge-base honors the shallow boundary, as the CLI's own diff will: a first
+  // parent that is merely present (fetched on its own) does not connect.
+  const mb = await gitCapture(['-C', workspace, 'merge-base', range.base, checkedOut]);
+  if (mb.code === 0 && mb.out === range.base) return range;
+  // Analyze mode only needs the first parent's tree. A commit that is already
+  // there is left alone, as a --depth=1 fetch would cut off its history.
+  const present = await gitCapture(['-C', workspace, 'cat-file', '-e', `${range.base}^{commit}`]);
+  if (present.code !== 0) await fetchBestEffort(workspace, range.base);
+  return { ...range, unconnected: true };
+}
+
+/**
+ * The range of a pull request, chosen by what is checked out, so that its line
+ * numbers are those of the files in the checkout: merge-base..head on the head
+ * itself, first parent..HEAD on a merge commit of the head. Any other checkout,
+ * or one that cannot be read, is `{ failed }` with the reason.
+ */
+async function resolvePullRequestRange(workspace, pr) {
+  const base = pr.base?.sha;
+  const head = pr.head?.sha;
+  const checkedOut = await gitCapture(['-C', workspace, 'rev-parse', '--verify', '--quiet', 'HEAD^{commit}']);
+  if (checkedOut.code !== 0 || !checkedOut.out) return { failed: unreadableCheckoutMessage(workspace, head) };
+  if (checkedOut.out !== head) return resolveMergeCommitRange(workspace, checkedOut.out, head);
+
+  await fetchBestEffort(workspace, base);
+  const mb = await gitCapture(['-C', workspace, 'merge-base', base, head]);
+  if (mb.code === 0 && mb.out) return { base: mb.out, head };
+  // Analyze mode diffs the base tip directly; `unconnected` lets coverage mode
+  // refuse a range the CLI cannot resolve.
+  return { base, head, unconnected: true };
+}
+
 /**
  * Determines the commits `diff: true` compares for the triggering event. This is
  * the single place both modes take their base and head from:
- *   - pull_request: the PR's base and head, with the base replaced by their
- *     merge-base when it is reachable (GitHub's "Files changed").
+ *   - pull_request (any event with a pull request): depends on the checked-out
+ *     commit, see resolvePullRequestRange. On the pull request head it is the
+ *     PR's base and head, with the base replaced by their merge-base when it is
+ *     reachable (GitHub's "Files changed"); on a merge commit of that head it is
+ *     the first parent and the merge commit; otherwise there is no range and the
+ *     step fails.
  *   - push: the merge-base of `before` and the pushed sha, against the sha. On a
  *     fast-forward push that merge-base is `before` itself; after a force push it
  *     is the common ancestor, so the dropped commits are not counted as changes.
@@ -499,25 +593,17 @@ const ZERO_SHA = /^0+$/;
  * A push range therefore always starts at an ancestor of the head, which is
  * exactly what the CLI makes of a two-dot range (it diffs from the merge-base),
  * so analyze mode (which diffs on the runner) and coverage mode (which hands the
- * CLI the range) gate the same lines. One exception remains on pull requests:
- * when their merge-base is not reachable, the base tip is used as is and the
- * result is marked `unconnected`: analyze mode diffs the tips directly, while
- * coverage mode fails up front because the CLI cannot resolve that range.
- * Returns `{ base, head }`, or `{ skipped }` with the reason no range exists
- * (the caller warns and falls back to the whole solution).
+ * CLI the range) gate the same lines. A pull request range whose base is not
+ * connected to its head in the checkout (a shallow one) is marked
+ * `unconnected`: analyze mode diffs the two commits directly, while coverage
+ * mode fails up front because the CLI cannot resolve that range.
+ * Returns `{ base, head }`, `{ skipped }` with the reason no range exists (the
+ * caller warns and falls back to the whole solution), or `{ failed }` with the
+ * reason a pull request's range cannot be trusted (the caller fails the step).
  */
 async function resolveEventRange(workspace) {
   const pr = github.context.payload.pull_request;
-  if (pr) {
-    const base = pr.base?.sha;
-    const head = pr.head?.sha;
-    await fetchBestEffort(workspace, base);
-    const mb = await gitCapture(['-C', workspace, 'merge-base', base, head]);
-    if (mb.code === 0 && mb.out) return { base: mb.out, head };
-    // Analyze mode diffs the base tip directly; `unconnected` lets coverage mode
-    // refuse a range the CLI cannot resolve.
-    return { base, head, unconnected: true };
-  }
+  if (pr) return resolvePullRequestRange(workspace, pr);
   if (github.context.eventName !== 'push') {
     return {
       skipped: `only pull_request and push events have changed lines to compare, and this is a \`${
@@ -607,6 +693,10 @@ async function resolveDiffArgs(diffInput, workspace, tmp) {
   // file literally named "true"/"false" cannot hijack the mode.
   if (lower === 'true') {
     const range = await resolveEventRange(workspace);
+    if (range.failed) {
+      core.setFailed(range.failed);
+      return null;
+    }
     if (range.skipped) {
       core.warning(`\`diff: true\` did not scope this run: ${range.skipped}. Analyzing the whole solution.`);
       return [];
@@ -752,11 +842,28 @@ function rangeFlagsNeedDiffMessage(flags) {
   );
 }
 
+/** Why coverage mode cannot gate a pull request range whose two commits are not connected in the checkout. */
+function unconnectedRangeMessage({ base, head, mergeCommit }) {
+  if (mergeCommit) {
+    return (
+      `Cannot gate the pull request's changed lines: the checkout holds the merge commit ${head} without the ` +
+      `history back to its first parent ${base}. Coverage diff mode needs it. What to do: check out with ` +
+      '`fetch-depth: 2` (or `fetch-depth: 0`) on actions/checkout.'
+    );
+  }
+  return (
+    `Cannot gate the pull request's changed lines: the merge base between base ${base} and head ${head} ` +
+    'is not in the checkout. Coverage diff mode needs it. What to do: check out with `fetch-depth: 0` on ' +
+    'actions/checkout.'
+  );
+}
+
 /**
  * Resolves a validated coverage-mode `diff` input into the ref range the CLI
  * gates (`--git-ref`), or null after failing the step for a pull request whose
- * merge-base is not in the checkout (the CLI diffs from the merge-base and
- * would only end in a usage error after the whole test run):
+ * range cannot be trusted (see resolvePullRequestRange) or is not connected in
+ * the checkout (the CLI diffs from the merge-base and would only end in a usage
+ * error after the whole test run):
  *   - '' / 'false'        -> no diff gate: `{ gitRef: null, skipped: false }`.
  *   - 'true'              -> `<base>..<head>` from resolveEventRange; on an event
  *                            without a range it warns and returns
@@ -770,16 +877,16 @@ async function resolveCoverageGitRef(diffInput, workspace) {
   if (lower !== 'true') return { gitRef: value, skipped: false };
 
   const range = await resolveEventRange(workspace);
+  if (range.failed) {
+    core.setFailed(range.failed);
+    return null;
+  }
   if (range.skipped) {
     core.warning(`\`diff: true\` did not scope this run: ${range.skipped}. Gating whole-solution coverage instead.`);
     return { gitRef: null, skipped: true };
   }
   if (range.unconnected) {
-    core.setFailed(
-      `Cannot gate the pull request's changed lines: the merge base between base ${range.base} and head ` +
-        `${range.head} is not in the checkout. Coverage diff mode needs it. What to do: check out with ` +
-        '`fetch-depth: 0` on actions/checkout.'
-    );
+    core.setFailed(unconnectedRangeMessage(range));
     return null;
   }
   return { gitRef: `${range.base}..${range.head}`, skipped: false };

@@ -70426,16 +70426,49 @@ async function gitCapture(args) {
   return { code, out: out.trim() };
 }
 var ZERO_SHA = /^0+$/;
+function commitParents(commit) {
+  const lines = commit.split(/\r?\n/);
+  const end = lines.indexOf("");
+  return lines.slice(0, end === -1 ? lines.length : end).filter((line) => line.startsWith("parent ")).map((line) => line.slice("parent ".length).trim());
+}
+function unreadableCheckoutMessage(workspace, prHead) {
+  return `Cannot tell which lines this pull request changed: the checked-out commit (HEAD) in ${workspace} cannot be read, so it cannot be compared with the pull request head ${prHead}. What to do: run actions/checkout into the workspace before this action.`;
+}
+function foreignCheckoutMessage(checkedOut, prHead) {
+  const message = `Cannot tell which lines this pull request changed: the checked-out commit ${checkedOut} is neither the pull request head ${prHead} nor a merge commit with that head as its second parent, so the line numbers of the pull request would not match the files in the checkout.`;
+  if (github.context.eventName === "pull_request_target") {
+    return `${message} A \`pull_request_target\` workflow checks out the base branch by default. What to do: run this action on the \`pull_request\` event. Checking out the pull request head here instead runs its code with this workflow's secrets.`;
+  }
+  return `${message} What to do: keep the default checkout of actions/checkout, or check out the head with \`ref: \${{ github.event.pull_request.head.sha }}\`. If the pull request got new commits after this run started, the run for those commits gates them.`;
+}
+async function resolveMergeCommitRange(workspace, checkedOut, prHead) {
+  const commit = await gitCapture(["-C", workspace, "cat-file", "-p", checkedOut]);
+  if (commit.code !== 0) return { failed: unreadableCheckoutMessage(workspace, prHead) };
+  const parents = commitParents(commit.out);
+  if (parents.length !== 2 || parents[1] !== prHead) {
+    return { failed: foreignCheckoutMessage(checkedOut, prHead) };
+  }
+  const range2 = { base: parents[0], head: checkedOut, mergeCommit: true };
+  const mb = await gitCapture(["-C", workspace, "merge-base", range2.base, checkedOut]);
+  if (mb.code === 0 && mb.out === range2.base) return range2;
+  const present = await gitCapture(["-C", workspace, "cat-file", "-e", `${range2.base}^{commit}`]);
+  if (present.code !== 0) await fetchBestEffort(workspace, range2.base);
+  return { ...range2, unconnected: true };
+}
+async function resolvePullRequestRange(workspace, pr) {
+  const base = pr.base?.sha;
+  const head = pr.head?.sha;
+  const checkedOut = await gitCapture(["-C", workspace, "rev-parse", "--verify", "--quiet", "HEAD^{commit}"]);
+  if (checkedOut.code !== 0 || !checkedOut.out) return { failed: unreadableCheckoutMessage(workspace, head) };
+  if (checkedOut.out !== head) return resolveMergeCommitRange(workspace, checkedOut.out, head);
+  await fetchBestEffort(workspace, base);
+  const mb = await gitCapture(["-C", workspace, "merge-base", base, head]);
+  if (mb.code === 0 && mb.out) return { base: mb.out, head };
+  return { base, head, unconnected: true };
+}
 async function resolveEventRange(workspace) {
   const pr = github.context.payload.pull_request;
-  if (pr) {
-    const base = pr.base?.sha;
-    const head2 = pr.head?.sha;
-    await fetchBestEffort(workspace, base);
-    const mb = await gitCapture(["-C", workspace, "merge-base", base, head2]);
-    if (mb.code === 0 && mb.out) return { base: mb.out, head: head2 };
-    return { base, head: head2, unconnected: true };
-  }
+  if (pr) return resolvePullRequestRange(workspace, pr);
   if (github.context.eventName !== "push") {
     return {
       skipped: `only pull_request and push events have changed lines to compare, and this is a \`${github.context.eventName || "unknown"}\` event`
@@ -70486,6 +70519,10 @@ async function resolveDiffArgs(diffInput, workspace, tmp) {
   const gitDiffArgs = ["-C", workspace, "diff", "--unified=0"];
   if (lower === "true") {
     const range2 = await resolveEventRange(workspace);
+    if (range2.failed) {
+      core.setFailed(range2.failed);
+      return null;
+    }
     if (range2.skipped) {
       core.warning(`\`diff: true\` did not scope this run: ${range2.skipped}. Analyzing the whole solution.`);
       return [];
@@ -70587,20 +70624,28 @@ function rangeFlagsNeedDiffMessage(flags) {
   const names = flags.map((f) => `\`${f}\``).join(" and ");
   return `${names} ${flags.length > 1 ? "need" : "needs"} a changed-lines range, but \`diff\` is off or resolved no range. What to do: set \`diff: true\` (or a git ref range) so the CLI receives \`--git-ref\`, or remove the input.`;
 }
+function unconnectedRangeMessage({ base, head, mergeCommit }) {
+  if (mergeCommit) {
+    return `Cannot gate the pull request's changed lines: the checkout holds the merge commit ${head} without the history back to its first parent ${base}. Coverage diff mode needs it. What to do: check out with \`fetch-depth: 2\` (or \`fetch-depth: 0\`) on actions/checkout.`;
+  }
+  return `Cannot gate the pull request's changed lines: the merge base between base ${base} and head ${head} is not in the checkout. Coverage diff mode needs it. What to do: check out with \`fetch-depth: 0\` on actions/checkout.`;
+}
 async function resolveCoverageGitRef(diffInput, workspace) {
   const value = (diffInput || "").trim();
   const lower = value.toLowerCase();
   if (!value || lower === "false") return { gitRef: null, skipped: false };
   if (lower !== "true") return { gitRef: value, skipped: false };
   const range2 = await resolveEventRange(workspace);
+  if (range2.failed) {
+    core.setFailed(range2.failed);
+    return null;
+  }
   if (range2.skipped) {
     core.warning(`\`diff: true\` did not scope this run: ${range2.skipped}. Gating whole-solution coverage instead.`);
     return { gitRef: null, skipped: true };
   }
   if (range2.unconnected) {
-    core.setFailed(
-      `Cannot gate the pull request's changed lines: the merge base between base ${range2.base} and head ${range2.head} is not in the checkout. Coverage diff mode needs it. What to do: check out with \`fetch-depth: 0\` on actions/checkout.`
-    );
+    core.setFailed(unconnectedRangeMessage(range2));
     return null;
   }
   return { gitRef: `${range2.base}..${range2.head}`, skipped: false };

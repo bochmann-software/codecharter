@@ -53,6 +53,11 @@ let sarifAtExec;
 function fakeGit(args, opts) {
   gitCalls.push(args);
   if (args.includes('cat-file')) return beforeReachable ? 0 : 128;
+  // The checkout stands on the pull request head.
+  if (args.includes('HEAD^{commit}')) {
+    opts.listeners?.stdout(Buffer.from('HEADSHA\n'));
+    return 0;
+  }
   const answer = args.includes('--is-shallow-repository')
     ? 'true'
     : args.includes('merge-base')

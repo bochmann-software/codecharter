@@ -85,6 +85,10 @@ beforeEach(() => {
       opts.listeners.stdout(Buffer.from('MERGEBASE\n'));
       return 0;
     }
+    if (args.includes('HEAD^{commit}')) {
+      opts.listeners.stdout(Buffer.from('HEADSHA\n'));
+      return 0;
+    }
     if (args.includes('rev-parse')) {
       opts.listeners.stdout(Buffer.from('PARENTSHA\n'));
       return 0;
@@ -120,6 +124,7 @@ test('resolveCoverageGitRef: "true" on a pull request is the merge-base..head ra
   github.context.payload = { pull_request: { base: { sha: 'BASESHA' }, head: { sha: 'HEADSHA' } } };
   assert.deepEqual(await resolveCoverageGitRef('true', workspace), { gitRef: 'MERGEBASE..HEADSHA', skipped: false });
   assert.deepEqual(gitCalls, [
+    ['git', '-C', workspace, 'rev-parse', '--verify', '--quiet', 'HEAD^{commit}'],
     ['git', '-C', workspace, 'rev-parse', '--is-shallow-repository'],
     ['git', '-C', workspace, 'fetch', '--no-tags', '--depth=1', 'origin', 'BASESHA'],
     ['git', '-C', workspace, 'merge-base', 'BASESHA', 'HEADSHA'],
