@@ -70425,6 +70425,19 @@ async function gitCapture(args) {
   });
   return { code, out: out.trim() };
 }
+async function checkedOutCommit(workspace) {
+  try {
+    const head = await gitCapture(["-C", workspace, "rev-parse", "--verify", "--quiet", "HEAD^{commit}"]);
+    return head.code === 0 ? head.out : "";
+  } catch (err) {
+    core.debug(`Could not read the checked-out commit: ${err}`);
+    return "";
+  }
+}
+async function reportShas(workspace) {
+  const headSha = github.context.payload.pull_request?.head?.sha || github.context.sha;
+  return { headSha, linkSha: await checkedOutCommit(workspace) || headSha };
+}
 var ZERO_SHA = /^0+$/;
 function commitParents(commit) {
   const lines = commit.split(/\r?\n/);
@@ -70458,9 +70471,9 @@ async function resolveMergeCommitRange(workspace, checkedOut, prHead) {
 async function resolvePullRequestRange(workspace, pr) {
   const base = pr.base?.sha;
   const head = pr.head?.sha;
-  const checkedOut = await gitCapture(["-C", workspace, "rev-parse", "--verify", "--quiet", "HEAD^{commit}"]);
-  if (checkedOut.code !== 0 || !checkedOut.out) return { failed: unreadableCheckoutMessage(workspace, head) };
-  if (checkedOut.out !== head) return resolveMergeCommitRange(workspace, checkedOut.out, head);
+  const checkedOut = await checkedOutCommit(workspace);
+  if (!checkedOut) return { failed: unreadableCheckoutMessage(workspace, head) };
+  if (checkedOut !== head) return resolveMergeCommitRange(workspace, checkedOut, head);
   await fetchBestEffort(workspace, base);
   const mb = await gitCapture(["-C", workspace, "merge-base", base, head]);
   if (mb.code === 0 && mb.out) return { base: mb.out, head };
@@ -71759,13 +71772,13 @@ async function runCoverage(ctx) {
     );
   }
   const repoFull = process.env.GITHUB_REPOSITORY || `${github.context.repo.owner}/${github.context.repo.repo}`;
-  const sha = github.context.payload.pull_request?.head?.sha || github.context.sha;
+  const { headSha, linkSha } = await reportShas(workspace);
   const titleSuffix = options.commentKey || options.root || "";
   const discriminator = options.commentKey || [process.env.GITHUB_WORKFLOW, process.env.GITHUB_JOB, "coverage"].filter(Boolean).join(" / ");
   const badgeSkipped = Boolean(options.badge) && affectedBy;
   const markdown = buildCoverageComment(summary2, workspace, {
     repoFull,
-    sha,
+    sha: linkSha,
     titleSuffix,
     failOnThreshold: options.failOnThreshold,
     exitCode: code,
@@ -71779,7 +71792,7 @@ async function runCoverage(ctx) {
     withBadge(
       {
         repository: repoFull,
-        headSha: sha,
+        headSha,
         pullNumber: github.context.payload.pull_request?.number ?? null,
         checkName: titleSuffix ? `CodeCharter Coverage / ${titleSuffix}` : "CodeCharter Coverage",
         conclusion: coverageConclusion(code, options.failOnThreshold),
@@ -72077,14 +72090,14 @@ async function run() {
       if (sarifSkipped) fs10.rmSync(sarifPath, { force: true });
       else if (sarifPath) core.setOutput("sarif-path", sarifPath);
       const repoFull = process.env.GITHUB_REPOSITORY || `${github.context.repo.owner}/${github.context.repo.repo}`;
-      const sha = github.context.payload.pull_request?.head?.sha || github.context.sha;
+      const { headSha, linkSha } = await reportShas(workspace);
       const solutionKey = path14.relative(workspace, path14.resolve(workspace, solution)).split(path14.sep).join("/");
       const discriminator = commentKey || [process.env.GITHUB_WORKFLOW, process.env.GITHUB_JOB, solutionKey].filter(Boolean).join(" / ");
       const titleSuffix = commentKey || solution;
       const markdown = buildComment(report, counts, workspace, {
         severityThreshold: severity,
         repoFull,
-        sha,
+        sha: linkSha,
         titleSuffix,
         failOn
       });
@@ -72100,7 +72113,7 @@ async function run() {
         withBadge(
           {
             repository: repoFull,
-            headSha: sha,
+            headSha,
             pullNumber: github.context.payload.pull_request?.number ?? null,
             checkName: titleSuffix ? `CodeCharter / ${titleSuffix}` : "CodeCharter",
             conclusion: conclusionFor(failOn, counts, reach),

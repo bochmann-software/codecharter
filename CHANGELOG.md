@@ -77,6 +77,11 @@ the latest release in its line.
   checked-out commit: `HEAD^1..HEAD` on a merge commit whose second parent is
   the head, `merge-base..head` on the head itself. CLI 1.9.0 refuses the old
   range for coverage.
+- The file links of the comment, the job summary and the check run text point
+  at the checked-out commit, which the line numbers belong to, instead of the
+  pull request head. On the default checkout a link missed its line when the
+  base branch had moved it. The check run stays on the pull request head. A
+  commit that only exists on the runner gives a link GitHub cannot resolve.
 - **Behaviour change:** with `diff: true` on a pull request, the step now fails
   when the checked-out commit is neither of those, or cannot be read. This
   includes `pull_request_target` with its default checkout (the base branch), a

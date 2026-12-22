@@ -776,7 +776,11 @@ test('analyze mode: diff: true on a pull request passes the runner-computed diff
     cliArgs,
     expectedAnalyzeArgs(workspace, (tmp) => ['--diff', path.join(tmp, 'codecharter.diff')])
   );
-  assert.deepEqual(gitCalls.at(-1), ['-C', workspace, 'diff', '--unified=0', 'MERGEBASE', 'HEADSHA']);
+  assert.deepEqual(gitCalls.slice(-2), [
+    ['-C', workspace, 'diff', '--unified=0', 'MERGEBASE', 'HEADSHA'],
+    // The report's links name the checked-out commit.
+    ['-C', workspace, 'rev-parse', '--verify', '--quiet', 'HEAD^{commit}'],
+  ]);
 });
 
 test('analyze mode: diff: true on a push diffs the pushed range', async () => {
@@ -794,6 +798,7 @@ test('analyze mode: diff: true on a push diffs the pushed range', async () => {
     ['-C', workspace, 'cat-file', '-e', 'BEFORESHA^{commit}'],
     ['-C', workspace, 'merge-base', 'BEFORESHA', 'PUSHSHA'],
     ['-C', workspace, 'diff', '--unified=0', 'MERGEBASE', 'PUSHSHA'],
+    ['-C', workspace, 'rev-parse', '--verify', '--quiet', 'HEAD^{commit}'],
   ]);
 });
 
@@ -962,7 +967,8 @@ test('coverage mode: run() hands the diff and min-diff-coverage inputs to the CL
   };
   tc.extractTar = extract;
   tc.extractZip = extract;
-  exec.exec = async (cmd, args) => {
+  exec.exec = async (cmd, args, opts) => {
+    if (cmd === 'git') return fakeGit(args, opts);
     cliArgs = args;
     fs.writeFileSync(args[args.indexOf('--output-file') + 1], JSON.stringify(realReport('coverage-diff-below.json')));
     return 1;
@@ -1150,7 +1156,8 @@ async function coverageRunViaRun(inputs, report) {
   };
   tc.extractTar = extract;
   tc.extractZip = extract;
-  exec.exec = async (cmd, args) => {
+  exec.exec = async (cmd, args, opts) => {
+    if (cmd === 'git') return fakeGit(args, opts);
     cliArgs = args;
     fs.writeFileSync(args[args.indexOf('--output-file') + 1], JSON.stringify(report));
     return 0;
@@ -1285,7 +1292,7 @@ test('analyze mode: diff: true on a push whose before is gone diffs the commit a
     cliArgs,
     expectedAnalyzeArgs(workspace, (tmp) => ['--diff', path.join(tmp, 'codecharter.diff')])
   );
-  assert.deepEqual(gitCalls.at(-1), ['-C', workspace, 'diff', '--unified=0', 'PARENTSHA', 'PUSHSHA']);
+  assert.deepEqual(gitCalls.at(-2), ['-C', workspace, 'diff', '--unified=0', 'PARENTSHA', 'PUSHSHA']);
   assert.ok(
     warnings.includes(
       "The push's previous tip BEFORESHA is not a commit in the checkout: the push rewrote history, or the " +

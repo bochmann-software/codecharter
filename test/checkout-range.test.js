@@ -14,10 +14,11 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { Readable } from 'node:stream';
 import { pathToFileURL } from 'node:url';
 
-import { core, exec, github } from '../src/deps.js';
-import { resolveDiffArgs, resolveCoverageGitRef, resolveCoverageDiffArgs, runCoverage } from '../src/index.js';
+import { core, exec, io, tc, cache, github, HttpClient } from '../src/deps.js';
+import { run, resolveDiffArgs, resolveCoverageGitRef, resolveCoverageDiffArgs, runCoverage } from '../src/index.js';
 
 const git = (cwd, ...args) =>
   execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.com', ...args], {
@@ -426,6 +427,167 @@ test('an explicit range or a diff file is taken as given, on any checkout', asyn
   assert.deepEqual(calls, [['-C', dir, 'diff', '--unified=0', range]]);
   fs.writeFileSync(path.join(dir, 'given.diff'), 'patch\n');
   assert.deepEqual(await resolveDiffArgs('given.diff', dir, tmp), ['--diff', path.join(dir, 'given.diff')]);
+  assert.deepEqual(failures, []);
+});
+
+// ---------------------------------------------------------------------------
+// the report's file links name the commit its line numbers belong to
+// ---------------------------------------------------------------------------
+
+/** Runs `action` with the job summary and the portal captured, and returns both. */
+async function published(action) {
+  const before = {
+    post: HttpClient.prototype.post,
+    summary: core.summary,
+    info: core.info,
+    setOutput: core.setOutput,
+    repository: process.env.GITHUB_REPOSITORY,
+  };
+  let summary = '';
+  let payload;
+  core.info = () => {};
+  core.setOutput = () => {};
+  Object.defineProperty(core, 'summary', {
+    configurable: true,
+    writable: true,
+    value: {
+      addRaw(text) {
+        summary += text;
+        return this;
+      },
+      async write() {},
+    },
+  });
+  HttpClient.prototype.post = async (_url, body) => {
+    payload = JSON.parse(body);
+    return { message: { statusCode: 200 }, readBody: async () => '' };
+  };
+  process.env.GITHUB_REPOSITORY = 'acme/app';
+  try {
+    await action();
+  } finally {
+    HttpClient.prototype.post = before.post;
+    Object.defineProperty(core, 'summary', { value: before.summary, configurable: true, writable: true });
+    core.info = before.info;
+    core.setOutput = before.setOutput;
+    if (before.repository === undefined) delete process.env.GITHUB_REPOSITORY;
+    else process.env.GITHUB_REPOSITORY = before.repository;
+  }
+  return { summary, payload };
+}
+
+/** Analyze mode through `run()`, the CLI reporting one finding on `line` of A.cs. */
+async function analyzeReport(dir, line) {
+  const before = {
+    env: { ...process.env },
+    which: io.which,
+    extractTar: tc.extractTar,
+    extractZip: tc.extractZip,
+    isFeatureAvailable: cache.isFeatureAvailable,
+    get: HttpClient.prototype.get,
+    setSecret: core.setSecret,
+    exec: exec.exec,
+  };
+  Object.assign(process.env, {
+    GITHUB_WORKSPACE: dir,
+    RUNNER_TOOL_CACHE: path.join(tmp, 'tools'),
+    'INPUT_API-KEY': 'KEY',
+    INPUT_CACHE: 'false',
+    INPUT_SOLUTION: 'App.sln',
+    INPUT_DIFF: 'true',
+  });
+  core.setSecret = () => {};
+  io.which = async () => 'dotnet';
+  cache.isFeatureAvailable = () => false;
+  HttpClient.prototype.get = async () => {
+    const stream = Readable.from(['archive']);
+    stream.statusCode = 200;
+    stream.headers = {};
+    return { message: stream, readBody: async () => '' };
+  };
+  tc.extractTar = tc.extractZip = async (_archive, into) => {
+    fs.writeFileSync(path.join(into, process.platform === 'win32' ? 'codecharter.exe' : 'codecharter'), '');
+    return into;
+  };
+  exec.exec = (cmd, args, opts) => {
+    if (cmd === 'git') return before.exec(cmd, args, opts);
+    const json = args.find((a) => a.startsWith('json:')).slice('json:'.length);
+    const finding = { severity: 'error', ruleId: 'R1', filePath: path.join(dir, 'A.cs'), lineNumber: line };
+    fs.writeFileSync(json, JSON.stringify({ violations: [finding] }));
+    return 0;
+  };
+  try {
+    return await published(run);
+  } finally {
+    exec.exec = before.exec;
+    io.which = before.which;
+    tc.extractTar = before.extractTar;
+    tc.extractZip = before.extractZip;
+    cache.isFeatureAvailable = before.isFeatureAvailable;
+    HttpClient.prototype.get = before.get;
+    core.setSecret = before.setSecret;
+    for (const key of Object.keys(process.env)) if (!(key in before.env)) delete process.env[key];
+    Object.assign(process.env, before.env);
+  }
+}
+
+/** Coverage mode, the CLI reporting `line` of A.cs as uncovered. */
+async function coverageReportOf(dir, line, diff = 'true') {
+  const recording = exec.exec;
+  exec.exec = (cmd, args, opts) => {
+    if (cmd === 'git') return recording(cmd, args, opts);
+    const report = {
+      summary: { percent: 50, hasMetThreshold: false },
+      uncoveredRegions: [{ relativeFile: 'A.cs', method: 'M', lines: [line] }],
+    };
+    fs.writeFileSync(args[args.indexOf('--output-file') + 1], JSON.stringify(report));
+    return 0;
+  };
+  const context = coverageContext(dir);
+  context.options.diff = diff;
+  context.options.minDiffCoverage = '';
+  try {
+    return await published(() => runCoverage(context));
+  } finally {
+    exec.exec = recording;
+  }
+}
+
+/** The commit a report's link names, and the text of the line it points to in that commit. */
+function linked(dir, summary) {
+  const [, commit, file, line] = /\/blob\/(\w+)\/([^#]+)#L(\d+)\)/.exec(summary);
+  return { commit, text: git(dir, 'show', `${commit}:${file}`).split(/\r?\n/)[line - 1] };
+}
+
+for (const [mode, report] of [
+  ['analyze', analyzeReport],
+  ['coverage', coverageReportOf],
+]) {
+  test(`${mode}: on a merge checkout the link points to the line that holds the code`, async () => {
+    const dir = checkout(sha.merge, 2);
+    const { summary, payload } = await report(dir, 25);
+    assert.deepEqual(failures, []);
+    assert.deepEqual(linked(dir, summary), { commit: sha.merge, text: 'pr 1' });
+    assert.equal(payload.headSha, sha.head, 'the check run stays on the pull request');
+    assert.equal(payload.summary, summary);
+  });
+}
+
+test('a workspace without a readable commit: the link falls back to the pull request head', async () => {
+  const dir = fs.mkdtempSync(path.join(root, 'no-repository-'));
+  const { summary, payload } = await coverageReportOf(dir, 25, 'false');
+  assert.ok(summary.includes(`/blob/${sha.head}/A.cs#L25)`), summary);
+  assert.equal(payload.headSha, sha.head);
+});
+
+test('no git on the runner: the report is still published, linking the pull request head', async () => {
+  const recording = exec.exec;
+  exec.exec = (cmd, args, opts) => {
+    if (cmd === 'git') throw new Error('Unable to locate executable file: git');
+    return recording(cmd, args, opts);
+  };
+  const { summary } = await coverageReportOf(tmp, 25, 'false');
+  assert.ok(summary.includes(`/blob/${sha.head}/A.cs#L25)`), summary);
   assert.deepEqual(failures, []);
 });
 

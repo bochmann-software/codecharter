@@ -479,6 +479,30 @@ async function gitCapture(args) {
   return { code, out: out.trim() };
 }
 
+/** The id of the checked-out commit, or '' when the workspace has none that can be read. */
+async function checkedOutCommit(workspace) {
+  try {
+    const head = await gitCapture(['-C', workspace, 'rev-parse', '--verify', '--quiet', 'HEAD^{commit}']);
+    return head.code === 0 ? head.out : '';
+  } catch (err) {
+    // No git on the runner: actions/checkout then downloads the files without a repository.
+    core.debug(`Could not read the checked-out commit: ${err}`);
+    return '';
+  }
+}
+
+/**
+ * The two commits a report names. `headSha` is where its check run belongs: the
+ * pull request head, otherwise the event's commit. `linkSha` is what its file
+ * links point at: line numbers are those of the files on disk, so it is the
+ * checked-out commit (on a merge checkout the head has the same code on other
+ * lines when the base branch moved), and `headSha` when that cannot be read.
+ */
+async function reportShas(workspace) {
+  const headSha = github.context.payload.pull_request?.head?.sha || github.context.sha;
+  return { headSha, linkSha: (await checkedOutCommit(workspace)) || headSha };
+}
+
 /** `before` of a push that has no previous tip: a new branch, or a missing value. */
 const ZERO_SHA = /^0+$/;
 
@@ -560,9 +584,9 @@ async function resolveMergeCommitRange(workspace, checkedOut, prHead) {
 async function resolvePullRequestRange(workspace, pr) {
   const base = pr.base?.sha;
   const head = pr.head?.sha;
-  const checkedOut = await gitCapture(['-C', workspace, 'rev-parse', '--verify', '--quiet', 'HEAD^{commit}']);
-  if (checkedOut.code !== 0 || !checkedOut.out) return { failed: unreadableCheckoutMessage(workspace, head) };
-  if (checkedOut.out !== head) return resolveMergeCommitRange(workspace, checkedOut.out, head);
+  const checkedOut = await checkedOutCommit(workspace);
+  if (!checkedOut) return { failed: unreadableCheckoutMessage(workspace, head) };
+  if (checkedOut !== head) return resolveMergeCommitRange(workspace, checkedOut, head);
 
   await fetchBestEffort(workspace, base);
   const mb = await gitCapture(['-C', workspace, 'merge-base', base, head]);
@@ -1263,7 +1287,7 @@ function severityBadge(severity) {
   }
 }
 
-/** Linkified `file:line` pointing at the blob for the analyzed commit. */
+/** Linkified `file:line` pointing at the blob of `sha`, the commit the line number belongs to. */
 function locationLink(violation, workspace, repoFull, sha) {
   const rel = displayPath(violation.filePath, workspace);
   if (!rel) return '-';
@@ -2587,7 +2611,7 @@ async function runCoverage(ctx) {
   }
 
   const repoFull = process.env.GITHUB_REPOSITORY || `${github.context.repo.owner}/${github.context.repo.repo}`;
-  const sha = github.context.payload.pull_request?.head?.sha || github.context.sha;
+  const { headSha, linkSha } = await reportShas(workspace);
   const titleSuffix = options.commentKey || options.root || '';
   const discriminator =
     options.commentKey || [process.env.GITHUB_WORKFLOW, process.env.GITHUB_JOB, 'coverage'].filter(Boolean).join(' / ');
@@ -2596,7 +2620,7 @@ async function runCoverage(ctx) {
   const badgeSkipped = Boolean(options.badge) && affectedBy;
   const markdown = buildCoverageComment(summary, workspace, {
     repoFull,
-    sha,
+    sha: linkSha,
     titleSuffix,
     failOnThreshold: options.failOnThreshold,
     exitCode: code,
@@ -2611,7 +2635,7 @@ async function runCoverage(ctx) {
     withBadge(
       {
         repository: repoFull,
-        headSha: sha,
+        headSha,
         pullNumber: github.context.payload.pull_request?.number ?? null,
         checkName: titleSuffix ? `CodeCharter Coverage / ${titleSuffix}` : 'CodeCharter Coverage',
         conclusion: coverageConclusion(code, options.failOnThreshold),
@@ -3040,7 +3064,7 @@ async function run() {
       else if (sarifPath) core.setOutput('sarif-path', sarifPath);
 
       const repoFull = process.env.GITHUB_REPOSITORY || `${github.context.repo.owner}/${github.context.repo.repo}`;
-      const sha = github.context.payload.pull_request?.head?.sha || github.context.sha;
+      const { headSha, linkSha } = await reportShas(workspace);
       // Discriminate this run's comment so multiple CodeCharter steps in one PR
       // (different workflows/jobs/solutions, or an explicit comment-key) keep
       // separate comments. Stable across re-runs of the same logical job.
@@ -3056,7 +3080,7 @@ async function run() {
       const markdown = buildComment(report, counts, workspace, {
         severityThreshold: severity,
         repoFull,
-        sha,
+        sha: linkSha,
         titleSuffix,
         failOn,
       });
@@ -3078,7 +3102,7 @@ async function run() {
         withBadge(
           {
             repository: repoFull,
-            headSha: sha,
+            headSha,
             pullNumber: github.context.payload.pull_request?.number ?? null,
             checkName: titleSuffix ? `CodeCharter / ${titleSuffix}` : 'CodeCharter',
             conclusion: conclusionFor(failOn, counts, reach),
