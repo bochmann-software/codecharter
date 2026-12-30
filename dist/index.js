@@ -10,30 +10,30 @@ var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __require = /* @__PURE__ */ ((x2) => typeof require !== "undefined" ? require : typeof Proxy !== "undefined" ? new Proxy(x2, {
-  get: (a2, b2) => (typeof require !== "undefined" ? require : a2)[b2]
-}) : x2)(function(x2) {
+var __require = /* @__PURE__ */ ((x) => typeof require !== "undefined" ? require : typeof Proxy !== "undefined" ? new Proxy(x, {
+  get: (a, b) => (typeof require !== "undefined" ? require : a)[b]
+}) : x)(function(x) {
   if (typeof require !== "undefined") return require.apply(this, arguments);
-  throw Error('Dynamic require of "' + x2 + '" is not supported');
+  throw Error('Dynamic require of "' + x + '" is not supported');
 });
 var __commonJS = (cb, mod) => function __require2() {
   try {
     return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
-  } catch (e2) {
-    throw mod = 0, e2;
+  } catch (e) {
+    throw mod = 0, e;
   }
 };
 var __export = (target, all) => {
   for (var name in all)
     __defProp(target, name, { get: all[name], enumerable: true });
 };
-var __copyProps = (to2, from, except, desc) => {
+var __copyProps = (to, from, except, desc) => {
   if (from && typeof from === "object" || typeof from === "function") {
     for (let key of __getOwnPropNames(from))
-      if (!__hasOwnProp.call(to2, key) && key !== except)
-        __defProp(to2, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
   }
-  return to2;
+  return to;
 };
 var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
   // If the importer is in node compatibility mode or this is not an ESM
@@ -92,10 +92,10 @@ var require_tunnel = __commonJS({
       self.sockets = [];
       self.on("free", function onFree(socket, host, port, localAddress) {
         var options2 = toOptions(host, port, localAddress);
-        for (var i2 = 0, len = self.requests.length; i2 < len; ++i2) {
-          var pending = self.requests[i2];
+        for (var i = 0, len = self.requests.length; i < len; ++i) {
+          var pending = self.requests[i];
           if (pending.host === options2.host && pending.port === options2.port) {
-            self.requests.splice(i2, 1);
+            self.requests.splice(i, 1);
             pending.request.onSocket(socket);
             return;
           }
@@ -241,14 +241,14 @@ var require_tunnel = __commonJS({
       return host;
     }
     function mergeOptions(target) {
-      for (var i2 = 1, len = arguments.length; i2 < len; ++i2) {
-        var overrides = arguments[i2];
+      for (var i = 1, len = arguments.length; i < len; ++i) {
+        var overrides = arguments[i];
         if (typeof overrides === "object") {
           var keys = Object.keys(overrides);
-          for (var j2 = 0, keyLen = keys.length; j2 < keyLen; ++j2) {
-            var k2 = keys[j2];
-            if (overrides[k2] !== void 0) {
-              target[k2] = overrides[k2];
+          for (var j = 0, keyLen = keys.length; j < keyLen; ++j) {
+            var k = keys[j];
+            if (overrides[k] !== void 0) {
+              target[k] = overrides[k];
             }
           }
         }
@@ -814,8 +814,8 @@ var require_constants = __commonJS({
       "X-Requested-With",
       "X-XSS-Protection"
     ];
-    for (let i2 = 0; i2 < wellknownHeaderNames.length; ++i2) {
-      const key = wellknownHeaderNames[i2];
+    for (let i = 0; i < wellknownHeaderNames.length; ++i) {
+      const key = wellknownHeaderNames[i];
       const lowerCasedKey = key.toLowerCase();
       headerNameLowerCasedRecord[key] = headerNameLowerCasedRecord[lowerCasedKey] = lowerCasedKey;
     }
@@ -956,8 +956,8 @@ var require_tree = __commonJS({
       }
     };
     var tree = new TernarySearchTree();
-    for (let i2 = 0; i2 < wellknownHeaderNames.length; ++i2) {
-      const key = headerNameLowerCasedRecord[wellknownHeaderNames[i2]];
+    for (let i = 0; i < wellknownHeaderNames.length; ++i) {
+      const key = headerNameLowerCasedRecord[wellknownHeaderNames[i]];
       tree.insert(key, key);
     }
     module.exports = {
@@ -983,7 +983,7 @@ var require_util = __commonJS({
     var { InvalidArgumentError } = require_errors();
     var { headerNameLowerCasedRecord } = require_constants();
     var { tree } = require_tree();
-    var [nodeMajor, nodeMinor] = process.versions.node.split(".").map((v2) => Number(v2));
+    var [nodeMajor, nodeMinor] = process.versions.node.split(".").map((v) => Number(v));
     var BodyAsyncIterable = class {
       constructor(body2) {
         this[kBody] = body2;
@@ -1083,14 +1083,14 @@ var require_util = __commonJS({
         }
         const port = url2.port != null ? url2.port : url2.protocol === "https:" ? 443 : 80;
         let origin = url2.origin != null ? url2.origin : `${url2.protocol || ""}//${url2.hostname || ""}:${port}`;
-        let path15 = url2.path != null ? url2.path : `${url2.pathname || ""}${url2.search || ""}`;
+        let path16 = url2.path != null ? url2.path : `${url2.pathname || ""}${url2.search || ""}`;
         if (origin[origin.length - 1] === "/") {
           origin = origin.slice(0, origin.length - 1);
         }
-        if (path15 && path15[0] !== "/") {
-          path15 = `/${path15}`;
+        if (path16 && path16[0] !== "/") {
+          path16 = `/${path16}`;
         }
-        return new URL(`${origin}${path15}`);
+        return new URL(`${origin}${path16}`);
       }
       if (!isHttpOrHttpsPrefixed(url2.origin || url2.protocol)) {
         throw new InvalidArgumentError("Invalid URL protocol: the URL must start with `http:` or `https:`.");
@@ -1170,8 +1170,8 @@ var require_util = __commonJS({
     }
     var KEEPALIVE_TIMEOUT_EXPR = /timeout=(\d+)/;
     function parseKeepAliveTimeout(val) {
-      const m2 = val.toString().match(KEEPALIVE_TIMEOUT_EXPR);
-      return m2 ? parseInt(m2[1], 10) * 1e3 : null;
+      const m = val.toString().match(KEEPALIVE_TIMEOUT_EXPR);
+      return m ? parseInt(m[1], 10) * 1e3 : null;
     }
     function headerNameToString(value) {
       return typeof value === "string" ? headerNameLowerCasedRecord[value] ?? value.toLowerCase() : tree.lookup(value) ?? value.toString("latin1").toLowerCase();
@@ -1181,21 +1181,21 @@ var require_util = __commonJS({
     }
     function parseHeaders(headers, obj) {
       if (obj === void 0) obj = {};
-      for (let i2 = 0; i2 < headers.length; i2 += 2) {
-        const key = headerNameToString(headers[i2]);
+      for (let i = 0; i < headers.length; i += 2) {
+        const key = headerNameToString(headers[i]);
         let val = obj[key];
         if (val) {
           if (typeof val === "string") {
             val = [val];
             obj[key] = val;
           }
-          val.push(headers[i2 + 1].toString("utf8"));
+          val.push(headers[i + 1].toString("utf8"));
         } else {
-          const headersValue = headers[i2 + 1];
+          const headersValue = headers[i + 1];
           if (typeof headersValue === "string") {
             obj[key] = headersValue;
           } else {
-            obj[key] = Array.isArray(headersValue) ? headersValue.map((x2) => x2.toString("utf8")) : headersValue.toString("utf8");
+            obj[key] = Array.isArray(headersValue) ? headersValue.map((x) => x.toString("utf8")) : headersValue.toString("utf8");
           }
         }
       }
@@ -1212,19 +1212,19 @@ var require_util = __commonJS({
       let key;
       let val;
       let kLen = 0;
-      for (let n2 = 0; n2 < headers.length; n2 += 2) {
-        key = headers[n2];
-        val = headers[n2 + 1];
+      for (let n = 0; n < headers.length; n += 2) {
+        key = headers[n];
+        val = headers[n + 1];
         typeof key !== "string" && (key = key.toString());
         typeof val !== "string" && (val = val.toString("utf8"));
         kLen = key.length;
         if (kLen === 14 && key[7] === "-" && (key === "content-length" || key.toLowerCase() === "content-length")) {
           hasContentLength = true;
         } else if (kLen === 19 && key[7] === "-" && (key === "content-disposition" || key.toLowerCase() === "content-disposition")) {
-          contentDispositionIdx = n2 + 1;
+          contentDispositionIdx = n + 1;
         }
-        ret[n2] = key;
-        ret[n2 + 1] = val;
+        ret[n] = key;
+        ret[n + 1] = val;
       }
       if (hasContentLength && contentDispositionIdx !== -1) {
         ret[contentDispositionIdx] = Buffer.from(ret[contentDispositionIdx]).toString("latin1");
@@ -1332,8 +1332,8 @@ var require_util = __commonJS({
     function isUSVString(val) {
       return hasIsWellFormed ? `${val}`.isWellFormed() : toUSVString(val) === `${val}`;
     }
-    function isTokenCharCode(c2) {
-      switch (c2) {
+    function isTokenCharCode(c) {
+      switch (c) {
         case 34:
         case 40:
         case 41:
@@ -1353,15 +1353,15 @@ var require_util = __commonJS({
         case 125:
           return false;
         default:
-          return c2 >= 33 && c2 <= 126;
+          return c >= 33 && c <= 126;
       }
     }
     function isValidHTTPToken(characters) {
       if (characters.length === 0) {
         return false;
       }
-      for (let i2 = 0; i2 < characters.length; ++i2) {
-        if (!isTokenCharCode(characters.charCodeAt(i2))) {
+      for (let i = 0; i < characters.length; ++i) {
+        if (!isTokenCharCode(characters.charCodeAt(i))) {
           return false;
         }
       }
@@ -1373,11 +1373,11 @@ var require_util = __commonJS({
     }
     function parseRangeHeader(range2) {
       if (range2 == null || range2 === "") return { start: 0, end: null, size: null };
-      const m2 = range2 ? range2.match(/^bytes (\d+)-(\d+)\/(\d+)?$/) : null;
-      return m2 ? {
-        start: parseInt(m2[1]),
-        end: m2[2] ? parseInt(m2[2]) : null,
-        size: m2[3] ? parseInt(m2[3]) : null
+      const m = range2 ? range2.match(/^bytes (\d+)-(\d+)\/(\d+)?$/) : null;
+      return m ? {
+        start: parseInt(m[1]),
+        end: m[2] ? parseInt(m[2]) : null,
+        size: m[3] ? parseInt(m[3]) : null
       } : null;
     }
     function addListener(obj, name, listener) {
@@ -1541,39 +1541,39 @@ var require_diagnostics = __commonJS({
       });
       diagnosticsChannel.channel("undici:client:sendHeaders").subscribe((evt) => {
         const {
-          request: { method, path: path15, origin }
+          request: { method, path: path16, origin }
         } = evt;
-        debuglog("sending request to %s %s/%s", method, origin, path15);
+        debuglog("sending request to %s %s/%s", method, origin, path16);
       });
       diagnosticsChannel.channel("undici:request:headers").subscribe((evt) => {
         const {
-          request: { method, path: path15, origin },
+          request: { method, path: path16, origin },
           response: { statusCode }
         } = evt;
         debuglog(
           "received response to %s %s/%s - HTTP %d",
           method,
           origin,
-          path15,
+          path16,
           statusCode
         );
       });
       diagnosticsChannel.channel("undici:request:trailers").subscribe((evt) => {
         const {
-          request: { method, path: path15, origin }
+          request: { method, path: path16, origin }
         } = evt;
-        debuglog("trailers received from %s %s/%s", method, origin, path15);
+        debuglog("trailers received from %s %s/%s", method, origin, path16);
       });
       diagnosticsChannel.channel("undici:request:error").subscribe((evt) => {
         const {
-          request: { method, path: path15, origin },
+          request: { method, path: path16, origin },
           error: error2
         } = evt;
         debuglog(
           "request to %s %s/%s errored - %s",
           method,
           origin,
-          path15,
+          path16,
           error2.message
         );
       });
@@ -1622,9 +1622,9 @@ var require_diagnostics = __commonJS({
         });
         diagnosticsChannel.channel("undici:client:sendHeaders").subscribe((evt) => {
           const {
-            request: { method, path: path15, origin }
+            request: { method, path: path16, origin }
           } = evt;
-          debuglog("sending request to %s %s/%s", method, origin, path15);
+          debuglog("sending request to %s %s/%s", method, origin, path16);
         });
       }
       diagnosticsChannel.channel("undici:websocket:open").subscribe((evt) => {
@@ -1687,7 +1687,7 @@ var require_request = __commonJS({
     var kHandler = /* @__PURE__ */ Symbol("handler");
     var Request = class {
       constructor(origin, {
-        path: path15,
+        path: path16,
         method,
         body: body2,
         headers,
@@ -1702,11 +1702,11 @@ var require_request = __commonJS({
         expectContinue,
         servername
       }, handler2) {
-        if (typeof path15 !== "string") {
+        if (typeof path16 !== "string") {
           throw new InvalidArgumentError("path must be a string");
-        } else if (path15[0] !== "/" && !(path15.startsWith("http://") || path15.startsWith("https://")) && method !== "CONNECT") {
+        } else if (path16[0] !== "/" && !(path16.startsWith("http://") || path16.startsWith("https://")) && method !== "CONNECT") {
           throw new InvalidArgumentError("path must be an absolute URL or start with a slash");
-        } else if (invalidPathRegex.test(path15)) {
+        } else if (invalidPathRegex.test(path16)) {
           throw new InvalidArgumentError("invalid request path");
         }
         if (typeof method !== "string") {
@@ -1772,7 +1772,7 @@ var require_request = __commonJS({
         this.completed = false;
         this.aborted = false;
         this.upgrade = upgrade || null;
-        this.path = query ? buildURL(path15, query) : path15;
+        this.path = query ? buildURL(path16, query) : path16;
         this.origin = origin;
         this.idempotent = idempotent == null ? method === "HEAD" || method === "GET" : idempotent;
         this.blocking = blocking == null ? false : blocking;
@@ -1786,8 +1786,8 @@ var require_request = __commonJS({
           if (headers.length % 2 !== 0) {
             throw new InvalidArgumentError("headers array must be even");
           }
-          for (let i2 = 0; i2 < headers.length; i2 += 2) {
-            processHeader(this, headers[i2], headers[i2 + 1]);
+          for (let i = 0; i < headers.length; i += 2) {
+            processHeader(this, headers[i], headers[i + 1]);
           }
         } else if (headers && typeof headers === "object") {
           if (headers[Symbol.iterator]) {
@@ -1799,8 +1799,8 @@ var require_request = __commonJS({
             }
           } else {
             const keys = Object.keys(headers);
-            for (let i2 = 0; i2 < keys.length; ++i2) {
-              processHeader(this, keys[i2], headers[keys[i2]]);
+            for (let i = 0; i < keys.length; ++i) {
+              processHeader(this, keys[i], headers[keys[i]]);
             }
           }
         } else if (headers != null) {
@@ -1984,18 +1984,18 @@ var require_request = __commonJS({
       }
       if (Array.isArray(val)) {
         const arr = [];
-        for (let i2 = 0; i2 < val.length; i2++) {
-          if (typeof val[i2] === "string") {
-            if (!isValidHeaderValue(val[i2])) {
+        for (let i = 0; i < val.length; i++) {
+          if (typeof val[i] === "string") {
+            if (!isValidHeaderValue(val[i])) {
               throw new InvalidArgumentError(`invalid ${key} header`);
             }
-            arr.push(val[i2]);
-          } else if (val[i2] === null) {
+            arr.push(val[i]);
+          } else if (val[i] === null) {
             arr.push("");
-          } else if (typeof val[i2] === "object") {
+          } else if (typeof val[i] === "object") {
             throw new InvalidArgumentError(`invalid ${key} header`);
           } else {
-            const str = `${val[i2]}`;
+            const str = `${val[i]}`;
             if (!isValidHeaderValue(str)) {
               throw new InvalidArgumentError(`invalid ${key} header`);
             }
@@ -2158,8 +2158,8 @@ var require_dispatcher_base = __commonJS({
       }
       set interceptors(newInterceptors) {
         if (newInterceptors) {
-          for (let i2 = newInterceptors.length - 1; i2 >= 0; i2--) {
-            const interceptor = this[kInterceptors][i2];
+          for (let i = newInterceptors.length - 1; i >= 0; i--) {
+            const interceptor = this[kInterceptors][i];
             if (typeof interceptor !== "function") {
               throw new InvalidArgumentError("interceptor must be an function");
             }
@@ -2195,8 +2195,8 @@ var require_dispatcher_base = __commonJS({
         const onClosed = () => {
           const callbacks = this[kOnClosed];
           this[kOnClosed] = null;
-          for (let i2 = 0; i2 < callbacks.length; i2++) {
-            callbacks[i2](null, null);
+          for (let i = 0; i < callbacks.length; i++) {
+            callbacks[i](null, null);
           }
         };
         this[kClose]().then(() => this.destroy()).then(() => {
@@ -2238,8 +2238,8 @@ var require_dispatcher_base = __commonJS({
         const onDestroyed = () => {
           const callbacks = this[kOnDestroyed];
           this[kOnDestroyed] = null;
-          for (let i2 = 0; i2 < callbacks.length; i2++) {
-            callbacks[i2](null, null);
+          for (let i = 0; i < callbacks.length; i++) {
+            callbacks[i](null, null);
           }
         };
         this[kDestroy](err).then(() => {
@@ -2252,8 +2252,8 @@ var require_dispatcher_base = __commonJS({
           return this[kDispatch](opts, handler2);
         }
         let dispatch = this[kDispatch].bind(this);
-        for (let i2 = this[kInterceptors].length - 1; i2 >= 0; i2--) {
-          dispatch = this[kInterceptors][i2](dispatch);
+        for (let i = this[kInterceptors].length - 1; i >= 0; i--) {
+          dispatch = this[kInterceptors][i](dispatch);
         }
         this[kInterceptedDispatch] = dispatch;
         return dispatch(opts, handler2);
@@ -2897,9 +2897,9 @@ var require_constants2 = __commonJS({
       FINISH2[FINISH2["UNSAFE"] = 2] = "UNSAFE";
     })(FINISH = exports2.FINISH || (exports2.FINISH = {}));
     exports2.ALPHA = [];
-    for (let i2 = "A".charCodeAt(0); i2 <= "Z".charCodeAt(0); i2++) {
-      exports2.ALPHA.push(String.fromCharCode(i2));
-      exports2.ALPHA.push(String.fromCharCode(i2 + 32));
+    for (let i = "A".charCodeAt(0); i <= "Z".charCodeAt(0); i++) {
+      exports2.ALPHA.push(String.fromCharCode(i));
+      exports2.ALPHA.push(String.fromCharCode(i + 32));
     }
     exports2.NUM_MAP = {
       0: 0,
@@ -2985,8 +2985,8 @@ var require_constants2 = __commonJS({
       "~"
     ].concat(exports2.ALPHANUM);
     exports2.URL_CHAR = exports2.STRICT_URL_CHAR.concat(["	", "\f"]);
-    for (let i2 = 128; i2 <= 255; i2++) {
-      exports2.URL_CHAR.push(i2);
+    for (let i = 128; i <= 255; i++) {
+      exports2.URL_CHAR.push(i);
     }
     exports2.HEX = exports2.NUM.concat(["a", "b", "c", "d", "e", "f", "A", "B", "C", "D", "E", "F"]);
     exports2.STRICT_TOKEN = [
@@ -3008,12 +3008,12 @@ var require_constants2 = __commonJS({
     ].concat(exports2.ALPHANUM);
     exports2.TOKEN = exports2.STRICT_TOKEN.concat([" "]);
     exports2.HEADER_CHARS = ["	"];
-    for (let i2 = 32; i2 <= 255; i2++) {
-      if (i2 !== 127) {
-        exports2.HEADER_CHARS.push(i2);
+    for (let i = 32; i <= 255; i++) {
+      if (i !== 127) {
+        exports2.HEADER_CHARS.push(i);
       }
     }
-    exports2.CONNECTION_TOKEN_CHARS = exports2.HEADER_CHARS.filter((c2) => c2 !== 44);
+    exports2.CONNECTION_TOKEN_CHARS = exports2.HEADER_CHARS.filter((c) => c !== 44);
     exports2.MAJOR = exports2.NUM_MAP;
     exports2.MINOR = exports2.MAJOR;
     var HEADER_STATE;
@@ -3403,19 +3403,19 @@ var require_data_url = __commonJS({
     function percentDecode(input) {
       const length = input.length;
       const output = new Uint8Array(length);
-      let j2 = 0;
-      for (let i2 = 0; i2 < length; ++i2) {
-        const byte = input[i2];
+      let j = 0;
+      for (let i = 0; i < length; ++i) {
+        const byte = input[i];
         if (byte !== 37) {
-          output[j2++] = byte;
-        } else if (byte === 37 && !(isHexCharByte(input[i2 + 1]) && isHexCharByte(input[i2 + 2]))) {
-          output[j2++] = 37;
+          output[j++] = byte;
+        } else if (byte === 37 && !(isHexCharByte(input[i + 1]) && isHexCharByte(input[i + 2]))) {
+          output[j++] = 37;
         } else {
-          output[j2++] = hexByteToNumber(input[i2 + 1]) << 4 | hexByteToNumber(input[i2 + 2]);
-          i2 += 2;
+          output[j++] = hexByteToNumber(input[i + 1]) << 4 | hexByteToNumber(input[i + 2]);
+          i += 2;
         }
       }
-      return length === j2 ? output : output.subarray(0, j2);
+      return length === j ? output : output.subarray(0, j);
     }
     function parseMIMEType(input) {
       input = removeHTTPWhitespace(input, true, true);
@@ -3598,13 +3598,13 @@ var require_data_url = __commonJS({
         return String.fromCharCode.apply(null, input);
       }
       let result = "";
-      let i2 = 0;
+      let i = 0;
       let addition = (2 << 15) - 1;
-      while (i2 < length) {
-        if (i2 + addition > length) {
-          addition = length - i2;
+      while (i < length) {
+        if (i + addition > length) {
+          addition = length - i;
         }
-        result += String.fromCharCode.apply(null, input.subarray(i2, i2 += addition));
+        result += String.fromCharCode.apply(null, input.subarray(i, i += addition));
       }
       return result;
     }
@@ -3690,15 +3690,15 @@ var require_webidl = __commonJS({
         message: `"${context5.value}" is an invalid ${context5.type}.`
       });
     };
-    webidl.brandCheck = function(V2, I2, opts) {
+    webidl.brandCheck = function(V, I, opts) {
       if (opts?.strict !== false) {
-        if (!(V2 instanceof I2)) {
+        if (!(V instanceof I)) {
           const err = new TypeError("Illegal invocation");
           err.code = "ERR_INVALID_THIS";
           throw err;
         }
       } else {
-        if (V2?.[Symbol.toStringTag] !== I2.prototype[Symbol.toStringTag]) {
+        if (V?.[Symbol.toStringTag] !== I.prototype[Symbol.toStringTag]) {
           const err = new TypeError("Illegal invocation");
           err.code = "ERR_INVALID_THIS";
           throw err;
@@ -3719,8 +3719,8 @@ var require_webidl = __commonJS({
         message: "Illegal constructor"
       });
     };
-    webidl.util.Type = function(V2) {
-      switch (typeof V2) {
+    webidl.util.Type = function(V) {
+      switch (typeof V) {
         case "undefined":
           return "Undefined";
         case "boolean":
@@ -3735,7 +3735,7 @@ var require_webidl = __commonJS({
           return "BigInt";
         case "function":
         case "object": {
-          if (V2 === null) {
+          if (V === null) {
             return "Null";
           }
           return "Object";
@@ -3744,7 +3744,7 @@ var require_webidl = __commonJS({
     };
     webidl.util.markAsUncloneable = markAsUncloneable || (() => {
     });
-    webidl.util.ConvertToInt = function(V2, bitLength, signedness, opts) {
+    webidl.util.ConvertToInt = function(V, bitLength, signedness, opts) {
       let upperBound;
       let lowerBound;
       if (bitLength === 64) {
@@ -3761,74 +3761,74 @@ var require_webidl = __commonJS({
         lowerBound = Math.pow(-2, bitLength) - 1;
         upperBound = Math.pow(2, bitLength - 1) - 1;
       }
-      let x2 = Number(V2);
-      if (x2 === 0) {
-        x2 = 0;
+      let x = Number(V);
+      if (x === 0) {
+        x = 0;
       }
       if (opts?.enforceRange === true) {
-        if (Number.isNaN(x2) || x2 === Number.POSITIVE_INFINITY || x2 === Number.NEGATIVE_INFINITY) {
+        if (Number.isNaN(x) || x === Number.POSITIVE_INFINITY || x === Number.NEGATIVE_INFINITY) {
           throw webidl.errors.exception({
             header: "Integer conversion",
-            message: `Could not convert ${webidl.util.Stringify(V2)} to an integer.`
+            message: `Could not convert ${webidl.util.Stringify(V)} to an integer.`
           });
         }
-        x2 = webidl.util.IntegerPart(x2);
-        if (x2 < lowerBound || x2 > upperBound) {
+        x = webidl.util.IntegerPart(x);
+        if (x < lowerBound || x > upperBound) {
           throw webidl.errors.exception({
             header: "Integer conversion",
-            message: `Value must be between ${lowerBound}-${upperBound}, got ${x2}.`
+            message: `Value must be between ${lowerBound}-${upperBound}, got ${x}.`
           });
         }
-        return x2;
+        return x;
       }
-      if (!Number.isNaN(x2) && opts?.clamp === true) {
-        x2 = Math.min(Math.max(x2, lowerBound), upperBound);
-        if (Math.floor(x2) % 2 === 0) {
-          x2 = Math.floor(x2);
+      if (!Number.isNaN(x) && opts?.clamp === true) {
+        x = Math.min(Math.max(x, lowerBound), upperBound);
+        if (Math.floor(x) % 2 === 0) {
+          x = Math.floor(x);
         } else {
-          x2 = Math.ceil(x2);
+          x = Math.ceil(x);
         }
-        return x2;
+        return x;
       }
-      if (Number.isNaN(x2) || x2 === 0 && Object.is(0, x2) || x2 === Number.POSITIVE_INFINITY || x2 === Number.NEGATIVE_INFINITY) {
+      if (Number.isNaN(x) || x === 0 && Object.is(0, x) || x === Number.POSITIVE_INFINITY || x === Number.NEGATIVE_INFINITY) {
         return 0;
       }
-      x2 = webidl.util.IntegerPart(x2);
-      x2 = x2 % Math.pow(2, bitLength);
-      if (signedness === "signed" && x2 >= Math.pow(2, bitLength) - 1) {
-        return x2 - Math.pow(2, bitLength);
+      x = webidl.util.IntegerPart(x);
+      x = x % Math.pow(2, bitLength);
+      if (signedness === "signed" && x >= Math.pow(2, bitLength) - 1) {
+        return x - Math.pow(2, bitLength);
       }
-      return x2;
+      return x;
     };
-    webidl.util.IntegerPart = function(n2) {
-      const r2 = Math.floor(Math.abs(n2));
-      if (n2 < 0) {
-        return -1 * r2;
+    webidl.util.IntegerPart = function(n) {
+      const r = Math.floor(Math.abs(n));
+      if (n < 0) {
+        return -1 * r;
       }
-      return r2;
+      return r;
     };
-    webidl.util.Stringify = function(V2) {
-      const type = webidl.util.Type(V2);
+    webidl.util.Stringify = function(V) {
+      const type = webidl.util.Type(V);
       switch (type) {
         case "Symbol":
-          return `Symbol(${V2.description})`;
+          return `Symbol(${V.description})`;
         case "Object":
-          return inspect2(V2);
+          return inspect2(V);
         case "String":
-          return `"${V2}"`;
+          return `"${V}"`;
         default:
-          return `${V2}`;
+          return `${V}`;
       }
     };
     webidl.sequenceConverter = function(converter) {
-      return (V2, prefix2, argument, Iterable) => {
-        if (webidl.util.Type(V2) !== "Object") {
+      return (V, prefix2, argument, Iterable) => {
+        if (webidl.util.Type(V) !== "Object") {
           throw webidl.errors.exception({
             header: prefix2,
-            message: `${argument} (${webidl.util.Stringify(V2)}) is not iterable.`
+            message: `${argument} (${webidl.util.Stringify(V)}) is not iterable.`
           });
         }
-        const method = typeof Iterable === "function" ? Iterable() : V2?.[Symbol.iterator]?.();
+        const method = typeof Iterable === "function" ? Iterable() : V?.[Symbol.iterator]?.();
         const seq = [];
         let index = 0;
         if (method === void 0 || typeof method.next !== "function") {
@@ -3848,44 +3848,44 @@ var require_webidl = __commonJS({
       };
     };
     webidl.recordConverter = function(keyConverter, valueConverter) {
-      return (O2, prefix2, argument) => {
-        if (webidl.util.Type(O2) !== "Object") {
+      return (O, prefix2, argument) => {
+        if (webidl.util.Type(O) !== "Object") {
           throw webidl.errors.exception({
             header: prefix2,
-            message: `${argument} ("${webidl.util.Type(O2)}") is not an Object.`
+            message: `${argument} ("${webidl.util.Type(O)}") is not an Object.`
           });
         }
         const result = {};
-        if (!types2.isProxy(O2)) {
-          const keys2 = [...Object.getOwnPropertyNames(O2), ...Object.getOwnPropertySymbols(O2)];
+        if (!types2.isProxy(O)) {
+          const keys2 = [...Object.getOwnPropertyNames(O), ...Object.getOwnPropertySymbols(O)];
           for (const key of keys2) {
             const typedKey = keyConverter(key, prefix2, argument);
-            const typedValue = valueConverter(O2[key], prefix2, argument);
+            const typedValue = valueConverter(O[key], prefix2, argument);
             result[typedKey] = typedValue;
           }
           return result;
         }
-        const keys = Reflect.ownKeys(O2);
+        const keys = Reflect.ownKeys(O);
         for (const key of keys) {
-          const desc = Reflect.getOwnPropertyDescriptor(O2, key);
+          const desc = Reflect.getOwnPropertyDescriptor(O, key);
           if (desc?.enumerable) {
             const typedKey = keyConverter(key, prefix2, argument);
-            const typedValue = valueConverter(O2[key], prefix2, argument);
+            const typedValue = valueConverter(O[key], prefix2, argument);
             result[typedKey] = typedValue;
           }
         }
         return result;
       };
     };
-    webidl.interfaceConverter = function(i2) {
-      return (V2, prefix2, argument, opts) => {
-        if (opts?.strict !== false && !(V2 instanceof i2)) {
+    webidl.interfaceConverter = function(i) {
+      return (V, prefix2, argument, opts) => {
+        if (opts?.strict !== false && !(V instanceof i)) {
           throw webidl.errors.exception({
             header: prefix2,
-            message: `Expected ${argument} ("${webidl.util.Stringify(V2)}") to be an instance of ${i2.name}.`
+            message: `Expected ${argument} ("${webidl.util.Stringify(V)}") to be an instance of ${i.name}.`
           });
         }
-        return V2;
+        return V;
       };
     };
     webidl.dictionaryConverter = function(converters) {
@@ -3930,138 +3930,138 @@ var require_webidl = __commonJS({
       };
     };
     webidl.nullableConverter = function(converter) {
-      return (V2, prefix2, argument) => {
-        if (V2 === null) {
-          return V2;
+      return (V, prefix2, argument) => {
+        if (V === null) {
+          return V;
         }
-        return converter(V2, prefix2, argument);
+        return converter(V, prefix2, argument);
       };
     };
-    webidl.converters.DOMString = function(V2, prefix2, argument, opts) {
-      if (V2 === null && opts?.legacyNullToEmptyString) {
+    webidl.converters.DOMString = function(V, prefix2, argument, opts) {
+      if (V === null && opts?.legacyNullToEmptyString) {
         return "";
       }
-      if (typeof V2 === "symbol") {
+      if (typeof V === "symbol") {
         throw webidl.errors.exception({
           header: prefix2,
           message: `${argument} is a symbol, which cannot be converted to a DOMString.`
         });
       }
-      return String(V2);
+      return String(V);
     };
-    webidl.converters.ByteString = function(V2, prefix2, argument) {
-      const x2 = webidl.converters.DOMString(V2, prefix2, argument);
-      for (let index = 0; index < x2.length; index++) {
-        if (x2.charCodeAt(index) > 255) {
+    webidl.converters.ByteString = function(V, prefix2, argument) {
+      const x = webidl.converters.DOMString(V, prefix2, argument);
+      for (let index = 0; index < x.length; index++) {
+        if (x.charCodeAt(index) > 255) {
           throw new TypeError(
-            `Cannot convert argument to a ByteString because the character at index ${index} has a value of ${x2.charCodeAt(index)} which is greater than 255.`
+            `Cannot convert argument to a ByteString because the character at index ${index} has a value of ${x.charCodeAt(index)} which is greater than 255.`
           );
         }
       }
-      return x2;
+      return x;
     };
     webidl.converters.USVString = toUSVString;
-    webidl.converters.boolean = function(V2) {
-      const x2 = Boolean(V2);
-      return x2;
+    webidl.converters.boolean = function(V) {
+      const x = Boolean(V);
+      return x;
     };
-    webidl.converters.any = function(V2) {
-      return V2;
+    webidl.converters.any = function(V) {
+      return V;
     };
-    webidl.converters["long long"] = function(V2, prefix2, argument) {
-      const x2 = webidl.util.ConvertToInt(V2, 64, "signed", void 0, prefix2, argument);
-      return x2;
+    webidl.converters["long long"] = function(V, prefix2, argument) {
+      const x = webidl.util.ConvertToInt(V, 64, "signed", void 0, prefix2, argument);
+      return x;
     };
-    webidl.converters["unsigned long long"] = function(V2, prefix2, argument) {
-      const x2 = webidl.util.ConvertToInt(V2, 64, "unsigned", void 0, prefix2, argument);
-      return x2;
+    webidl.converters["unsigned long long"] = function(V, prefix2, argument) {
+      const x = webidl.util.ConvertToInt(V, 64, "unsigned", void 0, prefix2, argument);
+      return x;
     };
-    webidl.converters["unsigned long"] = function(V2, prefix2, argument) {
-      const x2 = webidl.util.ConvertToInt(V2, 32, "unsigned", void 0, prefix2, argument);
-      return x2;
+    webidl.converters["unsigned long"] = function(V, prefix2, argument) {
+      const x = webidl.util.ConvertToInt(V, 32, "unsigned", void 0, prefix2, argument);
+      return x;
     };
-    webidl.converters["unsigned short"] = function(V2, prefix2, argument, opts) {
-      const x2 = webidl.util.ConvertToInt(V2, 16, "unsigned", opts, prefix2, argument);
-      return x2;
+    webidl.converters["unsigned short"] = function(V, prefix2, argument, opts) {
+      const x = webidl.util.ConvertToInt(V, 16, "unsigned", opts, prefix2, argument);
+      return x;
     };
-    webidl.converters.ArrayBuffer = function(V2, prefix2, argument, opts) {
-      if (webidl.util.Type(V2) !== "Object" || !types2.isAnyArrayBuffer(V2)) {
+    webidl.converters.ArrayBuffer = function(V, prefix2, argument, opts) {
+      if (webidl.util.Type(V) !== "Object" || !types2.isAnyArrayBuffer(V)) {
         throw webidl.errors.conversionFailed({
           prefix: prefix2,
-          argument: `${argument} ("${webidl.util.Stringify(V2)}")`,
+          argument: `${argument} ("${webidl.util.Stringify(V)}")`,
           types: ["ArrayBuffer"]
         });
       }
-      if (opts?.allowShared === false && types2.isSharedArrayBuffer(V2)) {
+      if (opts?.allowShared === false && types2.isSharedArrayBuffer(V)) {
         throw webidl.errors.exception({
           header: "ArrayBuffer",
           message: "SharedArrayBuffer is not allowed."
         });
       }
-      if (V2.resizable || V2.growable) {
+      if (V.resizable || V.growable) {
         throw webidl.errors.exception({
           header: "ArrayBuffer",
           message: "Received a resizable ArrayBuffer."
         });
       }
-      return V2;
+      return V;
     };
-    webidl.converters.TypedArray = function(V2, T2, prefix2, name, opts) {
-      if (webidl.util.Type(V2) !== "Object" || !types2.isTypedArray(V2) || V2.constructor.name !== T2.name) {
+    webidl.converters.TypedArray = function(V, T, prefix2, name, opts) {
+      if (webidl.util.Type(V) !== "Object" || !types2.isTypedArray(V) || V.constructor.name !== T.name) {
         throw webidl.errors.conversionFailed({
           prefix: prefix2,
-          argument: `${name} ("${webidl.util.Stringify(V2)}")`,
-          types: [T2.name]
+          argument: `${name} ("${webidl.util.Stringify(V)}")`,
+          types: [T.name]
         });
       }
-      if (opts?.allowShared === false && types2.isSharedArrayBuffer(V2.buffer)) {
+      if (opts?.allowShared === false && types2.isSharedArrayBuffer(V.buffer)) {
         throw webidl.errors.exception({
           header: "ArrayBuffer",
           message: "SharedArrayBuffer is not allowed."
         });
       }
-      if (V2.buffer.resizable || V2.buffer.growable) {
+      if (V.buffer.resizable || V.buffer.growable) {
         throw webidl.errors.exception({
           header: "ArrayBuffer",
           message: "Received a resizable ArrayBuffer."
         });
       }
-      return V2;
+      return V;
     };
-    webidl.converters.DataView = function(V2, prefix2, name, opts) {
-      if (webidl.util.Type(V2) !== "Object" || !types2.isDataView(V2)) {
+    webidl.converters.DataView = function(V, prefix2, name, opts) {
+      if (webidl.util.Type(V) !== "Object" || !types2.isDataView(V)) {
         throw webidl.errors.exception({
           header: prefix2,
           message: `${name} is not a DataView.`
         });
       }
-      if (opts?.allowShared === false && types2.isSharedArrayBuffer(V2.buffer)) {
+      if (opts?.allowShared === false && types2.isSharedArrayBuffer(V.buffer)) {
         throw webidl.errors.exception({
           header: "ArrayBuffer",
           message: "SharedArrayBuffer is not allowed."
         });
       }
-      if (V2.buffer.resizable || V2.buffer.growable) {
+      if (V.buffer.resizable || V.buffer.growable) {
         throw webidl.errors.exception({
           header: "ArrayBuffer",
           message: "Received a resizable ArrayBuffer."
         });
       }
-      return V2;
+      return V;
     };
-    webidl.converters.BufferSource = function(V2, prefix2, name, opts) {
-      if (types2.isAnyArrayBuffer(V2)) {
-        return webidl.converters.ArrayBuffer(V2, prefix2, name, { ...opts, allowShared: false });
+    webidl.converters.BufferSource = function(V, prefix2, name, opts) {
+      if (types2.isAnyArrayBuffer(V)) {
+        return webidl.converters.ArrayBuffer(V, prefix2, name, { ...opts, allowShared: false });
       }
-      if (types2.isTypedArray(V2)) {
-        return webidl.converters.TypedArray(V2, V2.constructor, prefix2, name, { ...opts, allowShared: false });
+      if (types2.isTypedArray(V)) {
+        return webidl.converters.TypedArray(V, V.constructor, prefix2, name, { ...opts, allowShared: false });
       }
-      if (types2.isDataView(V2)) {
-        return webidl.converters.DataView(V2, prefix2, name, { ...opts, allowShared: false });
+      if (types2.isDataView(V)) {
+        return webidl.converters.DataView(V, prefix2, name, { ...opts, allowShared: false });
       }
       throw webidl.errors.conversionFailed({
         prefix: prefix2,
-        argument: `${name} ("${webidl.util.Stringify(V2)}")`,
+        argument: `${name} ("${webidl.util.Stringify(V)}")`,
         types: ["BufferSource"]
       });
     };
@@ -4125,8 +4125,8 @@ var require_util2 = __commonJS({
       return location;
     }
     function isValidEncodedURL(url2) {
-      for (let i2 = 0; i2 < url2.length; ++i2) {
-        const code = url2.charCodeAt(i2);
+      for (let i = 0; i < url2.length; ++i) {
+        const code = url2.charCodeAt(i);
         if (code > 126 || // Non-US-ASCII + DEL
         code < 32) {
           return false;
@@ -4151,11 +4151,11 @@ var require_util2 = __commonJS({
       return object instanceof Error || (object?.constructor?.name === "Error" || object?.constructor?.name === "DOMException");
     }
     function isValidReasonPhrase(statusText) {
-      for (let i2 = 0; i2 < statusText.length; ++i2) {
-        const c2 = statusText.charCodeAt(i2);
-        if (!(c2 === 9 || // HTAB
-        c2 >= 32 && c2 <= 126 || // SP / VCHAR
-        c2 >= 128 && c2 <= 255)) {
+      for (let i = 0; i < statusText.length; ++i) {
+        const c = statusText.charCodeAt(i);
+        if (!(c === 9 || // HTAB
+        c >= 32 && c <= 126 || // SP / VCHAR
+        c >= 128 && c <= 255)) {
           return false;
         }
       }
@@ -4170,8 +4170,8 @@ var require_util2 = __commonJS({
       const policyHeader = (headersList.get("referrer-policy", true) ?? "").split(",");
       let policy = "";
       if (policyHeader.length > 0) {
-        for (let i2 = policyHeader.length; i2 !== 0; i2--) {
-          const token = policyHeader[i2 - 1].trim();
+        for (let i = policyHeader.length; i !== 0; i--) {
+          const token = policyHeader[i - 1].trim();
           if (referrerPolicyTokens.has(token)) {
             policy = token;
             break;
@@ -4427,8 +4427,8 @@ var require_util2 = __commonJS({
       if (algorithm[3] === "5") {
         return algorithm;
       }
-      for (let i2 = 1; i2 < metadataList.length; ++i2) {
-        const metadata2 = metadataList[i2];
+      for (let i = 1; i < metadataList.length; ++i) {
+        const metadata2 = metadataList[i];
         if (metadata2.algo[3] === "5") {
           algorithm = "sha512";
           break;
@@ -4445,9 +4445,9 @@ var require_util2 = __commonJS({
         return metadataList;
       }
       let pos = 0;
-      for (let i2 = 0; i2 < metadataList.length; ++i2) {
-        if (metadataList[i2].algo === algorithm) {
-          metadataList[pos++] = metadataList[i2];
+      for (let i = 0; i < metadataList.length; ++i) {
+        if (metadataList[i].algo === algorithm) {
+          metadataList[pos++] = metadataList[i];
         }
       }
       metadataList.length = pos;
@@ -4457,9 +4457,9 @@ var require_util2 = __commonJS({
       if (actualValue.length !== expectedValue.length) {
         return false;
       }
-      for (let i2 = 0; i2 < actualValue.length; ++i2) {
-        if (actualValue[i2] !== expectedValue[i2]) {
-          if (actualValue[i2] === "+" && expectedValue[i2] === "-" || actualValue[i2] === "/" && expectedValue[i2] === "_") {
+      for (let i = 0; i < actualValue.length; ++i) {
+        if (actualValue[i] !== expectedValue[i]) {
+          if (actualValue[i] === "+" && expectedValue[i] === "-" || actualValue[i] === "/" && expectedValue[i] === "_") {
             continue;
           }
           return false;
@@ -4469,11 +4469,11 @@ var require_util2 = __commonJS({
     }
     function tryUpgradeRequestToAPotentiallyTrustworthyURL(request2) {
     }
-    function sameOrigin(A2, B2) {
-      if (A2.origin === B2.origin && A2.origin === "null") {
+    function sameOrigin(A, B) {
+      if (A.origin === B.origin && A.origin === "null") {
         return true;
       }
-      if (A2.protocol === B2.protocol && A2.hostname === B2.hostname && A2.port === B2.port) {
+      if (A.protocol === B.protocol && A.hostname === B.hostname && A.port === B.port) {
         return true;
       }
       return false;
@@ -4637,14 +4637,14 @@ var require_util2 = __commonJS({
       let reader;
       try {
         reader = body2.stream.getReader();
-      } catch (e2) {
-        errorSteps(e2);
+      } catch (e) {
+        errorSteps(e);
         return;
       }
       try {
         successSteps(await readAllBytes(reader));
-      } catch (e2) {
-        errorSteps(e2);
+      } catch (e) {
+        errorSteps(e);
       }
     }
     function isReadableStreamLike(stream3) {
@@ -4974,14 +4974,14 @@ var require_file = __commonJS({
     var { webidl } = require_webidl();
     var FileLike = class _FileLike {
       constructor(blobLike, fileName, options = {}) {
-        const n2 = fileName;
-        const t2 = options.type;
-        const d2 = options.lastModified ?? Date.now();
+        const n = fileName;
+        const t = options.type;
+        const d = options.lastModified ?? Date.now();
         this[kState] = {
           blobLike,
-          name: n2,
-          type: t2,
-          lastModified: d2
+          name: n,
+          type: t,
+          lastModified: d
         };
       }
       stream(...args) {
@@ -5124,17 +5124,17 @@ var require_formdata = __commonJS({
         }
       }
       [nodeUtil.inspect.custom](depth, options) {
-        const state3 = this[kState].reduce((a2, b2) => {
-          if (a2[b2.name]) {
-            if (Array.isArray(a2[b2.name])) {
-              a2[b2.name].push(b2.value);
+        const state3 = this[kState].reduce((a, b) => {
+          if (a[b.name]) {
+            if (Array.isArray(a[b.name])) {
+              a[b.name].push(b.value);
             } else {
-              a2[b2.name] = [a2[b2.name], b2.value];
+              a[b.name] = [a[b.name], b.value];
             }
           } else {
-            a2[b2.name] = b2.value;
+            a[b.name] = b.value;
           }
-          return a2;
+          return a;
         }, { __proto__: null });
         options.depth ??= depth;
         options.colors ??= true;
@@ -5192,8 +5192,8 @@ var require_formdata_parser = __commonJS({
     var dd = Buffer.from("--");
     var ddcrlf = Buffer.from("--\r\n");
     function isAsciiString(chars) {
-      for (let i2 = 0; i2 < chars.length; ++i2) {
-        if ((chars.charCodeAt(i2) & ~127) !== 0) {
+      for (let i = 0; i < chars.length; ++i) {
+        if ((chars.charCodeAt(i) & ~127) !== 0) {
           return false;
         }
       }
@@ -5204,8 +5204,8 @@ var require_formdata_parser = __commonJS({
       if (length < 27 || length > 70) {
         return false;
       }
-      for (let i2 = 0; i2 < length; ++i2) {
-        const cp3 = boundary.charCodeAt(i2);
+      for (let i = 0; i < length; ++i) {
+        const cp3 = boundary.charCodeAt(i);
         if (!(cp3 >= 48 && cp3 <= 57 || cp3 >= 65 && cp3 <= 90 || cp3 >= 97 && cp3 <= 122 || cp3 === 39 || cp3 === 45 || cp3 === 95)) {
           return false;
         }
@@ -5412,8 +5412,8 @@ var require_formdata_parser = __commonJS({
       if (buffer3.length < start.length) {
         return false;
       }
-      for (let i2 = 0; i2 < start.length; i2++) {
-        if (start[i2] !== buffer3[position.position + i2]) {
+      for (let i = 0; i < start.length; i++) {
+        if (start[i] !== buffer3[position.position + i]) {
           return false;
         }
       }
@@ -5512,7 +5512,7 @@ Content-Disposition: form-data`;
         const escape2 = (str) => str.replace(/\n/g, "%0A").replace(/\r/g, "%0D").replace(/"/g, "%22");
         const normalizeLinefeeds = (value) => value.replace(/\r?\n|\r/g, "\r\n");
         const blobParts = [];
-        const rn2 = new Uint8Array([13, 10]);
+        const rn = new Uint8Array([13, 10]);
         length = 0;
         let hasUnknownSizeValue = false;
         for (const [name, value] of object) {
@@ -5528,9 +5528,9 @@ ${normalizeLinefeeds(value)}\r
 Content-Type: ${value.type || "application/octet-stream"}\r
 \r
 `);
-            blobParts.push(chunk2, value, rn2);
+            blobParts.push(chunk2, value, rn);
             if (typeof value.size === "number") {
-              length += chunk2.byteLength + value.size + rn2.byteLength;
+              length += chunk2.byteLength + value.size + rn.byteLength;
             } else {
               hasUnknownSizeValue = true;
             }
@@ -5702,8 +5702,8 @@ Content-Type: ${value.type || "application/octet-stream"}\r
       const successSteps = (data) => {
         try {
           promise.resolve(convertBytesToJSValue(data));
-        } catch (e2) {
-          errorSteps(e2);
+        } catch (e) {
+          errorSteps(e);
         }
       };
       if (object[kState].body == null) {
@@ -5808,45 +5808,45 @@ var require_client_h1 = __commonJS({
       let mod;
       try {
         mod = await WebAssembly.compile(require_llhttp_simd_wasm());
-      } catch (e2) {
+      } catch (e) {
         mod = await WebAssembly.compile(llhttpWasmData || require_llhttp_wasm());
       }
       return await WebAssembly.instantiate(mod, {
         env: {
           /* eslint-disable camelcase */
-          wasm_on_url: (p2, at2, len) => {
+          wasm_on_url: (p, at, len) => {
             return 0;
           },
-          wasm_on_status: (p2, at2, len) => {
-            assert4(currentParser.ptr === p2);
-            const start = at2 - currentBufferPtr + currentBufferRef.byteOffset;
+          wasm_on_status: (p, at, len) => {
+            assert4(currentParser.ptr === p);
+            const start = at - currentBufferPtr + currentBufferRef.byteOffset;
             return currentParser.onStatus(new FastBuffer(currentBufferRef.buffer, start, len)) || 0;
           },
-          wasm_on_message_begin: (p2) => {
-            assert4(currentParser.ptr === p2);
+          wasm_on_message_begin: (p) => {
+            assert4(currentParser.ptr === p);
             return currentParser.onMessageBegin() || 0;
           },
-          wasm_on_header_field: (p2, at2, len) => {
-            assert4(currentParser.ptr === p2);
-            const start = at2 - currentBufferPtr + currentBufferRef.byteOffset;
+          wasm_on_header_field: (p, at, len) => {
+            assert4(currentParser.ptr === p);
+            const start = at - currentBufferPtr + currentBufferRef.byteOffset;
             return currentParser.onHeaderField(new FastBuffer(currentBufferRef.buffer, start, len)) || 0;
           },
-          wasm_on_header_value: (p2, at2, len) => {
-            assert4(currentParser.ptr === p2);
-            const start = at2 - currentBufferPtr + currentBufferRef.byteOffset;
+          wasm_on_header_value: (p, at, len) => {
+            assert4(currentParser.ptr === p);
+            const start = at - currentBufferPtr + currentBufferRef.byteOffset;
             return currentParser.onHeaderValue(new FastBuffer(currentBufferRef.buffer, start, len)) || 0;
           },
-          wasm_on_headers_complete: (p2, statusCode, upgrade, shouldKeepAlive) => {
-            assert4(currentParser.ptr === p2);
+          wasm_on_headers_complete: (p, statusCode, upgrade, shouldKeepAlive) => {
+            assert4(currentParser.ptr === p);
             return currentParser.onHeadersComplete(statusCode, Boolean(upgrade), Boolean(shouldKeepAlive)) || 0;
           },
-          wasm_on_body: (p2, at2, len) => {
-            assert4(currentParser.ptr === p2);
-            const start = at2 - currentBufferPtr + currentBufferRef.byteOffset;
+          wasm_on_body: (p, at, len) => {
+            assert4(currentParser.ptr === p);
+            const start = at - currentBufferPtr + currentBufferRef.byteOffset;
             return currentParser.onBody(new FastBuffer(currentBufferRef.buffer, start, len)) || 0;
           },
-          wasm_on_message_complete: (p2) => {
-            assert4(currentParser.ptr === p2);
+          wasm_on_message_complete: (p) => {
+            assert4(currentParser.ptr === p);
             return currentParser.onMessageComplete() || 0;
           }
           /* eslint-enable camelcase */
@@ -6352,8 +6352,8 @@ var require_client_h1 = __commonJS({
         if (client2.destroyed) {
           assert4(client2[kPending] === 0);
           const requests = client2[kQueue].splice(client2[kRunningIdx]);
-          for (let i2 = 0; i2 < requests.length; i2++) {
-            const request2 = requests[i2];
+          for (let i = 0; i < requests.length; i++) {
+            const request2 = requests[i];
             util6.errorRequest(client2, request2, err);
           }
         } else if (client2[kRunning] > 0 && err.code !== "UND_ERR_INFO") {
@@ -6477,7 +6477,7 @@ var require_client_h1 = __commonJS({
       return method !== "GET" && method !== "HEAD" && method !== "OPTIONS" && method !== "TRACE" && method !== "CONNECT";
     }
     function writeH1(client, request2) {
-      const { method, path: path15, host, upgrade, blocking, reset } = request2;
+      const { method, path: path16, host, upgrade, blocking, reset } = request2;
       let { body: body2, headers, contentLength: contentLength2 } = request2;
       const expectsPayload = method === "PUT" || method === "POST" || method === "PATCH" || method === "QUERY" || method === "PROPFIND" || method === "PROPPATCH";
       if (util6.isFormDataLike(body2)) {
@@ -6558,7 +6558,7 @@ var require_client_h1 = __commonJS({
       if (blocking) {
         socket[kBlocking] = true;
       }
-      let header = `${method} ${path15} HTTP/1.1\r
+      let header = `${method} ${path16} HTTP/1.1\r
 `;
       if (typeof host === "string") {
         header += `host: ${host}\r
@@ -6576,12 +6576,12 @@ upgrade: ${upgrade}\r
         header += "connection: close\r\n";
       }
       if (Array.isArray(headers)) {
-        for (let n2 = 0; n2 < headers.length; n2 += 2) {
-          const key = headers[n2 + 0];
-          const val = headers[n2 + 1];
+        for (let n = 0; n < headers.length; n += 2) {
+          const key = headers[n + 0];
+          const val = headers[n + 1];
           if (Array.isArray(val)) {
-            for (let i2 = 0; i2 < val.length; i2++) {
-              header += `${key}: ${val[i2]}\r
+            for (let i = 0; i < val.length; i++) {
+              header += `${key}: ${val[i]}\r
 `;
             }
           } else {
@@ -6656,8 +6656,8 @@ upgrade: ${upgrade}\r
         if (!err) {
           try {
             writer.end();
-          } catch (er2) {
-            err = er2;
+          } catch (er) {
+            err = er;
           }
         }
         writer.destroy(err);
@@ -6979,8 +6979,8 @@ var require_client_h2 = __commonJS({
         if (client2.destroyed) {
           assert4(client2[kPending] === 0);
           const requests = client2[kQueue].splice(client2[kRunningIdx]);
-          for (let i2 = 0; i2 < requests.length; i2++) {
-            const request2 = requests[i2];
+          for (let i = 0; i < requests.length; i++) {
+            const request2 = requests[i];
             util6.errorRequest(client2, request2, err);
           }
         }
@@ -7087,22 +7087,22 @@ var require_client_h2 = __commonJS({
     }
     function writeH2(client, request2) {
       const session = client[kHTTP2Session];
-      const { method, path: path15, host, upgrade, expectContinue, signal, headers: reqHeaders } = request2;
+      const { method, path: path16, host, upgrade, expectContinue, signal, headers: reqHeaders } = request2;
       let { body: body2 } = request2;
       if (upgrade) {
         util6.errorRequest(client, request2, new Error("Upgrade not supported for H2"));
         return false;
       }
       const headers = {};
-      for (let n2 = 0; n2 < reqHeaders.length; n2 += 2) {
-        const key = reqHeaders[n2 + 0];
-        const val = reqHeaders[n2 + 1];
+      for (let n = 0; n < reqHeaders.length; n += 2) {
+        const key = reqHeaders[n + 0];
+        const val = reqHeaders[n + 1];
         if (Array.isArray(val)) {
-          for (let i2 = 0; i2 < val.length; i2++) {
+          for (let i = 0; i < val.length; i++) {
             if (headers[key]) {
-              headers[key] += `,${val[i2]}`;
+              headers[key] += `,${val[i]}`;
             } else {
-              headers[key] = val[i2];
+              headers[key] = val[i];
             }
           }
         } else {
@@ -7184,7 +7184,7 @@ var require_client_h2 = __commonJS({
         });
         return true;
       }
-      headers[HTTP2_HEADER_PATH] = path15;
+      headers[HTTP2_HEADER_PATH] = path16;
       headers[HTTP2_HEADER_SCHEME] = "https";
       const expectsPayload = method === "PUT" || method === "POST" || method === "PATCH";
       if (body2 && typeof body2.read === "function") {
@@ -7537,10 +7537,10 @@ var require_redirect_handler = __commonJS({
           return this.handler.onHeaders(statusCode, headers, resume, statusText);
         }
         const { origin, pathname, search } = util6.parseURL(new URL(this.location, this.opts.origin && new URL(this.opts.path, this.opts.origin)));
-        const path15 = search ? `${pathname}${search}` : pathname;
+        const path16 = search ? `${pathname}${search}` : pathname;
         const crossOrigin = !this.opts.origin || new URL(this.opts.origin).origin !== origin;
         this.opts.headers = cleanRequestHeaders(this.opts.headers, statusCode === 303, crossOrigin);
-        this.opts.path = path15;
+        this.opts.path = path16;
         if (crossOrigin && this.opts.servername != null) {
           this.opts.servername = null;
         }
@@ -7577,9 +7577,9 @@ var require_redirect_handler = __commonJS({
       if (redirectableStatusCodes.indexOf(statusCode) === -1) {
         return null;
       }
-      for (let i2 = 0; i2 < headers.length; i2 += 2) {
-        if (headers[i2].length === 8 && util6.headerNameToString(headers[i2]) === "location") {
-          return headers[i2 + 1];
+      for (let i = 0; i < headers.length; i += 2) {
+        if (headers[i].length === 8 && util6.headerNameToString(headers[i]) === "location") {
+          return headers[i + 1];
         }
       }
     }
@@ -7599,9 +7599,9 @@ var require_redirect_handler = __commonJS({
     function cleanRequestHeaders(headers, removeContent, unknownOrigin) {
       const ret = [];
       if (Array.isArray(headers)) {
-        for (let i2 = 0; i2 < headers.length; i2 += 2) {
-          if (!shouldRemoveHeader(headers[i2], removeContent, unknownOrigin)) {
-            ret.push(headers[i2], headers[i2 + 1]);
+        for (let i = 0; i < headers.length; i += 2) {
+          if (!shouldRemoveHeader(headers[i], removeContent, unknownOrigin)) {
+            ret.push(headers[i], headers[i + 1]);
           }
         }
       } else if (headers && typeof headers === "object") {
@@ -7919,8 +7919,8 @@ var require_client = __commonJS({
       async [kDestroy](err) {
         return new Promise((resolve3) => {
           const requests = this[kQueue].splice(this[kPendingIdx]);
-          for (let i2 = 0; i2 < requests.length; i2++) {
-            const request2 = requests[i2];
+          for (let i = 0; i < requests.length; i++) {
+            const request2 = requests[i];
             util6.errorRequest(this, request2, err);
           }
           const callback = () => {
@@ -7945,8 +7945,8 @@ var require_client = __commonJS({
       if (client[kRunning] === 0 && err.code !== "UND_ERR_INFO" && err.code !== "UND_ERR_SOCKET") {
         assert4(client[kPendingIdx] === client[kRunningIdx]);
         const requests = client[kQueue].splice(client[kRunningIdx]);
-        for (let i2 = 0; i2 < requests.length; i2++) {
-          const request2 = requests[i2];
+        for (let i = 0; i < requests.length; i++) {
+          const request2 = requests[i];
           util6.errorRequest(client, request2, err);
         }
         assert4(client[kSize] === 0);
@@ -8276,7 +8276,7 @@ var require_pool_base = __commonJS({
             pool.emit("drain", origin, [pool, ...targets]);
           }
           if (pool[kClosedResolve] && queue.isEmpty()) {
-            Promise.all(pool[kClients].map((c2) => c2.close())).then(pool[kClosedResolve]);
+            Promise.all(pool[kClients].map((c) => c.close())).then(pool[kClosedResolve]);
           }
         };
         this[kOnConnect] = (origin, targets) => {
@@ -8325,7 +8325,7 @@ var require_pool_base = __commonJS({
       }
       async [kClose]() {
         if (this[kQueue].isEmpty()) {
-          await Promise.all(this[kClients].map((c2) => c2.close()));
+          await Promise.all(this[kClients].map((c) => c.close()));
         } else {
           await new Promise((resolve3) => {
             this[kClosedResolve] = resolve3;
@@ -8340,7 +8340,7 @@ var require_pool_base = __commonJS({
           }
           item.handler.onError(err);
         }
-        await Promise.all(this[kClients].map((c2) => c2.destroy(err)));
+        await Promise.all(this[kClients].map((c) => c.destroy(err)));
       }
       [kDispatch](opts, handler2) {
         const dispatcher = this[kGetDispatcher]();
@@ -8505,14 +8505,14 @@ var require_balanced_pool = __commonJS({
     var kWeight = /* @__PURE__ */ Symbol("kWeight");
     var kMaxWeightPerServer = /* @__PURE__ */ Symbol("kMaxWeightPerServer");
     var kErrorPenalty = /* @__PURE__ */ Symbol("kErrorPenalty");
-    function getGreatestCommonDivisor(a2, b2) {
-      if (a2 === 0) return b2;
-      while (b2 !== 0) {
-        const t2 = b2;
-        b2 = a2 % b2;
-        a2 = t2;
+    function getGreatestCommonDivisor(a, b) {
+      if (a === 0) return b;
+      while (b !== 0) {
+        const t = b;
+        b = a % b;
+        a = t;
       }
-      return a2;
+      return a;
     }
     function defaultFactory(origin, opts) {
       return new Pool(origin, opts);
@@ -8567,8 +8567,8 @@ var require_balanced_pool = __commonJS({
       }
       _updateBalancedPoolStats() {
         let result = 0;
-        for (let i2 = 0; i2 < this[kClients].length; i2++) {
-          result = getGreatestCommonDivisor(this[kClients][i2][kWeight], result);
+        for (let i = 0; i < this[kClients].length; i++) {
+          result = getGreatestCommonDivisor(this[kClients][i][kWeight], result);
         }
         this[kGreatestCommonDivisor] = result;
       }
@@ -8581,7 +8581,7 @@ var require_balanced_pool = __commonJS({
         return this;
       }
       get upstreams() {
-        return this[kClients].filter((dispatcher) => dispatcher.closed !== true && dispatcher.destroyed !== true).map((p2) => p2[kUrl].origin);
+        return this[kClients].filter((dispatcher) => dispatcher.closed !== true && dispatcher.destroyed !== true).map((p) => p[kUrl].origin);
       }
       [kGetDispatcher]() {
         if (this[kClients].length === 0) {
@@ -8591,7 +8591,7 @@ var require_balanced_pool = __commonJS({
         if (!dispatcher) {
           return;
         }
-        const allClientsBusy = this[kClients].map((pool) => pool[kNeedDrain]).reduce((a2, b2) => a2 && b2, true);
+        const allClientsBusy = this[kClients].map((pool) => pool[kNeedDrain]).reduce((a, b) => a && b, true);
         if (allClientsBusy) {
           return;
         }
@@ -8782,10 +8782,10 @@ var require_proxy_agent = __commonJS({
         };
         const {
           origin,
-          path: path15 = "/",
+          path: path16 = "/",
           headers = {}
         } = opts;
-        opts.path = origin + path15;
+        opts.path = origin + path16;
         if (!("host" in headers) && !("Host" in headers)) {
           const { host } = new URL3(origin);
           headers.host = host;
@@ -8928,8 +8928,8 @@ var require_proxy_agent = __commonJS({
     function buildHeaders(headers) {
       if (Array.isArray(headers)) {
         const headersPair = {};
-        for (let i2 = 0; i2 < headers.length; i2 += 2) {
-          headersPair[headers[i2]] = headers[i2 + 1];
+        for (let i = 0; i < headers.length; i += 2) {
+          headersPair[headers[i]] = headers[i + 1];
         }
         return headersPair;
       }
@@ -9038,8 +9038,8 @@ var require_env_http_proxy_agent = __commonJS({
         if (this.#noProxyValue === "*") {
           return false;
         }
-        for (let i2 = 0; i2 < this.#noProxyEntries.length; i2++) {
-          const entry = this.#noProxyEntries[i2];
+        for (let i = 0; i < this.#noProxyEntries.length; i++) {
+          const entry = this.#noProxyEntries[i];
           if (entry.port && entry.port !== port) {
             continue;
           }
@@ -9059,8 +9059,8 @@ var require_env_http_proxy_agent = __commonJS({
         const noProxyValue = this.#opts.noProxy ?? this.#noProxyEnv;
         const noProxySplit = noProxyValue.split(/[,\s]/);
         const noProxyEntries = [];
-        for (let i2 = 0; i2 < noProxySplit.length; i2++) {
-          const entry = noProxySplit[i2];
+        for (let i = 0; i < noProxySplit.length; i++) {
+          const entry = noProxySplit[i];
           if (!entry) {
             continue;
           }
@@ -9677,8 +9677,8 @@ var require_readable = __commonJS({
       if (state3.bufferIndex) {
         const start = state3.bufferIndex;
         const end = state3.buffer.length;
-        for (let n2 = start; n2 < end; n2++) {
-          consumePush(consume2, state3.buffer[n2]);
+        for (let n = start; n < end; n++) {
+          consumePush(consume2, state3.buffer[n]);
         }
       } else {
         for (const chunk of state3.buffer) {
@@ -9714,8 +9714,8 @@ var require_readable = __commonJS({
       }
       const buffer3 = new Uint8Array(Buffer.allocUnsafeSlow(length).buffer);
       let offset = 0;
-      for (let i2 = 0; i2 < chunks.length; ++i2) {
-        const chunk = chunks[i2];
+      for (let i = 0; i < chunks.length; ++i) {
+        const chunk = chunks[i];
         buffer3.set(chunk, offset);
         offset += chunk.length;
       }
@@ -10705,15 +10705,15 @@ var require_mock_utils = __commonJS({
         isPromise
       }
     } = __require("node:util");
-    function matchValue(match2, value) {
-      if (typeof match2 === "string") {
-        return match2 === value;
+    function matchValue(match3, value) {
+      if (typeof match3 === "string") {
+        return match3 === value;
       }
-      if (match2 instanceof RegExp) {
-        return match2.test(value);
+      if (match3 instanceof RegExp) {
+        return match3.test(value);
       }
-      if (typeof match2 === "function") {
-        return match2(value) === true;
+      if (typeof match3 === "function") {
+        return match3(value) === true;
       }
       return false;
     }
@@ -10726,9 +10726,9 @@ var require_mock_utils = __commonJS({
     }
     function getHeaderByName(headers, key) {
       if (Array.isArray(headers)) {
-        for (let i2 = 0; i2 < headers.length; i2 += 2) {
-          if (headers[i2].toLocaleLowerCase() === key.toLocaleLowerCase()) {
-            return headers[i2 + 1];
+        for (let i = 0; i < headers.length; i += 2) {
+          if (headers[i].toLocaleLowerCase() === key.toLocaleLowerCase()) {
+            return headers[i + 1];
           }
         }
         return void 0;
@@ -10767,20 +10767,20 @@ var require_mock_utils = __commonJS({
       }
       return true;
     }
-    function safeUrl(path15) {
-      if (typeof path15 !== "string") {
-        return path15;
+    function safeUrl(path16) {
+      if (typeof path16 !== "string") {
+        return path16;
       }
-      const pathSegments = path15.split("?");
+      const pathSegments = path16.split("?");
       if (pathSegments.length !== 2) {
-        return path15;
+        return path16;
       }
       const qp = new URLSearchParams(pathSegments.pop());
       qp.sort();
       return [...pathSegments, qp.toString()].join("?");
     }
-    function matchKey(mockDispatch2, { path: path15, method, body: body2, headers }) {
-      const pathMatch = matchValue(mockDispatch2.path, path15);
+    function matchKey(mockDispatch2, { path: path16, method, body: body2, headers }) {
+      const pathMatch = matchValue(mockDispatch2.path, path16);
       const methodMatch = matchValue(mockDispatch2.method, method);
       const bodyMatch = typeof mockDispatch2.body !== "undefined" ? matchValue(mockDispatch2.body, body2) : true;
       const headersMatch = matchHeaders(mockDispatch2, headers);
@@ -10802,7 +10802,7 @@ var require_mock_utils = __commonJS({
     function getMockDispatch(mockDispatches, key) {
       const basePath = key.query ? buildURL(key.path, key.query) : key.path;
       const resolvedPath = typeof basePath === "string" ? safeUrl(basePath) : basePath;
-      let matchedMockDispatches = mockDispatches.filter(({ consumed }) => !consumed).filter(({ path: path15 }) => matchValue(safeUrl(path15), resolvedPath));
+      let matchedMockDispatches = mockDispatches.filter(({ consumed }) => !consumed).filter(({ path: path16 }) => matchValue(safeUrl(path16), resolvedPath));
       if (matchedMockDispatches.length === 0) {
         throw new MockNotMatchedError(`Mock dispatch not matched for path '${resolvedPath}'`);
       }
@@ -10840,9 +10840,9 @@ var require_mock_utils = __commonJS({
       }
     }
     function buildKey(opts) {
-      const { path: path15, method, body: body2, headers, query } = opts;
+      const { path: path16, method, body: body2, headers, query } = opts;
       return {
-        path: path15,
+        path: path16,
         method,
         body: body2,
         headers,
@@ -10852,13 +10852,13 @@ var require_mock_utils = __commonJS({
     function generateKeyValues(data) {
       const keys = Object.keys(data);
       const result = [];
-      for (let i2 = 0; i2 < keys.length; ++i2) {
-        const key = keys[i2];
+      for (let i = 0; i < keys.length; ++i) {
+        const key = keys[i];
         const value = data[key];
         const name = Buffer.from(`${key}`);
         if (Array.isArray(value)) {
-          for (let j2 = 0; j2 < value.length; ++j2) {
-            result.push(name, Buffer.from(`${value[j2]}`));
+          for (let j = 0; j < value.length; ++j) {
+            result.push(name, Buffer.from(`${value[j]}`));
           }
         } else {
           result.push(name, Buffer.from(`${value}`));
@@ -11305,10 +11305,10 @@ var require_pending_interceptors_formatter = __commonJS({
       }
       format(pendingInterceptors) {
         const withPrettyHeaders = pendingInterceptors.map(
-          ({ method, path: path15, data: { statusCode }, persist, times, timesInvoked, origin }) => ({
+          ({ method, path: path16, data: { statusCode }, persist, times, timesInvoked, origin }) => ({
             Method: method,
             Origin: origin,
-            Path: path15,
+            Path: path16,
             "Status code": statusCode,
             Persistent: persist ? PERSISTENT : NOT_PERSISTENT,
             Invocations: timesInvoked,
@@ -11989,16 +11989,16 @@ var require_headers = __commonJS({
       return code === 10 || code === 13 || code === 9 || code === 32;
     }
     function headerValueNormalize(potentialValue) {
-      let i2 = 0;
-      let j2 = potentialValue.length;
-      while (j2 > i2 && isHTTPWhiteSpaceCharCode(potentialValue.charCodeAt(j2 - 1))) --j2;
-      while (j2 > i2 && isHTTPWhiteSpaceCharCode(potentialValue.charCodeAt(i2))) ++i2;
-      return i2 === 0 && j2 === potentialValue.length ? potentialValue : potentialValue.substring(i2, j2);
+      let i = 0;
+      let j = potentialValue.length;
+      while (j > i && isHTTPWhiteSpaceCharCode(potentialValue.charCodeAt(j - 1))) --j;
+      while (j > i && isHTTPWhiteSpaceCharCode(potentialValue.charCodeAt(i))) ++i;
+      return i === 0 && j === potentialValue.length ? potentialValue : potentialValue.substring(i, j);
     }
     function fill(headers, object) {
       if (Array.isArray(object)) {
-        for (let i2 = 0; i2 < object.length; ++i2) {
-          const header = object[i2];
+        for (let i = 0; i < object.length; ++i) {
+          const header = object[i];
           if (header.length !== 2) {
             throw webidl.errors.exception({
               header: "Headers constructor",
@@ -12009,8 +12009,8 @@ var require_headers = __commonJS({
         }
       } else if (typeof object === "object" && object !== null) {
         const keys = Object.keys(object);
-        for (let i2 = 0; i2 < keys.length; ++i2) {
-          appendHeader(headers, keys[i2], object[keys[i2]]);
+        for (let i = 0; i < keys.length; ++i) {
+          appendHeader(headers, keys[i], object[keys[i]]);
         }
       } else {
         throw webidl.errors.conversionFailed({
@@ -12040,8 +12040,8 @@ var require_headers = __commonJS({
       }
       return getHeadersList(headers).append(name, value, false);
     }
-    function compareHeaderName(a2, b2) {
-      return a2[0] < b2[0] ? -1 : 1;
+    function compareHeaderName(a, b) {
+      return a[0] < b[0] ? -1 : 1;
     }
     var HeadersList = class _HeadersList {
       /** @type {[string, string][]|null} */
@@ -12172,26 +12172,26 @@ var require_headers = __commonJS({
           const firstValue = iterator2.next().value;
           array[0] = [firstValue[0], firstValue[1].value];
           assert4(firstValue[1].value !== null);
-          for (let i2 = 1, j2 = 0, right = 0, left = 0, pivot = 0, x2, value; i2 < size; ++i2) {
+          for (let i = 1, j = 0, right = 0, left = 0, pivot = 0, x, value; i < size; ++i) {
             value = iterator2.next().value;
-            x2 = array[i2] = [value[0], value[1].value];
-            assert4(x2[1] !== null);
+            x = array[i] = [value[0], value[1].value];
+            assert4(x[1] !== null);
             left = 0;
-            right = i2;
+            right = i;
             while (left < right) {
               pivot = left + (right - left >> 1);
-              if (array[pivot][0] <= x2[0]) {
+              if (array[pivot][0] <= x[0]) {
                 left = pivot + 1;
               } else {
                 right = pivot;
               }
             }
-            if (i2 !== pivot) {
-              j2 = i2;
-              while (j2 > left) {
-                array[j2] = array[--j2];
+            if (i !== pivot) {
+              j = i;
+              while (j > left) {
+                array[j] = array[--j];
               }
-              array[left] = x2;
+              array[left] = x;
             }
           }
           if (!iterator2.next().done) {
@@ -12199,9 +12199,9 @@ var require_headers = __commonJS({
           }
           return array;
         } else {
-          let i2 = 0;
+          let i = 0;
           for (const { 0: name, 1: { value } } of this[kHeadersMap]) {
-            array[i2++] = [name, value];
+            array[i++] = [name, value];
             assert4(value !== null);
           }
           return array.sort(compareHeaderName);
@@ -12329,11 +12329,11 @@ var require_headers = __commonJS({
         if (cookies === null || cookies.length === 1) {
           return this.#headersList[kHeadersSortedMap] = names;
         }
-        for (let i2 = 0; i2 < names.length; ++i2) {
-          const { 0: name, 1: value } = names[i2];
+        for (let i = 0; i < names.length; ++i) {
+          const { 0: name, 1: value } = names[i];
           if (name === "set-cookie") {
-            for (let j2 = 0; j2 < cookies.length; ++j2) {
-              headers.push([name, cookies[j2]]);
+            for (let j = 0; j < cookies.length; ++j) {
+              headers.push([name, cookies[j]]);
             }
           } else {
             headers.push([name, value]);
@@ -12345,17 +12345,17 @@ var require_headers = __commonJS({
         options.depth ??= depth;
         return `Headers ${util6.formatWithOptions(options, this.#headersList.entries)}`;
       }
-      static getHeadersGuard(o2) {
-        return o2.#guard;
+      static getHeadersGuard(o) {
+        return o.#guard;
       }
-      static setHeadersGuard(o2, guard) {
-        o2.#guard = guard;
+      static setHeadersGuard(o, guard) {
+        o.#guard = guard;
       }
-      static getHeadersList(o2) {
-        return o2.#headersList;
+      static getHeadersList(o) {
+        return o.#headersList;
       }
-      static setHeadersList(o2, list) {
-        o2.#headersList = list;
+      static setHeadersList(o, list) {
+        o.#headersList = list;
       }
     };
     var { getHeadersGuard, setHeadersGuard, getHeadersList, setHeadersList } = Headers2;
@@ -12379,19 +12379,19 @@ var require_headers = __commonJS({
         enumerable: false
       }
     });
-    webidl.converters.HeadersInit = function(V2, prefix2, argument) {
-      if (webidl.util.Type(V2) === "Object") {
-        const iterator2 = Reflect.get(V2, Symbol.iterator);
-        if (!util6.types.isProxy(V2) && iterator2 === Headers2.prototype.entries) {
+    webidl.converters.HeadersInit = function(V, prefix2, argument) {
+      if (webidl.util.Type(V) === "Object") {
+        const iterator2 = Reflect.get(V, Symbol.iterator);
+        if (!util6.types.isProxy(V) && iterator2 === Headers2.prototype.entries) {
           try {
-            return getHeadersList(V2).entriesList;
+            return getHeadersList(V).entriesList;
           } catch {
           }
         }
         if (typeof iterator2 === "function") {
-          return webidl.converters["sequence<sequence<ByteString>>"](V2, prefix2, argument, iterator2.bind(V2));
+          return webidl.converters["sequence<sequence<ByteString>>"](V, prefix2, argument, iterator2.bind(V));
         }
-        return webidl.converters["record<ByteString, ByteString>"](V2, prefix2, argument);
+        return webidl.converters["record<ByteString, ByteString>"](V, prefix2, argument);
       }
       throw webidl.errors.conversionFailed({
         prefix: "Headers constructor",
@@ -12660,12 +12660,12 @@ var require_response = __commonJS({
         ...state3
       };
       return new Proxy(response, {
-        get(target, p2) {
-          return p2 in state3 ? state3[p2] : target[p2];
+        get(target, p) {
+          return p in state3 ? state3[p] : target[p];
         },
-        set(target, p2, value) {
-          assert4(!(p2 in state3));
-          target[p2] = value;
+        set(target, p, value) {
+          assert4(!(p in state3));
+          target[p] = value;
           return true;
         }
       });
@@ -12756,32 +12756,32 @@ var require_response = __commonJS({
     webidl.converters.URLSearchParams = webidl.interfaceConverter(
       URLSearchParams
     );
-    webidl.converters.XMLHttpRequestBodyInit = function(V2, prefix2, name) {
-      if (typeof V2 === "string") {
-        return webidl.converters.USVString(V2, prefix2, name);
+    webidl.converters.XMLHttpRequestBodyInit = function(V, prefix2, name) {
+      if (typeof V === "string") {
+        return webidl.converters.USVString(V, prefix2, name);
       }
-      if (isBlobLike(V2)) {
-        return webidl.converters.Blob(V2, prefix2, name, { strict: false });
+      if (isBlobLike(V)) {
+        return webidl.converters.Blob(V, prefix2, name, { strict: false });
       }
-      if (ArrayBuffer.isView(V2) || types2.isArrayBuffer(V2)) {
-        return webidl.converters.BufferSource(V2, prefix2, name);
+      if (ArrayBuffer.isView(V) || types2.isArrayBuffer(V)) {
+        return webidl.converters.BufferSource(V, prefix2, name);
       }
-      if (util6.isFormDataLike(V2)) {
-        return webidl.converters.FormData(V2, prefix2, name, { strict: false });
+      if (util6.isFormDataLike(V)) {
+        return webidl.converters.FormData(V, prefix2, name, { strict: false });
       }
-      if (V2 instanceof URLSearchParams) {
-        return webidl.converters.URLSearchParams(V2, prefix2, name);
+      if (V instanceof URLSearchParams) {
+        return webidl.converters.URLSearchParams(V, prefix2, name);
       }
-      return webidl.converters.DOMString(V2, prefix2, name);
+      return webidl.converters.DOMString(V, prefix2, name);
     };
-    webidl.converters.BodyInit = function(V2, prefix2, argument) {
-      if (V2 instanceof ReadableStream) {
-        return webidl.converters.ReadableStream(V2, prefix2, argument);
+    webidl.converters.BodyInit = function(V, prefix2, argument) {
+      if (V instanceof ReadableStream) {
+        return webidl.converters.ReadableStream(V, prefix2, argument);
       }
-      if (V2?.[Symbol.asyncIterator]) {
-        return V2;
+      if (V?.[Symbol.asyncIterator]) {
+        return V;
       }
-      return webidl.converters.XMLHttpRequestBodyInit(V2, prefix2, argument);
+      return webidl.converters.XMLHttpRequestBodyInit(V, prefix2, argument);
     };
     webidl.converters.ResponseInit = webidl.dictionaryConverter([
       {
@@ -13450,14 +13450,14 @@ var require_request2 = __commonJS({
     webidl.converters.Request = webidl.interfaceConverter(
       Request
     );
-    webidl.converters.RequestInfo = function(V2, prefix2, argument) {
-      if (typeof V2 === "string") {
-        return webidl.converters.USVString(V2, prefix2, argument);
+    webidl.converters.RequestInfo = function(V, prefix2, argument) {
+      if (typeof V === "string") {
+        return webidl.converters.USVString(V, prefix2, argument);
       }
-      if (V2 instanceof Request) {
-        return webidl.converters.Request(V2, prefix2, argument);
+      if (V instanceof Request) {
+        return webidl.converters.Request(V, prefix2, argument);
       }
-      return webidl.converters.USVString(V2, prefix2, argument);
+      return webidl.converters.USVString(V, prefix2, argument);
     };
     webidl.converters.AbortSignal = webidl.interfaceConverter(
       AbortSignal
@@ -13653,18 +13653,18 @@ var require_fetch = __commonJS({
     }
     function fetch2(input, init = void 0) {
       webidl.argumentLengthCheck(arguments, 1, "globalThis.fetch");
-      let p2 = createDeferredPromise();
+      let p = createDeferredPromise();
       let requestObject;
       try {
         requestObject = new Request(input, init);
-      } catch (e2) {
-        p2.reject(e2);
-        return p2.promise;
+      } catch (e) {
+        p.reject(e);
+        return p.promise;
       }
       const request2 = requestObject[kState];
       if (requestObject.signal.aborted) {
-        abortFetch(p2, request2, null, requestObject.signal.reason);
-        return p2.promise;
+        abortFetch(p, request2, null, requestObject.signal.reason);
+        return p.promise;
       }
       const globalObject = request2.client.globalObject;
       if (globalObject?.constructor?.name === "ServiceWorkerGlobalScope") {
@@ -13680,7 +13680,7 @@ var require_fetch = __commonJS({
           assert4(controller != null);
           controller.abort(requestObject.signal.reason);
           const realResponse = responseObject?.deref();
-          abortFetch(p2, request2, realResponse, requestObject.signal.reason);
+          abortFetch(p, request2, realResponse, requestObject.signal.reason);
         }
       );
       const processResponse = (response) => {
@@ -13688,16 +13688,16 @@ var require_fetch = __commonJS({
           return;
         }
         if (response.aborted) {
-          abortFetch(p2, request2, responseObject, controller.serializedAbortReason);
+          abortFetch(p, request2, responseObject, controller.serializedAbortReason);
           return;
         }
         if (response.type === "error") {
-          p2.reject(new TypeError("fetch failed", { cause: response.error }));
+          p.reject(new TypeError("fetch failed", { cause: response.error }));
           return;
         }
         responseObject = new WeakRef(fromInnerResponse(response, "immutable"));
-        p2.resolve(responseObject.deref());
-        p2 = null;
+        p.resolve(responseObject.deref());
+        p = null;
       };
       controller = fetching({
         request: request2,
@@ -13706,7 +13706,7 @@ var require_fetch = __commonJS({
         dispatcher: requestObject[kDispatcher]
         // undici
       });
-      return p2.promise;
+      return p.promise;
     }
     function finalizeAndReportTiming(response, initiatorType = "other") {
       if (response.type === "error" && response.aborted) {
@@ -13741,9 +13741,9 @@ var require_fetch = __commonJS({
       );
     }
     var markResourceTiming = performance.markResourceTiming;
-    function abortFetch(p2, request2, responseObject, error2) {
-      if (p2) {
-        p2.reject(error2);
+    function abortFetch(p, request2, responseObject, error2) {
+      if (p) {
+        p.reject(error2);
       }
       if (request2.body != null && isReadable(request2.body?.stream)) {
         request2.body.stream.cancel(error2).catch((err) => {
@@ -14349,14 +14349,14 @@ var require_fetch = __commonJS({
             fetchParams.processRequestEndOfBody();
           }
         };
-        const processBodyError = (e2) => {
+        const processBodyError = (e) => {
           if (isCancelled(fetchParams)) {
             return;
           }
-          if (e2.name === "AbortError") {
+          if (e.name === "AbortError") {
             fetchParams.controller.abort();
           } else {
-            fetchParams.controller.terminate(e2);
+            fetchParams.controller.terminate(e);
           }
         };
         requestBody = (async function* () {
@@ -14507,8 +14507,8 @@ var require_fetch = __commonJS({
               }
               let location = "";
               const headersList = new HeadersList();
-              for (let i2 = 0; i2 < rawHeaders.length; i2 += 2) {
-                headersList.append(bufferToLowerCasedHeaderName(rawHeaders[i2]), rawHeaders[i2 + 1].toString("latin1"), true);
+              for (let i = 0; i < rawHeaders.length; i += 2) {
+                headersList.append(bufferToLowerCasedHeaderName(rawHeaders[i]), rawHeaders[i + 1].toString("latin1"), true);
               }
               location = headersList.get("location", true);
               const decoders = [];
@@ -14521,8 +14521,8 @@ var require_fetch = __commonJS({
                   this.abort(new Error(`too many content-encodings in response: ${codings.length}, maximum allowed is ${maxContentEncodings}`));
                   return true;
                 }
-                for (let i2 = codings.length - 1; i2 >= 0; --i2) {
-                  const coding = codings[i2].trim();
+                for (let i = codings.length - 1; i >= 0; --i) {
+                  const coding = codings[i].trim();
                   if (coding === "x-gzip" || coding === "gzip") {
                     decoders.push(zlib2.createGunzip({
                       // Be less strict when decoding compressed responses, since sometimes
@@ -14590,8 +14590,8 @@ var require_fetch = __commonJS({
                 return;
               }
               const headersList = new HeadersList();
-              for (let i2 = 0; i2 < rawHeaders.length; i2 += 2) {
-                headersList.append(bufferToLowerCasedHeaderName(rawHeaders[i2]), rawHeaders[i2 + 1].toString("latin1"), true);
+              for (let i = 0; i < rawHeaders.length; i += 2) {
+                headersList.append(bufferToLowerCasedHeaderName(rawHeaders[i]), rawHeaders[i + 1].toString("latin1"), true);
               }
               resolve3({
                 status,
@@ -15073,8 +15073,8 @@ var require_util4 = __commonJS({
         }
       })();
     }
-    function fireAProgressEvent(e2, reader) {
-      const event = new ProgressEvent(e2, {
+    function fireAProgressEvent(e, reader) {
+      const event = new ProgressEvent(e, {
         bubbles: false,
         cancelable: false
       });
@@ -15139,25 +15139,25 @@ var require_util4 = __commonJS({
       return new TextDecoder(encoding).decode(sliced);
     }
     function BOMSniffing(ioQueue) {
-      const [a2, b2, c2] = ioQueue;
-      if (a2 === 239 && b2 === 187 && c2 === 191) {
+      const [a, b, c] = ioQueue;
+      if (a === 239 && b === 187 && c === 191) {
         return "UTF-8";
-      } else if (a2 === 254 && b2 === 255) {
+      } else if (a === 254 && b === 255) {
         return "UTF-16BE";
-      } else if (a2 === 255 && b2 === 254) {
+      } else if (a === 255 && b === 254) {
         return "UTF-16LE";
       }
       return null;
     }
     function combineByteSequences(sequences) {
-      const size = sequences.reduce((a2, b2) => {
-        return a2 + b2.byteLength;
+      const size = sequences.reduce((a, b) => {
+        return a + b.byteLength;
       }, 0);
       let offset = 0;
-      return sequences.reduce((a2, b2) => {
-        a2.set(b2, offset);
-        offset += b2.byteLength;
-        return a2;
+      return sequences.reduce((a, b) => {
+        a.set(b, offset);
+        offset += b.byteLength;
+        return a;
       }, new Uint8Array(size));
     }
     module.exports = {
@@ -15444,9 +15444,9 @@ var require_util5 = __commonJS({
     var assert4 = __require("node:assert");
     var { URLSerializer } = require_data_url();
     var { isValidHeaderName } = require_util2();
-    function urlEquals(A2, B2, excludeFragment = false) {
-      const serializedA = URLSerializer(A2, excludeFragment);
-      const serializedB = URLSerializer(B2, excludeFragment);
+    function urlEquals(A, B, excludeFragment = false) {
+      const serializedA = URLSerializer(A, excludeFragment);
+      const serializedB = URLSerializer(B, excludeFragment);
       return serializedA === serializedB;
     }
     function getFieldValues(header) {
@@ -15500,11 +15500,11 @@ var require_cache = __commonJS({
         webidl.argumentLengthCheck(arguments, 1, prefix2);
         request2 = webidl.converters.RequestInfo(request2, prefix2, "request");
         options = webidl.converters.CacheQueryOptions(options, prefix2, "options");
-        const p2 = this.#internalMatchAll(request2, options, 1);
-        if (p2.length === 0) {
+        const p = this.#internalMatchAll(request2, options, 1);
+        if (p.length === 0) {
           return;
         }
-        return p2[0];
+        return p[0];
       }
       async matchAll(request2 = void 0, options = {}) {
         webidl.brandCheck(this, _Cache);
@@ -15540,8 +15540,8 @@ var require_cache = __commonJS({
           if (typeof request2 === "string") {
             continue;
           }
-          const r2 = request2[kState];
-          if (!urlIsHttpHttpsScheme(r2.url) || r2.method !== "GET") {
+          const r = request2[kState];
+          if (!urlIsHttpHttpsScheme(r.url) || r.method !== "GET") {
             throw webidl.errors.exception({
               header: prefix2,
               message: "Expected http/s scheme when method is not GET."
@@ -15550,19 +15550,19 @@ var require_cache = __commonJS({
         }
         const fetchControllers = [];
         for (const request2 of requests) {
-          const r2 = new Request(request2)[kState];
-          if (!urlIsHttpHttpsScheme(r2.url)) {
+          const r = new Request(request2)[kState];
+          if (!urlIsHttpHttpsScheme(r.url)) {
             throw webidl.errors.exception({
               header: prefix2,
               message: "Expected http/s scheme."
             });
           }
-          r2.initiator = "fetch";
-          r2.destination = "subresource";
-          requestList.push(r2);
+          r.initiator = "fetch";
+          r.destination = "subresource";
+          requestList.push(r);
           const responsePromise = createDeferredPromise();
           fetchControllers.push(fetching({
-            request: r2,
+            request: r,
             processResponse(response) {
               if (response.type === "error" || response.status === 206 || response.status < 200 || response.status > 299) {
                 responsePromise.reject(webidl.errors.exception({
@@ -15595,8 +15595,8 @@ var require_cache = __commonJS({
           }));
           responsePromises.push(responsePromise.promise);
         }
-        const p2 = Promise.all(responsePromises);
-        const responses = await p2;
+        const p = Promise.all(responsePromises);
+        const responses = await p;
         const operations = [];
         let index = 0;
         for (const response of responses) {
@@ -15615,8 +15615,8 @@ var require_cache = __commonJS({
         let errorData = null;
         try {
           this.#batchCacheOperations(operations);
-        } catch (e2) {
-          errorData = e2;
+        } catch (e) {
+          errorData = e;
         }
         queueMicrotask(() => {
           if (errorData === null) {
@@ -15696,8 +15696,8 @@ var require_cache = __commonJS({
         let errorData = null;
         try {
           this.#batchCacheOperations(operations);
-        } catch (e2) {
-          errorData = e2;
+        } catch (e) {
+          errorData = e;
         }
         queueMicrotask(() => {
           if (errorData === null) {
@@ -15714,20 +15714,20 @@ var require_cache = __commonJS({
         webidl.argumentLengthCheck(arguments, 1, prefix2);
         request2 = webidl.converters.RequestInfo(request2, prefix2, "request");
         options = webidl.converters.CacheQueryOptions(options, prefix2, "options");
-        let r2 = null;
+        let r = null;
         if (request2 instanceof Request) {
-          r2 = request2[kState];
-          if (r2.method !== "GET" && !options.ignoreMethod) {
+          r = request2[kState];
+          if (r.method !== "GET" && !options.ignoreMethod) {
             return false;
           }
         } else {
           assert4(typeof request2 === "string");
-          r2 = new Request(request2)[kState];
+          r = new Request(request2)[kState];
         }
         const operations = [];
         const operation = {
           type: "delete",
-          request: r2,
+          request: r,
           options
         };
         operations.push(operation);
@@ -15736,8 +15736,8 @@ var require_cache = __commonJS({
         let requestResponses;
         try {
           requestResponses = this.#batchCacheOperations(operations);
-        } catch (e2) {
-          errorData = e2;
+        } catch (e) {
+          errorData = e;
         }
         queueMicrotask(() => {
           if (errorData === null) {
@@ -15759,15 +15759,15 @@ var require_cache = __commonJS({
         const prefix2 = "Cache.keys";
         if (request2 !== void 0) request2 = webidl.converters.RequestInfo(request2, prefix2, "request");
         options = webidl.converters.CacheQueryOptions(options, prefix2, "options");
-        let r2 = null;
+        let r = null;
         if (request2 !== void 0) {
           if (request2 instanceof Request) {
-            r2 = request2[kState];
-            if (r2.method !== "GET" && !options.ignoreMethod) {
+            r = request2[kState];
+            if (r.method !== "GET" && !options.ignoreMethod) {
               return [];
             }
           } else if (typeof request2 === "string") {
-            r2 = new Request(request2)[kState];
+            r = new Request(request2)[kState];
           }
         }
         const promise = createDeferredPromise();
@@ -15777,7 +15777,7 @@ var require_cache = __commonJS({
             requests.push(requestResponse[0]);
           }
         } else {
-          const requestResponses = this.#queryCache(r2, options);
+          const requestResponses = this.#queryCache(r, options);
           for (const requestResponse of requestResponses) {
             requests.push(requestResponse[0]);
           }
@@ -15841,14 +15841,14 @@ var require_cache = __commonJS({
                   message: "put operation should have an associated response"
                 });
               }
-              const r2 = operation.request;
-              if (!urlIsHttpHttpsScheme(r2.url)) {
+              const r = operation.request;
+              if (!urlIsHttpHttpsScheme(r.url)) {
                 throw webidl.errors.exception({
                   header: "Cache.#batchCacheOperations",
                   message: "expected http or https scheme"
                 });
               }
-              if (r2.method !== "GET") {
+              if (r.method !== "GET") {
                 throw webidl.errors.exception({
                   header: "Cache.#batchCacheOperations",
                   message: "not get method"
@@ -15872,10 +15872,10 @@ var require_cache = __commonJS({
             resultList.push([operation.request, operation.response]);
           }
           return resultList;
-        } catch (e2) {
+        } catch (e) {
           this.#relevantRequestResponseList.length = 0;
           this.#relevantRequestResponseList = backupCache;
-          throw e2;
+          throw e;
         }
       }
       /**
@@ -15931,15 +15931,15 @@ var require_cache = __commonJS({
         return true;
       }
       #internalMatchAll(request2, options, maxResponses = Infinity) {
-        let r2 = null;
+        let r = null;
         if (request2 !== void 0) {
           if (request2 instanceof Request) {
-            r2 = request2[kState];
-            if (r2.method !== "GET" && !options.ignoreMethod) {
+            r = request2[kState];
+            if (r.method !== "GET" && !options.ignoreMethod) {
               return [];
             }
           } else if (typeof request2 === "string") {
-            r2 = new Request(request2)[kState];
+            r = new Request(request2)[kState];
           }
         }
         const responses = [];
@@ -15948,7 +15948,7 @@ var require_cache = __commonJS({
             responses.push(requestResponse[1]);
           }
         } else {
-          const requestResponses = this.#queryCache(r2, options);
+          const requestResponses = this.#queryCache(r, options);
           for (const requestResponse of requestResponses) {
             responses.push(requestResponse[1]);
           }
@@ -16140,8 +16140,8 @@ var require_util6 = __commonJS({
   "node_modules/undici/lib/web/cookies/util.js"(exports2, module) {
     "use strict";
     function isCTLExcludingHtab(value) {
-      for (let i2 = 0; i2 < value.length; ++i2) {
-        const code = value.charCodeAt(i2);
+      for (let i = 0; i < value.length; ++i) {
+        const code = value.charCodeAt(i);
         if (code >= 0 && code <= 8 || code >= 10 && code <= 31 || code === 127) {
           return true;
         }
@@ -16149,8 +16149,8 @@ var require_util6 = __commonJS({
       return false;
     }
     function validateCookieName(name) {
-      for (let i2 = 0; i2 < name.length; ++i2) {
-        const code = name.charCodeAt(i2);
+      for (let i = 0; i < name.length; ++i) {
+        const code = name.charCodeAt(i);
         if (code < 33 || // exclude CTLs (0-31), SP and HT
         code > 126 || // exclude non-ascii and DEL
         code === 34 || // "
@@ -16176,16 +16176,16 @@ var require_util6 = __commonJS({
     }
     function validateCookieValue(value) {
       let len = value.length;
-      let i2 = 0;
+      let i = 0;
       if (value[0] === '"') {
         if (len === 1 || value[len - 1] !== '"') {
           throw new Error("Invalid cookie value");
         }
         --len;
-        ++i2;
+        ++i;
       }
-      while (i2 < len) {
-        const code = value.charCodeAt(i2++);
+      while (i < len) {
+        const code = value.charCodeAt(i++);
         if (code < 33 || // exclude CTLs (0-31)
         code > 126 || // non-ascii and DEL (127)
         code === 34 || // "
@@ -16196,9 +16196,9 @@ var require_util6 = __commonJS({
         }
       }
     }
-    function validateCookiePath(path15) {
-      for (let i2 = 0; i2 < path15.length; ++i2) {
-        const code = path15.charCodeAt(i2);
+    function validateCookiePath(path16) {
+      for (let i = 0; i < path16.length; ++i) {
+        const code = path16.charCodeAt(i);
         if (code < 32 || // exclude CTLs (0-31)
         code > 126 || // exclude DEL and non-ascii
         code === 59) {
@@ -16219,13 +16219,13 @@ var require_util6 = __commonJS({
         throw new Error("Invalid cookie domain");
       }
       let labelLength = 0;
-      for (let i2 = 0; i2 < domain.length; ++i2) {
-        const code = domain.charCodeAt(i2);
+      for (let i = 0; i < domain.length; ++i) {
+        const code = domain.charCodeAt(i);
         if (code === 46) {
           if (labelLength === 0) {
             throw new Error("Invalid cookie domain");
           }
-          if (domain.charCodeAt(i2 - 1) === 45) {
+          if (domain.charCodeAt(i - 1) === 45) {
             throw new Error("Invalid cookie domain");
           }
           labelLength = 0;
@@ -16268,7 +16268,7 @@ var require_util6 = __commonJS({
       "Nov",
       "Dec"
     ];
-    var IMFPaddedNumbers = Array(61).fill(0).map((_2, i2) => i2.toString().padStart(2, "0"));
+    var IMFPaddedNumbers = Array(61).fill(0).map((_, i) => i.toString().padStart(2, "0"));
     function toIMFDate(date) {
       if (typeof date === "number") {
         date = new Date(date);
@@ -16969,8 +16969,8 @@ var require_util7 = __commonJS({
     function isClosed(ws) {
       return ws[kReadyState] === states.CLOSED;
     }
-    function fireEvent(e2, target, eventFactory = (type, init) => new Event(type, init), eventInitDict = {}) {
-      const event = eventFactory(e2, eventInitDict);
+    function fireEvent(e, target, eventFactory = (type, init) => new Event(type, init), eventInitDict = {}) {
+      const event = eventFactory(e, eventInitDict);
       target.dispatchEvent(event);
     }
     function websocketMessageReceived(ws, type, data) {
@@ -17007,8 +17007,8 @@ var require_util7 = __commonJS({
       if (protocol.length === 0) {
         return false;
       }
-      for (let i2 = 0; i2 < protocol.length; ++i2) {
-        const code = protocol.charCodeAt(i2);
+      for (let i = 0; i < protocol.length; ++i) {
+        const code = protocol.charCodeAt(i);
         if (code < 33 || // CTL, contains SP (0x20) and HT (0x09)
         code > 126 || code === 34 || // "
         code === 40 || // (
@@ -17093,8 +17093,8 @@ var require_util7 = __commonJS({
       if (value.length === 0) {
         return false;
       }
-      for (let i2 = 0; i2 < value.length; i2++) {
-        const byte = value.charCodeAt(i2);
+      for (let i = 0; i < value.length; i++) {
+        const byte = value.charCodeAt(i);
         if (byte < 48 || byte > 57) {
           return false;
         }
@@ -17146,8 +17146,8 @@ var require_frame = __commonJS({
       crypto5 = {
         // not full compatibility, but minimum.
         randomFillSync: function randomFillSync(buffer4, _offset, _size) {
-          for (let i2 = 0; i2 < buffer4.length; ++i2) {
-            buffer4[i2] = Math.random() * 255 | 0;
+          for (let i = 0; i < buffer4.length; ++i) {
+            buffer4[i] = Math.random() * 255 | 0;
           }
           return buffer4;
         }
@@ -17196,8 +17196,8 @@ var require_frame = __commonJS({
           buffer4.writeUIntBE(bodyLength, 4, 6);
         }
         buffer4[1] |= 128;
-        for (let i2 = 0; i2 < bodyLength; ++i2) {
-          buffer4[offset + i2] = frameData[i2] ^ maskKey[i2 & 3];
+        for (let i = 0; i < bodyLength; ++i) {
+          buffer4[offset + i] = frameData[i] ^ maskKey[i & 3];
         }
         return buffer4;
       }
@@ -17537,7 +17537,7 @@ var require_receiver = __commonJS({
        * @param {Buffer} chunk
        * @param {() => void} callback
        */
-      _write(chunk, _2, callback) {
+      _write(chunk, _, callback) {
         this.#buffers.push(chunk);
         this.#byteOffset += chunk.length;
         this.#loop = true;
@@ -17723,34 +17723,34 @@ var require_receiver = __commonJS({
        * @param {number} n
        * @returns {Buffer}
        */
-      consume(n2) {
-        if (n2 > this.#byteOffset) {
+      consume(n) {
+        if (n > this.#byteOffset) {
           throw new Error("Called consume() before buffers satiated.");
-        } else if (n2 === 0) {
+        } else if (n === 0) {
           return emptyBuffer;
         }
-        if (this.#buffers[0].length === n2) {
+        if (this.#buffers[0].length === n) {
           this.#byteOffset -= this.#buffers[0].length;
           return this.#buffers.shift();
         }
-        const buffer3 = Buffer.allocUnsafe(n2);
+        const buffer3 = Buffer.allocUnsafe(n);
         let offset = 0;
-        while (offset !== n2) {
+        while (offset !== n) {
           const next = this.#buffers[0];
           const { length } = next;
-          if (length + offset === n2) {
+          if (length + offset === n) {
             buffer3.set(this.#buffers.shift(), offset);
             break;
-          } else if (length + offset > n2) {
-            buffer3.set(next.subarray(0, n2 - offset), offset);
-            this.#buffers[0] = next.subarray(n2 - offset);
+          } else if (length + offset > n) {
+            buffer3.set(next.subarray(0, n - offset), offset);
+            this.#buffers[0] = next.subarray(n - offset);
             break;
           } else {
             buffer3.set(this.#buffers.shift(), offset);
             offset += next.length;
           }
         }
-        this.#byteOffset -= n2;
+        this.#byteOffset -= n;
         return buffer3;
       }
       writeFragments(fragment) {
@@ -18000,8 +18000,8 @@ var require_websocket = __commonJS({
         let urlRecord;
         try {
           urlRecord = new URL(url2, baseURL);
-        } catch (e2) {
-          throw new DOMException(e2, "SyntaxError");
+        } catch (e) {
+          throw new DOMException(e, "SyntaxError");
         }
         if (urlRecord.protocol === "http:") {
           urlRecord.protocol = "ws:";
@@ -18020,10 +18020,10 @@ var require_websocket = __commonJS({
         if (typeof protocols === "string") {
           protocols = [protocols];
         }
-        if (protocols.length !== new Set(protocols.map((p2) => p2.toLowerCase())).size) {
+        if (protocols.length !== new Set(protocols.map((p) => p.toLowerCase())).size) {
           throw new DOMException("Invalid Sec-WebSocket-Protocol value", "SyntaxError");
         }
-        if (protocols.length > 0 && !protocols.every((p2) => isValidSubprotocol(p2))) {
+        if (protocols.length > 0 && !protocols.every((p) => isValidSubprotocol(p))) {
           throw new DOMException("Invalid Sec-WebSocket-Protocol value", "SyntaxError");
         }
         this[kWebSocketURL] = new URL(urlRecord.href);
@@ -18271,11 +18271,11 @@ var require_websocket = __commonJS({
     webidl.converters["sequence<DOMString>"] = webidl.sequenceConverter(
       webidl.converters.DOMString
     );
-    webidl.converters["DOMString or sequence<DOMString>"] = function(V2, prefix2, argument) {
-      if (webidl.util.Type(V2) === "Object" && Symbol.iterator in V2) {
-        return webidl.converters["sequence<DOMString>"](V2);
+    webidl.converters["DOMString or sequence<DOMString>"] = function(V, prefix2, argument) {
+      if (webidl.util.Type(V) === "Object" && Symbol.iterator in V) {
+        return webidl.converters["sequence<DOMString>"](V);
       }
-      return webidl.converters.DOMString(V2, prefix2, argument);
+      return webidl.converters.DOMString(V, prefix2, argument);
     };
     webidl.converters.WebSocketInit = webidl.dictionaryConverter([
       {
@@ -18293,22 +18293,22 @@ var require_websocket = __commonJS({
         converter: webidl.nullableConverter(webidl.converters.HeadersInit)
       }
     ]);
-    webidl.converters["DOMString or sequence<DOMString> or WebSocketInit"] = function(V2) {
-      if (webidl.util.Type(V2) === "Object" && !(Symbol.iterator in V2)) {
-        return webidl.converters.WebSocketInit(V2);
+    webidl.converters["DOMString or sequence<DOMString> or WebSocketInit"] = function(V) {
+      if (webidl.util.Type(V) === "Object" && !(Symbol.iterator in V)) {
+        return webidl.converters.WebSocketInit(V);
       }
-      return { protocols: webidl.converters["DOMString or sequence<DOMString>"](V2) };
+      return { protocols: webidl.converters["DOMString or sequence<DOMString>"](V) };
     };
-    webidl.converters.WebSocketSendData = function(V2) {
-      if (webidl.util.Type(V2) === "Object") {
-        if (isBlobLike(V2)) {
-          return webidl.converters.Blob(V2, { strict: false });
+    webidl.converters.WebSocketSendData = function(V) {
+      if (webidl.util.Type(V) === "Object") {
+        if (isBlobLike(V)) {
+          return webidl.converters.Blob(V, { strict: false });
         }
-        if (ArrayBuffer.isView(V2) || types2.isArrayBuffer(V2)) {
-          return webidl.converters.BufferSource(V2);
+        if (ArrayBuffer.isView(V) || types2.isArrayBuffer(V)) {
+          return webidl.converters.BufferSource(V);
         }
       }
-      return webidl.converters.USVString(V2);
+      return webidl.converters.USVString(V);
     };
     function onParserDrain() {
       this.ws[kResponse].socket.resume();
@@ -18340,8 +18340,8 @@ var require_util8 = __commonJS({
     }
     function isASCIINumber(value) {
       if (value.length === 0) return false;
-      for (let i2 = 0; i2 < value.length; i2++) {
-        if (value.charCodeAt(i2) < 48 || value.charCodeAt(i2) > 57) return false;
+      for (let i = 0; i < value.length; i++) {
+        if (value.charCodeAt(i) < 48 || value.charCodeAt(i) > 57) return false;
       }
       return true;
     }
@@ -18382,16 +18382,16 @@ var require_eventsource_stream = __commonJS({
       if (start >= buffer4.length) {
         return false;
       }
-      for (let i2 = start; i2 < buffer4.length; i2++) {
-        if (buffer4[i2] < 48 || buffer4[i2] > 57) {
+      for (let i = start; i < buffer4.length; i++) {
+        if (buffer4[i] < 48 || buffer4[i] > 57) {
           return false;
         }
       }
       return true;
     }
     function isValidLastEventIdBytes(buffer4, start) {
-      for (let i2 = start; i2 < buffer4.length; i2++) {
-        if (buffer4[i2] === 0) {
+      for (let i = start; i < buffer4.length; i++) {
+        if (buffer4[i] === 0) {
           return false;
         }
       }
@@ -18401,8 +18401,8 @@ var require_eventsource_stream = __commonJS({
       if (length !== field.length) {
         return false;
       }
-      for (let i2 = 0; i2 < length; i2++) {
-        if (line[i2] !== field[i2]) {
+      for (let i = 0; i < length; i++) {
+        if (line[i] !== field[i]) {
           return false;
         }
       }
@@ -18691,10 +18691,10 @@ ${value}`;
         }
         const chunks = [];
         let length = 0;
-        for (let i2 = this.lineChunkIndex; i2 <= this.chunkIndex; i2++) {
-          const chunk = this.chunks[i2];
-          const start = i2 === this.lineChunkIndex ? this.linePos : 0;
-          const end = i2 === this.chunkIndex ? this.pos : chunk.length;
+        for (let i = this.lineChunkIndex; i <= this.chunkIndex; i++) {
+          const chunk = this.chunks[i];
+          const start = i === this.lineChunkIndex ? this.linePos : 0;
+          const end = i === this.chunkIndex ? this.pos : chunk.length;
           const slice = chunk.subarray(start, end);
           length += slice.length;
           chunks.push(slice);
@@ -18831,8 +18831,8 @@ var require_eventsource = __commonJS({
         try {
           urlRecord = new URL(url2, settings.settingsObject.baseUrl);
           this.#state.origin = urlRecord.origin;
-        } catch (e2) {
-          throw new DOMException(e2, "SyntaxError");
+        } catch (e) {
+          throw new DOMException(e, "SyntaxError");
         }
         this.#url = urlRecord.href;
         let corsAttributeState = ANONYMOUS;
@@ -19130,11 +19130,11 @@ var require_undici = __commonJS({
           if (typeof opts.path !== "string") {
             throw new InvalidArgumentError("invalid opts.path");
           }
-          let path15 = opts.path;
+          let path16 = opts.path;
           if (!opts.path.startsWith("/")) {
-            path15 = `/${path15}`;
+            path16 = `/${path16}`;
           }
-          url2 = new URL(util6.parseOrigin(url2).origin + path15);
+          url2 = new URL(util6.parseOrigin(url2).origin + path16);
         } else {
           if (!opts) {
             opts = typeof url2 === "object" ? url2 : {};
@@ -19286,12 +19286,12 @@ var require_re = __commonJS({
     } = require_constants6();
     var debug2 = require_debug();
     exports2 = module.exports = {};
-    var re2 = exports2.re = [];
+    var re = exports2.re = [];
     var safeRe = exports2.safeRe = [];
     var src = exports2.src = [];
     var safeSrc = exports2.safeSrc = [];
-    var t2 = exports2.t = {};
-    var R2 = 0;
+    var t = exports2.t = {};
+    var R = 0;
     var LETTERDASHNUMBER = "[a-zA-Z0-9-]";
     var safeRegexReplacements = [
       ["\\s", 1],
@@ -19306,57 +19306,57 @@ var require_re = __commonJS({
     };
     var createToken = (name, value, isGlobal) => {
       const safe = makeSafeRegex(value);
-      const index = R2++;
+      const index = R++;
       debug2(name, index, value);
-      t2[name] = index;
+      t[name] = index;
       src[index] = value;
       safeSrc[index] = safe;
-      re2[index] = new RegExp(value, isGlobal ? "g" : void 0);
+      re[index] = new RegExp(value, isGlobal ? "g" : void 0);
       safeRe[index] = new RegExp(safe, isGlobal ? "g" : void 0);
     };
     createToken("NUMERICIDENTIFIER", "0|[1-9]\\d*");
     createToken("NUMERICIDENTIFIERLOOSE", "\\d+");
     createToken("NONNUMERICIDENTIFIER", `\\d*[a-zA-Z-]${LETTERDASHNUMBER}*`);
-    createToken("MAINVERSION", `(${src[t2.NUMERICIDENTIFIER]})\\.(${src[t2.NUMERICIDENTIFIER]})\\.(${src[t2.NUMERICIDENTIFIER]})`);
-    createToken("MAINVERSIONLOOSE", `(${src[t2.NUMERICIDENTIFIERLOOSE]})\\.(${src[t2.NUMERICIDENTIFIERLOOSE]})\\.(${src[t2.NUMERICIDENTIFIERLOOSE]})`);
-    createToken("PRERELEASEIDENTIFIER", `(?:${src[t2.NONNUMERICIDENTIFIER]}|${src[t2.NUMERICIDENTIFIER]})`);
-    createToken("PRERELEASEIDENTIFIERLOOSE", `(?:${src[t2.NONNUMERICIDENTIFIER]}|${src[t2.NUMERICIDENTIFIERLOOSE]})`);
-    createToken("PRERELEASE", `(?:-(${src[t2.PRERELEASEIDENTIFIER]}(?:\\.${src[t2.PRERELEASEIDENTIFIER]})*))`);
-    createToken("PRERELEASELOOSE", `(?:-?(${src[t2.PRERELEASEIDENTIFIERLOOSE]}(?:\\.${src[t2.PRERELEASEIDENTIFIERLOOSE]})*))`);
+    createToken("MAINVERSION", `(${src[t.NUMERICIDENTIFIER]})\\.(${src[t.NUMERICIDENTIFIER]})\\.(${src[t.NUMERICIDENTIFIER]})`);
+    createToken("MAINVERSIONLOOSE", `(${src[t.NUMERICIDENTIFIERLOOSE]})\\.(${src[t.NUMERICIDENTIFIERLOOSE]})\\.(${src[t.NUMERICIDENTIFIERLOOSE]})`);
+    createToken("PRERELEASEIDENTIFIER", `(?:${src[t.NONNUMERICIDENTIFIER]}|${src[t.NUMERICIDENTIFIER]})`);
+    createToken("PRERELEASEIDENTIFIERLOOSE", `(?:${src[t.NONNUMERICIDENTIFIER]}|${src[t.NUMERICIDENTIFIERLOOSE]})`);
+    createToken("PRERELEASE", `(?:-(${src[t.PRERELEASEIDENTIFIER]}(?:\\.${src[t.PRERELEASEIDENTIFIER]})*))`);
+    createToken("PRERELEASELOOSE", `(?:-?(${src[t.PRERELEASEIDENTIFIERLOOSE]}(?:\\.${src[t.PRERELEASEIDENTIFIERLOOSE]})*))`);
     createToken("BUILDIDENTIFIER", `${LETTERDASHNUMBER}+`);
-    createToken("BUILD", `(?:\\+(${src[t2.BUILDIDENTIFIER]}(?:\\.${src[t2.BUILDIDENTIFIER]})*))`);
-    createToken("FULLPLAIN", `v?${src[t2.MAINVERSION]}${src[t2.PRERELEASE]}?${src[t2.BUILD]}?`);
-    createToken("FULL", `^${src[t2.FULLPLAIN]}$`);
-    createToken("LOOSEPLAIN", `[v=\\s]*${src[t2.MAINVERSIONLOOSE]}${src[t2.PRERELEASELOOSE]}?${src[t2.BUILD]}?`);
-    createToken("LOOSE", `^${src[t2.LOOSEPLAIN]}$`);
+    createToken("BUILD", `(?:\\+(${src[t.BUILDIDENTIFIER]}(?:\\.${src[t.BUILDIDENTIFIER]})*))`);
+    createToken("FULLPLAIN", `v?${src[t.MAINVERSION]}${src[t.PRERELEASE]}?${src[t.BUILD]}?`);
+    createToken("FULL", `^${src[t.FULLPLAIN]}$`);
+    createToken("LOOSEPLAIN", `[v=\\s]*${src[t.MAINVERSIONLOOSE]}${src[t.PRERELEASELOOSE]}?${src[t.BUILD]}?`);
+    createToken("LOOSE", `^${src[t.LOOSEPLAIN]}$`);
     createToken("GTLT", "((?:<|>)?=?)");
-    createToken("XRANGEIDENTIFIERLOOSE", `${src[t2.NUMERICIDENTIFIERLOOSE]}|x|X|\\*`);
-    createToken("XRANGEIDENTIFIER", `${src[t2.NUMERICIDENTIFIER]}|x|X|\\*`);
-    createToken("XRANGEPLAIN", `[v=\\s]*(${src[t2.XRANGEIDENTIFIER]})(?:\\.(${src[t2.XRANGEIDENTIFIER]})(?:\\.(${src[t2.XRANGEIDENTIFIER]})(?:${src[t2.PRERELEASE]})?${src[t2.BUILD]}?)?)?`);
-    createToken("XRANGEPLAINLOOSE", `[v=\\s]*(${src[t2.XRANGEIDENTIFIERLOOSE]})(?:\\.(${src[t2.XRANGEIDENTIFIERLOOSE]})(?:\\.(${src[t2.XRANGEIDENTIFIERLOOSE]})(?:${src[t2.PRERELEASELOOSE]})?${src[t2.BUILD]}?)?)?`);
-    createToken("XRANGE", `^${src[t2.GTLT]}\\s*${src[t2.XRANGEPLAIN]}$`);
-    createToken("XRANGELOOSE", `^${src[t2.GTLT]}\\s*${src[t2.XRANGEPLAINLOOSE]}$`);
+    createToken("XRANGEIDENTIFIERLOOSE", `${src[t.NUMERICIDENTIFIERLOOSE]}|x|X|\\*`);
+    createToken("XRANGEIDENTIFIER", `${src[t.NUMERICIDENTIFIER]}|x|X|\\*`);
+    createToken("XRANGEPLAIN", `[v=\\s]*(${src[t.XRANGEIDENTIFIER]})(?:\\.(${src[t.XRANGEIDENTIFIER]})(?:\\.(${src[t.XRANGEIDENTIFIER]})(?:${src[t.PRERELEASE]})?${src[t.BUILD]}?)?)?`);
+    createToken("XRANGEPLAINLOOSE", `[v=\\s]*(${src[t.XRANGEIDENTIFIERLOOSE]})(?:\\.(${src[t.XRANGEIDENTIFIERLOOSE]})(?:\\.(${src[t.XRANGEIDENTIFIERLOOSE]})(?:${src[t.PRERELEASELOOSE]})?${src[t.BUILD]}?)?)?`);
+    createToken("XRANGE", `^${src[t.GTLT]}\\s*${src[t.XRANGEPLAIN]}$`);
+    createToken("XRANGELOOSE", `^${src[t.GTLT]}\\s*${src[t.XRANGEPLAINLOOSE]}$`);
     createToken("COERCEPLAIN", `${"(^|[^\\d])(\\d{1,"}${MAX_SAFE_COMPONENT_LENGTH}})(?:\\.(\\d{1,${MAX_SAFE_COMPONENT_LENGTH}}))?(?:\\.(\\d{1,${MAX_SAFE_COMPONENT_LENGTH}}))?`);
-    createToken("COERCE", `${src[t2.COERCEPLAIN]}(?:$|[^\\d])`);
-    createToken("COERCEFULL", src[t2.COERCEPLAIN] + `(?:${src[t2.PRERELEASE]})?(?:${src[t2.BUILD]})?(?:$|[^\\d])`);
-    createToken("COERCERTL", src[t2.COERCE], true);
-    createToken("COERCERTLFULL", src[t2.COERCEFULL], true);
+    createToken("COERCE", `${src[t.COERCEPLAIN]}(?:$|[^\\d])`);
+    createToken("COERCEFULL", src[t.COERCEPLAIN] + `(?:${src[t.PRERELEASE]})?(?:${src[t.BUILD]})?(?:$|[^\\d])`);
+    createToken("COERCERTL", src[t.COERCE], true);
+    createToken("COERCERTLFULL", src[t.COERCEFULL], true);
     createToken("LONETILDE", "(?:~>?)");
-    createToken("TILDETRIM", `(\\s*)${src[t2.LONETILDE]}\\s+`, true);
+    createToken("TILDETRIM", `(\\s*)${src[t.LONETILDE]}\\s+`, true);
     exports2.tildeTrimReplace = "$1~";
-    createToken("TILDE", `^${src[t2.LONETILDE]}${src[t2.XRANGEPLAIN]}$`);
-    createToken("TILDELOOSE", `^${src[t2.LONETILDE]}${src[t2.XRANGEPLAINLOOSE]}$`);
+    createToken("TILDE", `^${src[t.LONETILDE]}${src[t.XRANGEPLAIN]}$`);
+    createToken("TILDELOOSE", `^${src[t.LONETILDE]}${src[t.XRANGEPLAINLOOSE]}$`);
     createToken("LONECARET", "(?:\\^)");
-    createToken("CARETTRIM", `(\\s*)${src[t2.LONECARET]}\\s+`, true);
+    createToken("CARETTRIM", `(\\s*)${src[t.LONECARET]}\\s+`, true);
     exports2.caretTrimReplace = "$1^";
-    createToken("CARET", `^${src[t2.LONECARET]}${src[t2.XRANGEPLAIN]}$`);
-    createToken("CARETLOOSE", `^${src[t2.LONECARET]}${src[t2.XRANGEPLAINLOOSE]}$`);
-    createToken("COMPARATORLOOSE", `^${src[t2.GTLT]}\\s*(${src[t2.LOOSEPLAIN]})$|^$`);
-    createToken("COMPARATOR", `^${src[t2.GTLT]}\\s*(${src[t2.FULLPLAIN]})$|^$`);
-    createToken("COMPARATORTRIM", `(\\s*)${src[t2.GTLT]}\\s*(${src[t2.LOOSEPLAIN]}|${src[t2.XRANGEPLAIN]})`, true);
+    createToken("CARET", `^${src[t.LONECARET]}${src[t.XRANGEPLAIN]}$`);
+    createToken("CARETLOOSE", `^${src[t.LONECARET]}${src[t.XRANGEPLAINLOOSE]}$`);
+    createToken("COMPARATORLOOSE", `^${src[t.GTLT]}\\s*(${src[t.LOOSEPLAIN]})$|^$`);
+    createToken("COMPARATOR", `^${src[t.GTLT]}\\s*(${src[t.FULLPLAIN]})$|^$`);
+    createToken("COMPARATORTRIM", `(\\s*)${src[t.GTLT]}\\s*(${src[t.LOOSEPLAIN]}|${src[t.XRANGEPLAIN]})`, true);
     exports2.comparatorTrimReplace = "$1$2$3";
-    createToken("HYPHENRANGE", `^\\s*(${src[t2.XRANGEPLAIN]})\\s+-\\s+(${src[t2.XRANGEPLAIN]})\\s*$`);
-    createToken("HYPHENRANGELOOSE", `^\\s*(${src[t2.XRANGEPLAINLOOSE]})\\s+-\\s+(${src[t2.XRANGEPLAINLOOSE]})\\s*$`);
+    createToken("HYPHENRANGE", `^\\s*(${src[t.XRANGEPLAIN]})\\s+-\\s+(${src[t.XRANGEPLAIN]})\\s*$`);
+    createToken("HYPHENRANGELOOSE", `^\\s*(${src[t.XRANGEPLAINLOOSE]})\\s+-\\s+(${src[t.XRANGEPLAINLOOSE]})\\s*$`);
     createToken("STAR", "(<|>)?=?\\s*\\*");
     createToken("GTE0", "^\\s*>=\\s*0\\.0\\.0\\s*$");
     createToken("GTE0PRE", "^\\s*>=\\s*0\\.0\\.0-0\\s*$");
@@ -19387,19 +19387,19 @@ var require_identifiers = __commonJS({
   "node_modules/semver/internal/identifiers.js"(exports2, module) {
     "use strict";
     var numeric = /^[0-9]+$/;
-    var compareIdentifiers = (a2, b2) => {
-      if (typeof a2 === "number" && typeof b2 === "number") {
-        return a2 === b2 ? 0 : a2 < b2 ? -1 : 1;
+    var compareIdentifiers = (a, b) => {
+      if (typeof a === "number" && typeof b === "number") {
+        return a === b ? 0 : a < b ? -1 : 1;
       }
-      const anum = numeric.test(a2);
-      const bnum = numeric.test(b2);
+      const anum = numeric.test(a);
+      const bnum = numeric.test(b);
       if (anum && bnum) {
-        a2 = +a2;
-        b2 = +b2;
+        a = +a;
+        b = +b;
       }
-      return a2 === b2 ? 0 : anum && !bnum ? -1 : bnum && !anum ? 1 : a2 < b2 ? -1 : 1;
+      return a === b ? 0 : anum && !bnum ? -1 : bnum && !anum ? 1 : a < b ? -1 : 1;
     };
-    var rcompareIdentifiers = (a2, b2) => compareIdentifiers(b2, a2);
+    var rcompareIdentifiers = (a, b) => compareIdentifiers(b, a);
     module.exports = {
       compareIdentifiers,
       rcompareIdentifiers
@@ -19413,7 +19413,7 @@ var require_semver = __commonJS({
     "use strict";
     var debug2 = require_debug();
     var { MAX_LENGTH, MAX_SAFE_INTEGER } = require_constants6();
-    var { safeRe: re2, t: t2 } = require_re();
+    var { safeRe: re, t } = require_re();
     var parseOptions = require_parse_options();
     var { compareIdentifiers } = require_identifiers();
     var isPrereleaseIdentifier = (prerelease, identifier) => {
@@ -19421,8 +19421,8 @@ var require_semver = __commonJS({
       if (identifiers.length > prerelease.length) {
         return false;
       }
-      for (let i2 = 0; i2 < identifiers.length; i2++) {
-        if (compareIdentifiers(prerelease[i2], identifiers[i2]) !== 0) {
+      for (let i = 0; i < identifiers.length; i++) {
+        if (compareIdentifiers(prerelease[i], identifiers[i]) !== 0) {
           return false;
         }
       }
@@ -19449,14 +19449,14 @@ var require_semver = __commonJS({
         this.options = options;
         this.loose = !!options.loose;
         this.includePrerelease = !!options.includePrerelease;
-        const m2 = version3.trim().match(options.loose ? re2[t2.LOOSE] : re2[t2.FULL]);
-        if (!m2) {
+        const m = version3.trim().match(options.loose ? re[t.LOOSE] : re[t.FULL]);
+        if (!m) {
           throw new TypeError(`Invalid Version: ${version3}`);
         }
         this.raw = version3;
-        this.major = +m2[1];
-        this.minor = +m2[2];
-        this.patch = +m2[3];
+        this.major = +m[1];
+        this.minor = +m[2];
+        this.patch = +m[3];
         if (this.major > MAX_SAFE_INTEGER || this.major < 0) {
           throw new TypeError("Invalid major version");
         }
@@ -19466,10 +19466,10 @@ var require_semver = __commonJS({
         if (this.patch > MAX_SAFE_INTEGER || this.patch < 0) {
           throw new TypeError("Invalid patch version");
         }
-        if (!m2[4]) {
+        if (!m[4]) {
           this.prerelease = [];
         } else {
-          this.prerelease = m2[4].split(".").map((id) => {
+          this.prerelease = m[4].split(".").map((id) => {
             if (/^[0-9]+$/.test(id)) {
               const num = +id;
               if (num >= 0 && num < MAX_SAFE_INTEGER) {
@@ -19479,7 +19479,7 @@ var require_semver = __commonJS({
             return id;
           });
         }
-        this.build = m2[5] ? m2[5].split(".") : [];
+        this.build = m[5] ? m[5].split(".") : [];
         this.format();
       }
       format() {
@@ -19540,45 +19540,45 @@ var require_semver = __commonJS({
         } else if (!this.prerelease.length && !other.prerelease.length) {
           return 0;
         }
-        let i2 = 0;
+        let i = 0;
         do {
-          const a2 = this.prerelease[i2];
-          const b2 = other.prerelease[i2];
-          debug2("prerelease compare", i2, a2, b2);
-          if (a2 === void 0 && b2 === void 0) {
+          const a = this.prerelease[i];
+          const b = other.prerelease[i];
+          debug2("prerelease compare", i, a, b);
+          if (a === void 0 && b === void 0) {
             return 0;
-          } else if (b2 === void 0) {
+          } else if (b === void 0) {
             return 1;
-          } else if (a2 === void 0) {
+          } else if (a === void 0) {
             return -1;
-          } else if (a2 === b2) {
+          } else if (a === b) {
             continue;
           } else {
-            return compareIdentifiers(a2, b2);
+            return compareIdentifiers(a, b);
           }
-        } while (++i2);
+        } while (++i);
       }
       compareBuild(other) {
         if (!(other instanceof _SemVer)) {
           other = new _SemVer(other, this.options);
         }
-        let i2 = 0;
+        let i = 0;
         do {
-          const a2 = this.build[i2];
-          const b2 = other.build[i2];
-          debug2("build compare", i2, a2, b2);
-          if (a2 === void 0 && b2 === void 0) {
+          const a = this.build[i];
+          const b = other.build[i];
+          debug2("build compare", i, a, b);
+          if (a === void 0 && b === void 0) {
             return 0;
-          } else if (b2 === void 0) {
+          } else if (b === void 0) {
             return 1;
-          } else if (a2 === void 0) {
+          } else if (a === void 0) {
             return -1;
-          } else if (a2 === b2) {
+          } else if (a === b) {
             continue;
           } else {
-            return compareIdentifiers(a2, b2);
+            return compareIdentifiers(a, b);
           }
-        } while (++i2);
+        } while (++i);
       }
       // preminor will bump the version up to the next minor release, and immediately
       // down to pre-release. premajor and prepatch work the same way.
@@ -19588,8 +19588,8 @@ var require_semver = __commonJS({
             throw new Error("invalid increment argument: identifier is empty");
           }
           if (identifier) {
-            const match2 = `-${identifier}`.match(this.options.loose ? re2[t2.PRERELEASELOOSE] : re2[t2.PRERELEASE]);
-            if (!match2 || match2[1] !== identifier) {
+            const match3 = `-${identifier}`.match(this.options.loose ? re[t.PRERELEASELOOSE] : re[t.PRERELEASE]);
+            if (!match3 || match3[1] !== identifier) {
               throw new Error(`invalid identifier: ${identifier}`);
             }
           }
@@ -19655,14 +19655,14 @@ var require_semver = __commonJS({
             if (this.prerelease.length === 0) {
               this.prerelease = [base];
             } else {
-              let i2 = this.prerelease.length;
-              while (--i2 >= 0) {
-                if (typeof this.prerelease[i2] === "number") {
-                  this.prerelease[i2]++;
-                  i2 = -2;
+              let i = this.prerelease.length;
+              while (--i >= 0) {
+                if (typeof this.prerelease[i] === "number") {
+                  this.prerelease[i]++;
+                  i = -2;
                 }
               }
-              if (i2 === -1) {
+              if (i === -1) {
                 if (identifier === this.prerelease.join(".") && identifierBase === false) {
                   throw new Error("invalid increment argument: identifier already exists");
                 }
@@ -19710,11 +19710,11 @@ var require_parse2 = __commonJS({
       }
       try {
         return new SemVer(version3, options);
-      } catch (er2) {
+      } catch (er) {
         if (!throwErrors) {
           return null;
         }
-        throw er2;
+        throw er;
       }
     };
     module.exports = parse4;
@@ -19727,8 +19727,8 @@ var require_valid = __commonJS({
     "use strict";
     var parse4 = require_parse2();
     var valid2 = (version3, options) => {
-      const v2 = parse4(version3, options);
-      return v2 ? v2.version : null;
+      const v = parse4(version3, options);
+      return v ? v.version : null;
     };
     module.exports = valid2;
   }
@@ -19740,8 +19740,8 @@ var require_clean = __commonJS({
     "use strict";
     var parse4 = require_parse2();
     var clean3 = (version3, options) => {
-      const s2 = parse4(version3.trim().replace(/^[=v]+/, ""), options);
-      return s2 ? s2.version : null;
+      const s = parse4(version3.trim().replace(/^[=v]+/, ""), options);
+      return s ? s.version : null;
     };
     module.exports = clean3;
   }
@@ -19763,7 +19763,7 @@ var require_inc = __commonJS({
           version3 instanceof SemVer ? version3.version : version3,
           options
         ).inc(release, identifier, identifierBase).version;
-      } catch (er2) {
+      } catch (er) {
         return null;
       }
     };
@@ -19820,7 +19820,7 @@ var require_major = __commonJS({
   "node_modules/semver/functions/major.js"(exports2, module) {
     "use strict";
     var SemVer = require_semver();
-    var major = (a2, loose) => new SemVer(a2, loose).major;
+    var major = (a, loose) => new SemVer(a, loose).major;
     module.exports = major;
   }
 });
@@ -19830,7 +19830,7 @@ var require_minor = __commonJS({
   "node_modules/semver/functions/minor.js"(exports2, module) {
     "use strict";
     var SemVer = require_semver();
-    var minor = (a2, loose) => new SemVer(a2, loose).minor;
+    var minor = (a, loose) => new SemVer(a, loose).minor;
     module.exports = minor;
   }
 });
@@ -19840,7 +19840,7 @@ var require_patch = __commonJS({
   "node_modules/semver/functions/patch.js"(exports2, module) {
     "use strict";
     var SemVer = require_semver();
-    var patch = (a2, loose) => new SemVer(a2, loose).patch;
+    var patch = (a, loose) => new SemVer(a, loose).patch;
     module.exports = patch;
   }
 });
@@ -19863,7 +19863,7 @@ var require_compare = __commonJS({
   "node_modules/semver/functions/compare.js"(exports2, module) {
     "use strict";
     var SemVer = require_semver();
-    var compare = (a2, b2, loose) => new SemVer(a2, loose).compare(new SemVer(b2, loose));
+    var compare = (a, b, loose) => new SemVer(a, loose).compare(new SemVer(b, loose));
     module.exports = compare;
   }
 });
@@ -19873,7 +19873,7 @@ var require_rcompare = __commonJS({
   "node_modules/semver/functions/rcompare.js"(exports2, module) {
     "use strict";
     var compare = require_compare();
-    var rcompare = (a2, b2, loose) => compare(b2, a2, loose);
+    var rcompare = (a, b, loose) => compare(b, a, loose);
     module.exports = rcompare;
   }
 });
@@ -19883,7 +19883,7 @@ var require_compare_loose = __commonJS({
   "node_modules/semver/functions/compare-loose.js"(exports2, module) {
     "use strict";
     var compare = require_compare();
-    var compareLoose = (a2, b2) => compare(a2, b2, true);
+    var compareLoose = (a, b) => compare(a, b, true);
     module.exports = compareLoose;
   }
 });
@@ -19893,9 +19893,9 @@ var require_compare_build = __commonJS({
   "node_modules/semver/functions/compare-build.js"(exports2, module) {
     "use strict";
     var SemVer = require_semver();
-    var compareBuild = (a2, b2, loose) => {
-      const versionA = new SemVer(a2, loose);
-      const versionB = new SemVer(b2, loose);
+    var compareBuild = (a, b, loose) => {
+      const versionA = new SemVer(a, loose);
+      const versionB = new SemVer(b, loose);
       return versionA.compare(versionB) || versionA.compareBuild(versionB);
     };
     module.exports = compareBuild;
@@ -19907,7 +19907,7 @@ var require_sort = __commonJS({
   "node_modules/semver/functions/sort.js"(exports2, module) {
     "use strict";
     var compareBuild = require_compare_build();
-    var sort = (list, loose) => list.sort((a2, b2) => compareBuild(a2, b2, loose));
+    var sort = (list, loose) => list.sort((a, b) => compareBuild(a, b, loose));
     module.exports = sort;
   }
 });
@@ -19917,7 +19917,7 @@ var require_rsort = __commonJS({
   "node_modules/semver/functions/rsort.js"(exports2, module) {
     "use strict";
     var compareBuild = require_compare_build();
-    var rsort = (list, loose) => list.sort((a2, b2) => compareBuild(b2, a2, loose));
+    var rsort = (list, loose) => list.sort((a, b) => compareBuild(b, a, loose));
     module.exports = rsort;
   }
 });
@@ -19927,7 +19927,7 @@ var require_gt = __commonJS({
   "node_modules/semver/functions/gt.js"(exports2, module) {
     "use strict";
     var compare = require_compare();
-    var gt2 = (a2, b2, loose) => compare(a2, b2, loose) > 0;
+    var gt2 = (a, b, loose) => compare(a, b, loose) > 0;
     module.exports = gt2;
   }
 });
@@ -19937,8 +19937,8 @@ var require_lt = __commonJS({
   "node_modules/semver/functions/lt.js"(exports2, module) {
     "use strict";
     var compare = require_compare();
-    var lt2 = (a2, b2, loose) => compare(a2, b2, loose) < 0;
-    module.exports = lt2;
+    var lt = (a, b, loose) => compare(a, b, loose) < 0;
+    module.exports = lt;
   }
 });
 
@@ -19947,7 +19947,7 @@ var require_eq = __commonJS({
   "node_modules/semver/functions/eq.js"(exports2, module) {
     "use strict";
     var compare = require_compare();
-    var eq = (a2, b2, loose) => compare(a2, b2, loose) === 0;
+    var eq = (a, b, loose) => compare(a, b, loose) === 0;
     module.exports = eq;
   }
 });
@@ -19957,7 +19957,7 @@ var require_neq = __commonJS({
   "node_modules/semver/functions/neq.js"(exports2, module) {
     "use strict";
     var compare = require_compare();
-    var neq = (a2, b2, loose) => compare(a2, b2, loose) !== 0;
+    var neq = (a, b, loose) => compare(a, b, loose) !== 0;
     module.exports = neq;
   }
 });
@@ -19967,7 +19967,7 @@ var require_gte = __commonJS({
   "node_modules/semver/functions/gte.js"(exports2, module) {
     "use strict";
     var compare = require_compare();
-    var gte = (a2, b2, loose) => compare(a2, b2, loose) >= 0;
+    var gte = (a, b, loose) => compare(a, b, loose) >= 0;
     module.exports = gte;
   }
 });
@@ -19977,7 +19977,7 @@ var require_lte = __commonJS({
   "node_modules/semver/functions/lte.js"(exports2, module) {
     "use strict";
     var compare = require_compare();
-    var lte = (a2, b2, loose) => compare(a2, b2, loose) <= 0;
+    var lte = (a, b, loose) => compare(a, b, loose) <= 0;
     module.exports = lte;
   }
 });
@@ -19990,40 +19990,40 @@ var require_cmp = __commonJS({
     var neq = require_neq();
     var gt2 = require_gt();
     var gte = require_gte();
-    var lt2 = require_lt();
+    var lt = require_lt();
     var lte = require_lte();
-    var cmp = (a2, op, b2, loose) => {
+    var cmp = (a, op, b, loose) => {
       switch (op) {
         case "===":
-          if (typeof a2 === "object") {
-            a2 = a2.version;
+          if (typeof a === "object") {
+            a = a.version;
           }
-          if (typeof b2 === "object") {
-            b2 = b2.version;
+          if (typeof b === "object") {
+            b = b.version;
           }
-          return a2 === b2;
+          return a === b;
         case "!==":
-          if (typeof a2 === "object") {
-            a2 = a2.version;
+          if (typeof a === "object") {
+            a = a.version;
           }
-          if (typeof b2 === "object") {
-            b2 = b2.version;
+          if (typeof b === "object") {
+            b = b.version;
           }
-          return a2 !== b2;
+          return a !== b;
         case "":
         case "=":
         case "==":
-          return eq(a2, b2, loose);
+          return eq(a, b, loose);
         case "!=":
-          return neq(a2, b2, loose);
+          return neq(a, b, loose);
         case ">":
-          return gt2(a2, b2, loose);
+          return gt2(a, b, loose);
         case ">=":
-          return gte(a2, b2, loose);
+          return gte(a, b, loose);
         case "<":
-          return lt2(a2, b2, loose);
+          return lt(a, b, loose);
         case "<=":
-          return lte(a2, b2, loose);
+          return lte(a, b, loose);
         default:
           throw new TypeError(`Invalid operator: ${op}`);
       }
@@ -20038,7 +20038,7 @@ var require_coerce = __commonJS({
     "use strict";
     var SemVer = require_semver();
     var parse4 = require_parse2();
-    var { safeRe: re2, t: t2 } = require_re();
+    var { safeRe: re, t } = require_re();
     var coerce = (version3, options) => {
       if (version3 instanceof SemVer) {
         return version3;
@@ -20050,28 +20050,28 @@ var require_coerce = __commonJS({
         return null;
       }
       options = options || {};
-      let match2 = null;
+      let match3 = null;
       if (!options.rtl) {
-        match2 = version3.match(options.includePrerelease ? re2[t2.COERCEFULL] : re2[t2.COERCE]);
+        match3 = version3.match(options.includePrerelease ? re[t.COERCEFULL] : re[t.COERCE]);
       } else {
-        const coerceRtlRegex = options.includePrerelease ? re2[t2.COERCERTLFULL] : re2[t2.COERCERTL];
+        const coerceRtlRegex = options.includePrerelease ? re[t.COERCERTLFULL] : re[t.COERCERTL];
         let next;
-        while ((next = coerceRtlRegex.exec(version3)) && (!match2 || match2.index + match2[0].length !== version3.length)) {
-          if (!match2 || next.index + next[0].length !== match2.index + match2[0].length) {
-            match2 = next;
+        while ((next = coerceRtlRegex.exec(version3)) && (!match3 || match3.index + match3[0].length !== version3.length)) {
+          if (!match3 || next.index + next[0].length !== match3.index + match3[0].length) {
+            match3 = next;
           }
           coerceRtlRegex.lastIndex = next.index + next[1].length + next[2].length;
         }
         coerceRtlRegex.lastIndex = -1;
       }
-      if (match2 === null) {
+      if (match3 === null) {
         return null;
       }
-      const major = match2[2];
-      const minor = match2[3] || "0";
-      const patch = match2[4] || "0";
-      const prerelease = options.includePrerelease && match2[5] ? `-${match2[5]}` : "";
-      const build = options.includePrerelease && match2[6] ? `+${match2[6]}` : "";
+      const major = match3[2];
+      const minor = match3[3] || "0";
+      const patch = match3[4] || "0";
+      const prerelease = options.includePrerelease && match3[5] ? `-${match3[5]}` : "";
+      const build = options.includePrerelease && match3[6] ? `+${match3[6]}` : "";
       return parse4(`${major}.${minor}.${patch}${prerelease}${build}`, options);
     };
     module.exports = coerce;
@@ -20373,19 +20373,19 @@ var require_range = __commonJS({
         this.loose = !!options.loose;
         this.includePrerelease = !!options.includePrerelease;
         this.raw = range2.trim().replace(SPACE_CHARACTERS, " ");
-        this.set = this.raw.split("||").map((r2) => this.parseRange(r2.trim())).filter((c2) => c2.length);
+        this.set = this.raw.split("||").map((r) => this.parseRange(r.trim())).filter((c) => c.length);
         if (!this.set.length) {
           throw new TypeError(`Invalid SemVer Range: ${this.raw}`);
         }
         if (this.set.length > 1) {
           const first = this.set[0];
-          this.set = this.set.filter((c2) => !isNullSet(c2[0]));
+          this.set = this.set.filter((c) => !isNullSet(c[0]));
           if (this.set.length === 0) {
             this.set = [first];
           } else if (this.set.length > 1) {
-            for (const c2 of this.set) {
-              if (c2.length === 1 && isAny(c2[0])) {
-                this.set = [c2];
+            for (const c of this.set) {
+              if (c.length === 1 && isAny(c[0])) {
+                this.set = [c];
                 break;
               }
             }
@@ -20396,16 +20396,16 @@ var require_range = __commonJS({
       get range() {
         if (this.formatted === void 0) {
           this.formatted = "";
-          for (let i2 = 0; i2 < this.set.length; i2++) {
-            if (i2 > 0) {
+          for (let i = 0; i < this.set.length; i++) {
+            if (i > 0) {
               this.formatted += "||";
             }
-            const comps = this.set[i2];
-            for (let k2 = 0; k2 < comps.length; k2++) {
-              if (k2 > 0) {
+            const comps = this.set[i];
+            for (let k = 0; k < comps.length; k++) {
+              if (k > 0) {
                 this.formatted += " ";
               }
-              this.formatted += comps[k2].toString().trim();
+              this.formatted += comps[k].toString().trim();
             }
           }
         }
@@ -20426,20 +20426,20 @@ var require_range = __commonJS({
           return cached;
         }
         const loose = this.options.loose;
-        const hr = loose ? re2[t2.HYPHENRANGELOOSE] : re2[t2.HYPHENRANGE];
+        const hr = loose ? re[t.HYPHENRANGELOOSE] : re[t.HYPHENRANGE];
         range2 = range2.replace(hr, hyphenReplace(this.options.includePrerelease));
         debug2("hyphen replace", range2);
         range2 = trimComparatorWhitespace(range2);
         debug2("comparator trim", range2);
-        range2 = range2.replace(re2[t2.TILDETRIM], tildeTrimReplace);
+        range2 = range2.replace(re[t.TILDETRIM], tildeTrimReplace);
         debug2("tilde trim", range2);
-        range2 = range2.replace(re2[t2.CARETTRIM], caretTrimReplace);
+        range2 = range2.replace(re[t.CARETTRIM], caretTrimReplace);
         debug2("caret trim", range2);
         let rangeList = range2.split(" ").map((comp26) => parseComparator(comp26, this.options)).join(" ").split(/\s+/).map((comp26) => replaceGTE0(comp26, this.options));
         if (loose) {
           rangeList = rangeList.filter((comp26) => {
             debug2("loose invalid filter", comp26, this.options);
-            return !!comp26.match(re2[t2.COMPARATORLOOSE]);
+            return !!comp26.match(re[t.COMPARATORLOOSE]);
           });
         }
         debug2("range list", rangeList);
@@ -20480,12 +20480,12 @@ var require_range = __commonJS({
         if (typeof version3 === "string") {
           try {
             version3 = new SemVer(version3, this.options);
-          } catch (er2) {
+          } catch (er) {
             return false;
           }
         }
-        for (let i2 = 0; i2 < this.set.length; i2++) {
-          if (testSet(this.set[i2], version3, this.options)) {
+        for (let i = 0; i < this.set.length; i++) {
+          if (testSet(this.set[i], version3, this.options)) {
             return true;
           }
         }
@@ -20501,16 +20501,16 @@ var require_range = __commonJS({
     var SemVer = require_semver();
     var trimComparatorWhitespace = require_trim_comparator_whitespace();
     var {
-      safeRe: re2,
+      safeRe: re,
       src,
-      t: t2,
+      t,
       tildeTrimReplace,
       caretTrimReplace
     } = require_re();
     var { FLAG_INCLUDE_PRERELEASE, FLAG_LOOSE } = require_constants6();
-    var BUILDSTRIPRE = new RegExp(src[t2.BUILD], "g");
-    var isNullSet = (c2) => c2.value === "<0.0.0-0";
-    var isAny = (c2) => c2.value === "";
+    var BUILDSTRIPRE = new RegExp(src[t.BUILD], "g");
+    var isNullSet = (c) => c.value === "<0.0.0-0";
+    var isAny = (c) => c.value === "";
     var isSatisfiable = (comparators, options) => {
       let result = true;
       const remainingComparators = comparators.slice();
@@ -20524,7 +20524,7 @@ var require_range = __commonJS({
       return result;
     };
     var parseComparator = (comp26, options) => {
-      comp26 = comp26.replace(re2[t2.BUILD], "");
+      comp26 = comp26.replace(re[t.BUILD], "");
       debug2("comp", comp26, options);
       comp26 = replaceCarets(comp26, options);
       debug2("caret", comp26);
@@ -20537,73 +20537,73 @@ var require_range = __commonJS({
       return comp26;
     };
     var isX = (id) => !id || id.toLowerCase() === "x" || id === "*";
-    var invalidXRangeOrder = (M2, m2, p2) => isX(M2) && !isX(m2) || isX(m2) && p2 && !isX(p2);
+    var invalidXRangeOrder = (M, m, p) => isX(M) && !isX(m) || isX(m) && p && !isX(p);
     var replaceTildes = (comp26, options) => {
-      return comp26.trim().split(/\s+/).map((c2) => replaceTilde(c2, options)).join(" ");
+      return comp26.trim().split(/\s+/).map((c) => replaceTilde(c, options)).join(" ");
     };
     var replaceTilde = (comp26, options) => {
-      const r2 = options.loose ? re2[t2.TILDELOOSE] : re2[t2.TILDE];
-      const z2 = options.includePrerelease ? "-0" : "";
-      return comp26.replace(r2, (_2, M2, m2, p2, pr) => {
-        debug2("tilde", comp26, _2, M2, m2, p2, pr);
+      const r = options.loose ? re[t.TILDELOOSE] : re[t.TILDE];
+      const z = options.includePrerelease ? "-0" : "";
+      return comp26.replace(r, (_, M, m, p, pr) => {
+        debug2("tilde", comp26, _, M, m, p, pr);
         let ret;
-        if (isX(M2)) {
+        if (isX(M)) {
           ret = "";
-        } else if (isX(m2)) {
-          ret = `>=${M2}.0.0${z2} <${+M2 + 1}.0.0-0`;
-        } else if (isX(p2)) {
-          ret = `>=${M2}.${m2}.0${z2} <${M2}.${+m2 + 1}.0-0`;
+        } else if (isX(m)) {
+          ret = `>=${M}.0.0${z} <${+M + 1}.0.0-0`;
+        } else if (isX(p)) {
+          ret = `>=${M}.${m}.0${z} <${M}.${+m + 1}.0-0`;
         } else if (pr) {
           debug2("replaceTilde pr", pr);
-          ret = `>=${M2}.${m2}.${p2}-${pr} <${M2}.${+m2 + 1}.0-0`;
+          ret = `>=${M}.${m}.${p}-${pr} <${M}.${+m + 1}.0-0`;
         } else {
-          ret = `>=${M2}.${m2}.${p2} <${M2}.${+m2 + 1}.0-0`;
+          ret = `>=${M}.${m}.${p} <${M}.${+m + 1}.0-0`;
         }
         debug2("tilde return", ret);
         return ret;
       });
     };
     var replaceCarets = (comp26, options) => {
-      return comp26.trim().split(/\s+/).map((c2) => replaceCaret(c2, options)).join(" ");
+      return comp26.trim().split(/\s+/).map((c) => replaceCaret(c, options)).join(" ");
     };
     var replaceCaret = (comp26, options) => {
       debug2("caret", comp26, options);
-      const r2 = options.loose ? re2[t2.CARETLOOSE] : re2[t2.CARET];
-      const z2 = options.includePrerelease ? "-0" : "";
-      return comp26.replace(r2, (_2, M2, m2, p2, pr) => {
-        debug2("caret", comp26, _2, M2, m2, p2, pr);
+      const r = options.loose ? re[t.CARETLOOSE] : re[t.CARET];
+      const z = options.includePrerelease ? "-0" : "";
+      return comp26.replace(r, (_, M, m, p, pr) => {
+        debug2("caret", comp26, _, M, m, p, pr);
         let ret;
-        if (isX(M2)) {
+        if (isX(M)) {
           ret = "";
-        } else if (isX(m2)) {
-          ret = `>=${M2}.0.0${z2} <${+M2 + 1}.0.0-0`;
-        } else if (isX(p2)) {
-          if (M2 === "0") {
-            ret = `>=${M2}.${m2}.0${z2} <${M2}.${+m2 + 1}.0-0`;
+        } else if (isX(m)) {
+          ret = `>=${M}.0.0${z} <${+M + 1}.0.0-0`;
+        } else if (isX(p)) {
+          if (M === "0") {
+            ret = `>=${M}.${m}.0${z} <${M}.${+m + 1}.0-0`;
           } else {
-            ret = `>=${M2}.${m2}.0${z2} <${+M2 + 1}.0.0-0`;
+            ret = `>=${M}.${m}.0${z} <${+M + 1}.0.0-0`;
           }
         } else if (pr) {
           debug2("replaceCaret pr", pr);
-          if (M2 === "0") {
-            if (m2 === "0") {
-              ret = `>=${M2}.${m2}.${p2}-${pr} <${M2}.${m2}.${+p2 + 1}-0`;
+          if (M === "0") {
+            if (m === "0") {
+              ret = `>=${M}.${m}.${p}-${pr} <${M}.${m}.${+p + 1}-0`;
             } else {
-              ret = `>=${M2}.${m2}.${p2}-${pr} <${M2}.${+m2 + 1}.0-0`;
+              ret = `>=${M}.${m}.${p}-${pr} <${M}.${+m + 1}.0-0`;
             }
           } else {
-            ret = `>=${M2}.${m2}.${p2}-${pr} <${+M2 + 1}.0.0-0`;
+            ret = `>=${M}.${m}.${p}-${pr} <${+M + 1}.0.0-0`;
           }
         } else {
           debug2("no pr");
-          if (M2 === "0") {
-            if (m2 === "0") {
-              ret = `>=${M2}.${m2}.${p2} <${M2}.${m2}.${+p2 + 1}-0`;
+          if (M === "0") {
+            if (m === "0") {
+              ret = `>=${M}.${m}.${p} <${M}.${m}.${+p + 1}-0`;
             } else {
-              ret = `>=${M2}.${m2}.${p2} <${M2}.${+m2 + 1}.0-0`;
+              ret = `>=${M}.${m}.${p} <${M}.${+m + 1}.0-0`;
             }
           } else {
-            ret = `>=${M2}.${m2}.${p2} <${+M2 + 1}.0.0-0`;
+            ret = `>=${M}.${m}.${p} <${+M + 1}.0.0-0`;
           }
         }
         debug2("caret return", ret);
@@ -20612,19 +20612,19 @@ var require_range = __commonJS({
     };
     var replaceXRanges = (comp26, options) => {
       debug2("replaceXRanges", comp26, options);
-      return comp26.split(/\s+/).map((c2) => replaceXRange(c2, options)).join(" ");
+      return comp26.split(/\s+/).map((c) => replaceXRange(c, options)).join(" ");
     };
     var replaceXRange = (comp26, options) => {
       comp26 = comp26.trim();
-      const r2 = options.loose ? re2[t2.XRANGELOOSE] : re2[t2.XRANGE];
-      return comp26.replace(r2, (ret, gtlt, M2, m2, p2, pr) => {
-        debug2("xRange", comp26, ret, gtlt, M2, m2, p2, pr);
-        if (invalidXRangeOrder(M2, m2, p2)) {
+      const r = options.loose ? re[t.XRANGELOOSE] : re[t.XRANGE];
+      return comp26.replace(r, (ret, gtlt, M, m, p, pr) => {
+        debug2("xRange", comp26, ret, gtlt, M, m, p, pr);
+        if (invalidXRangeOrder(M, m, p)) {
           return comp26;
         }
-        const xM = isX(M2);
-        const xm = xM || isX(m2);
-        const xp = xm || isX(p2);
+        const xM = isX(M);
+        const xm = xM || isX(m);
+        const xp = xm || isX(p);
         const anyX = xp;
         if (gtlt === "=" && anyX) {
           gtlt = "";
@@ -20638,35 +20638,35 @@ var require_range = __commonJS({
           }
         } else if (gtlt && anyX) {
           if (xm) {
-            m2 = 0;
+            m = 0;
           }
-          p2 = 0;
+          p = 0;
           if (gtlt === ">") {
             gtlt = ">=";
             if (xm) {
-              M2 = +M2 + 1;
-              m2 = 0;
-              p2 = 0;
+              M = +M + 1;
+              m = 0;
+              p = 0;
             } else {
-              m2 = +m2 + 1;
-              p2 = 0;
+              m = +m + 1;
+              p = 0;
             }
           } else if (gtlt === "<=") {
             gtlt = "<";
             if (xm) {
-              M2 = +M2 + 1;
+              M = +M + 1;
             } else {
-              m2 = +m2 + 1;
+              m = +m + 1;
             }
           }
           if (gtlt === "<") {
             pr = "-0";
           }
-          ret = `${gtlt + M2}.${m2}.${p2}${pr}`;
+          ret = `${gtlt + M}.${m}.${p}${pr}`;
         } else if (xm) {
-          ret = `>=${M2}.0.0${pr} <${+M2 + 1}.0.0-0`;
+          ret = `>=${M}.0.0${pr} <${+M + 1}.0.0-0`;
         } else if (xp) {
-          ret = `>=${M2}.${m2}.0${pr} <${M2}.${+m2 + 1}.0-0`;
+          ret = `>=${M}.${m}.0${pr} <${M}.${+m + 1}.0-0`;
         }
         debug2("xRange return", ret);
         return ret;
@@ -20674,13 +20674,13 @@ var require_range = __commonJS({
     };
     var replaceStars = (comp26, options) => {
       debug2("replaceStars", comp26, options);
-      return comp26.trim().replace(re2[t2.STAR], "");
+      return comp26.trim().replace(re[t.STAR], "");
     };
     var replaceGTE0 = (comp26, options) => {
       debug2("replaceGTE0", comp26, options);
-      return comp26.trim().replace(re2[options.includePrerelease ? t2.GTE0PRE : t2.GTE0], "");
+      return comp26.trim().replace(re[options.includePrerelease ? t.GTE0PRE : t.GTE0], "");
     };
-    var hyphenReplace = (incPr) => ($0, from, fM, fm, fp, fpr, fb, to2, tM, tm, tp, tpr) => {
+    var hyphenReplace = (incPr) => ($0, from, fM, fm, fp, fpr, fb, to, tM, tm, tp, tpr) => {
       if (isX(fM)) {
         from = "";
       } else if (isX(fm)) {
@@ -20693,34 +20693,34 @@ var require_range = __commonJS({
         from = `>=${from}${incPr ? "-0" : ""}`;
       }
       if (isX(tM)) {
-        to2 = "";
+        to = "";
       } else if (isX(tm)) {
-        to2 = `<${+tM + 1}.0.0-0`;
+        to = `<${+tM + 1}.0.0-0`;
       } else if (isX(tp)) {
-        to2 = `<${tM}.${+tm + 1}.0-0`;
+        to = `<${tM}.${+tm + 1}.0-0`;
       } else if (tpr) {
-        to2 = `<=${tM}.${tm}.${tp}-${tpr}`;
+        to = `<=${tM}.${tm}.${tp}-${tpr}`;
       } else if (incPr) {
-        to2 = `<${tM}.${tm}.${+tp + 1}-0`;
+        to = `<${tM}.${tm}.${+tp + 1}-0`;
       } else {
-        to2 = `<=${to2}`;
+        to = `<=${to}`;
       }
-      return `${from} ${to2}`.trim();
+      return `${from} ${to}`.trim();
     };
     var testSet = (set, version3, options) => {
-      for (let i2 = 0; i2 < set.length; i2++) {
-        if (!set[i2].test(version3)) {
+      for (let i = 0; i < set.length; i++) {
+        if (!set[i].test(version3)) {
           return false;
         }
       }
       if (version3.prerelease.length && !options.includePrerelease) {
-        for (let i2 = 0; i2 < set.length; i2++) {
-          debug2(set[i2].semver);
-          if (set[i2].semver === Comparator.ANY) {
+        for (let i = 0; i < set.length; i++) {
+          debug2(set[i].semver);
+          if (set[i].semver === Comparator.ANY) {
             continue;
           }
-          if (set[i2].semver.prerelease.length > 0) {
-            const allowed = set[i2].semver;
+          if (set[i].semver.prerelease.length > 0) {
+            const allowed = set[i].semver;
             if (allowed.major === version3.major && allowed.minor === version3.minor && allowed.patch === version3.patch) {
               return true;
             }
@@ -20764,19 +20764,19 @@ var require_comparator = __commonJS({
         debug2("comp", this);
       }
       parse(comp26) {
-        const r2 = this.options.loose ? re2[t2.COMPARATORLOOSE] : re2[t2.COMPARATOR];
-        const m2 = comp26.match(r2);
-        if (!m2) {
+        const r = this.options.loose ? re[t.COMPARATORLOOSE] : re[t.COMPARATOR];
+        const m = comp26.match(r);
+        if (!m) {
           throw new TypeError(`Invalid comparator: ${comp26}`);
         }
-        this.operator = m2[1] !== void 0 ? m2[1] : "";
+        this.operator = m[1] !== void 0 ? m[1] : "";
         if (this.operator === "=") {
           this.operator = "";
         }
-        if (!m2[2]) {
+        if (!m[2]) {
           this.semver = ANY;
         } else {
-          this.semver = new SemVer(m2[2], this.options.loose);
+          this.semver = new SemVer(m[2], this.options.loose);
         }
       }
       toString() {
@@ -20790,7 +20790,7 @@ var require_comparator = __commonJS({
         if (typeof version3 === "string") {
           try {
             version3 = new SemVer(version3, this.options);
-          } catch (er2) {
+          } catch (er) {
             return false;
           }
         }
@@ -20838,7 +20838,7 @@ var require_comparator = __commonJS({
     };
     module.exports = Comparator;
     var parseOptions = require_parse_options();
-    var { safeRe: re2, t: t2 } = require_re();
+    var { safeRe: re, t } = require_re();
     var cmp = require_cmp();
     var debug2 = require_debug();
     var SemVer = require_semver();
@@ -20854,7 +20854,7 @@ var require_satisfies = __commonJS({
     var satisfies3 = (version3, range2, options) => {
       try {
         range2 = new Range(range2, options);
-      } catch (er2) {
+      } catch (er) {
         return false;
       }
       return range2.test(version3);
@@ -20868,7 +20868,7 @@ var require_to_comparators = __commonJS({
   "node_modules/semver/ranges/to-comparators.js"(exports2, module) {
     "use strict";
     var Range = require_range();
-    var toComparators = (range2, options) => new Range(range2, options).set.map((comp26) => comp26.map((c2) => c2.value).join(" ").trim().split(" "));
+    var toComparators = (range2, options) => new Range(range2, options).set.map((comp26) => comp26.map((c) => c.value).join(" ").trim().split(" "));
     module.exports = toComparators;
   }
 });
@@ -20885,13 +20885,13 @@ var require_max_satisfying = __commonJS({
       let rangeObj = null;
       try {
         rangeObj = new Range(range2, options);
-      } catch (er2) {
+      } catch (er) {
         return null;
       }
-      versions.forEach((v2) => {
-        if (rangeObj.test(v2)) {
-          if (!max || maxSV.compare(v2) === -1) {
-            max = v2;
+      versions.forEach((v) => {
+        if (rangeObj.test(v)) {
+          if (!max || maxSV.compare(v) === -1) {
+            max = v;
             maxSV = new SemVer(max, options);
           }
         }
@@ -20914,13 +20914,13 @@ var require_min_satisfying = __commonJS({
       let rangeObj = null;
       try {
         rangeObj = new Range(range2, options);
-      } catch (er2) {
+      } catch (er) {
         return null;
       }
-      versions.forEach((v2) => {
-        if (rangeObj.test(v2)) {
-          if (!min || minSV.compare(v2) === 1) {
-            min = v2;
+      versions.forEach((v) => {
+        if (rangeObj.test(v)) {
+          if (!min || minSV.compare(v) === 1) {
+            min = v;
             minSV = new SemVer(min, options);
           }
         }
@@ -20949,8 +20949,8 @@ var require_min_version = __commonJS({
         return minver;
       }
       minver = null;
-      for (let i2 = 0; i2 < range2.set.length; ++i2) {
-        const comparators = range2.set[i2];
+      for (let i = 0; i < range2.set.length; ++i) {
+        const comparators = range2.set[i];
         let setMin = null;
         comparators.forEach((comparator) => {
           const compver = new SemVer(comparator.semver.version);
@@ -20998,7 +20998,7 @@ var require_valid2 = __commonJS({
     var validRange = (range2, options) => {
       try {
         return new Range(range2, options).range || "*";
-      } catch (er2) {
+      } catch (er) {
         return null;
       }
     };
@@ -21016,7 +21016,7 @@ var require_outside = __commonJS({
     var Range = require_range();
     var satisfies3 = require_satisfies();
     var gt2 = require_gt();
-    var lt2 = require_lt();
+    var lt = require_lt();
     var lte = require_lte();
     var gte = require_gte();
     var outside = (version3, range2, hilo, options) => {
@@ -21027,12 +21027,12 @@ var require_outside = __commonJS({
         case ">":
           gtfn = gt2;
           ltefn = lte;
-          ltfn = lt2;
+          ltfn = lt;
           comp26 = ">";
           ecomp = ">=";
           break;
         case "<":
-          gtfn = lt2;
+          gtfn = lt;
           ltefn = gte;
           ltfn = gt2;
           comp26 = "<";
@@ -21044,8 +21044,8 @@ var require_outside = __commonJS({
       if (satisfies3(version3, range2, options)) {
         return false;
       }
-      for (let i2 = 0; i2 < range2.set.length; ++i2) {
-        const comparators = range2.set[i2];
+      for (let i = 0; i < range2.set.length; ++i) {
+        const comparators = range2.set[i];
         let high = null;
         let low = null;
         comparators.forEach((comparator) => {
@@ -21119,8 +21119,8 @@ var require_simplify = __commonJS({
       const set = [];
       let first = null;
       let prev = null;
-      const v2 = versions.sort((a2, b2) => compare(a2, b2, options));
-      for (const version3 of v2) {
+      const v = versions.sort((a, b) => compare(a, b, options));
+      for (const version3 of v) {
         const included = satisfies3(version3, range2, options);
         if (included) {
           prev = version3;
@@ -21142,11 +21142,11 @@ var require_simplify = __commonJS({
       for (const [min, max] of set) {
         if (min === max) {
           ranges.push(min);
-        } else if (!max && min === v2[0]) {
+        } else if (!max && min === v[0]) {
           ranges.push("*");
         } else if (!max) {
           ranges.push(`>=${min}`);
-        } else if (min === v2[0]) {
+        } else if (min === v[0]) {
           ranges.push(`<=${max}`);
         } else {
           ranges.push(`${min} - ${max}`);
@@ -21212,25 +21212,25 @@ var require_subset = __commonJS({
         }
       }
       const eqSet = /* @__PURE__ */ new Set();
-      let gt2, lt2;
-      for (const c2 of sub) {
-        if (c2.operator === ">" || c2.operator === ">=") {
-          gt2 = higherGT(gt2, c2, options);
-        } else if (c2.operator === "<" || c2.operator === "<=") {
-          lt2 = lowerLT(lt2, c2, options);
+      let gt2, lt;
+      for (const c of sub) {
+        if (c.operator === ">" || c.operator === ">=") {
+          gt2 = higherGT(gt2, c, options);
+        } else if (c.operator === "<" || c.operator === "<=") {
+          lt = lowerLT(lt, c, options);
         } else {
-          eqSet.add(c2.semver);
+          eqSet.add(c.semver);
         }
       }
       if (eqSet.size > 1) {
         return null;
       }
       let gtltComp;
-      if (gt2 && lt2) {
-        gtltComp = compare(gt2.semver, lt2.semver, options);
+      if (gt2 && lt) {
+        gtltComp = compare(gt2.semver, lt.semver, options);
         if (gtltComp > 0) {
           return null;
-        } else if (gtltComp === 0 && (gt2.operator !== ">=" || lt2.operator !== "<=")) {
+        } else if (gtltComp === 0 && (gt2.operator !== ">=" || lt.operator !== "<=")) {
           return null;
         }
       }
@@ -21238,11 +21238,11 @@ var require_subset = __commonJS({
         if (gt2 && !satisfies3(eq, String(gt2), options)) {
           return null;
         }
-        if (lt2 && !satisfies3(eq, String(lt2), options)) {
+        if (lt && !satisfies3(eq, String(lt), options)) {
           return null;
         }
-        for (const c2 of dom) {
-          if (!satisfies3(eq, String(c2), options)) {
+        for (const c of dom) {
+          if (!satisfies3(eq, String(c), options)) {
             return false;
           }
         }
@@ -21250,52 +21250,52 @@ var require_subset = __commonJS({
       }
       let higher, lower;
       let hasDomLT, hasDomGT;
-      let needDomLTPre = lt2 && !options.includePrerelease && lt2.semver.prerelease.length ? lt2.semver : false;
+      let needDomLTPre = lt && !options.includePrerelease && lt.semver.prerelease.length ? lt.semver : false;
       let needDomGTPre = gt2 && !options.includePrerelease && gt2.semver.prerelease.length ? gt2.semver : false;
-      if (needDomLTPre && needDomLTPre.prerelease.length === 1 && lt2.operator === "<" && needDomLTPre.prerelease[0] === 0) {
+      if (needDomLTPre && needDomLTPre.prerelease.length === 1 && lt.operator === "<" && needDomLTPre.prerelease[0] === 0) {
         needDomLTPre = false;
       }
-      for (const c2 of dom) {
-        hasDomGT = hasDomGT || c2.operator === ">" || c2.operator === ">=";
-        hasDomLT = hasDomLT || c2.operator === "<" || c2.operator === "<=";
+      for (const c of dom) {
+        hasDomGT = hasDomGT || c.operator === ">" || c.operator === ">=";
+        hasDomLT = hasDomLT || c.operator === "<" || c.operator === "<=";
         if (gt2) {
           if (needDomGTPre) {
-            if (c2.semver.prerelease && c2.semver.prerelease.length && c2.semver.major === needDomGTPre.major && c2.semver.minor === needDomGTPre.minor && c2.semver.patch === needDomGTPre.patch) {
+            if (c.semver.prerelease && c.semver.prerelease.length && c.semver.major === needDomGTPre.major && c.semver.minor === needDomGTPre.minor && c.semver.patch === needDomGTPre.patch) {
               needDomGTPre = false;
             }
           }
-          if (c2.operator === ">" || c2.operator === ">=") {
-            higher = higherGT(gt2, c2, options);
-            if (higher === c2 && higher !== gt2) {
+          if (c.operator === ">" || c.operator === ">=") {
+            higher = higherGT(gt2, c, options);
+            if (higher === c && higher !== gt2) {
               return false;
             }
-          } else if (gt2.operator === ">=" && !c2.test(gt2.semver)) {
+          } else if (gt2.operator === ">=" && !c.test(gt2.semver)) {
             return false;
           }
         }
-        if (lt2) {
+        if (lt) {
           if (needDomLTPre) {
-            if (c2.semver.prerelease && c2.semver.prerelease.length && c2.semver.major === needDomLTPre.major && c2.semver.minor === needDomLTPre.minor && c2.semver.patch === needDomLTPre.patch) {
+            if (c.semver.prerelease && c.semver.prerelease.length && c.semver.major === needDomLTPre.major && c.semver.minor === needDomLTPre.minor && c.semver.patch === needDomLTPre.patch) {
               needDomLTPre = false;
             }
           }
-          if (c2.operator === "<" || c2.operator === "<=") {
-            lower = lowerLT(lt2, c2, options);
-            if (lower === c2 && lower !== lt2) {
+          if (c.operator === "<" || c.operator === "<=") {
+            lower = lowerLT(lt, c, options);
+            if (lower === c && lower !== lt) {
               return false;
             }
-          } else if (lt2.operator === "<=" && !c2.test(lt2.semver)) {
+          } else if (lt.operator === "<=" && !c.test(lt.semver)) {
             return false;
           }
         }
-        if (!c2.operator && (lt2 || gt2) && gtltComp !== 0) {
+        if (!c.operator && (lt || gt2) && gtltComp !== 0) {
           return false;
         }
       }
-      if (gt2 && hasDomLT && !lt2 && gtltComp !== 0) {
+      if (gt2 && hasDomLT && !lt && gtltComp !== 0) {
         return false;
       }
-      if (lt2 && hasDomGT && !gt2 && gtltComp !== 0) {
+      if (lt && hasDomGT && !gt2 && gtltComp !== 0) {
         return false;
       }
       if (needDomGTPre || needDomLTPre) {
@@ -21303,19 +21303,19 @@ var require_subset = __commonJS({
       }
       return true;
     };
-    var higherGT = (a2, b2, options) => {
-      if (!a2) {
-        return b2;
+    var higherGT = (a, b, options) => {
+      if (!a) {
+        return b;
       }
-      const comp26 = compare(a2.semver, b2.semver, options);
-      return comp26 > 0 ? a2 : comp26 < 0 ? b2 : b2.operator === ">" && a2.operator === ">=" ? b2 : a2;
+      const comp26 = compare(a.semver, b.semver, options);
+      return comp26 > 0 ? a : comp26 < 0 ? b : b.operator === ">" && a.operator === ">=" ? b : a;
     };
-    var lowerLT = (a2, b2, options) => {
-      if (!a2) {
-        return b2;
+    var lowerLT = (a, b, options) => {
+      if (!a) {
+        return b;
       }
-      const comp26 = compare(a2.semver, b2.semver, options);
-      return comp26 < 0 ? a2 : comp26 > 0 ? b2 : b2.operator === "<" && a2.operator === "<=" ? b2 : a2;
+      const comp26 = compare(a.semver, b.semver, options);
+      return comp26 < 0 ? a : comp26 > 0 ? b : b.operator === "<" && a.operator === "<=" ? b : a;
     };
     module.exports = subset;
   }
@@ -21345,7 +21345,7 @@ var require_semver2 = __commonJS({
     var sort = require_sort();
     var rsort = require_rsort();
     var gt2 = require_gt();
-    var lt2 = require_lt();
+    var lt = require_lt();
     var eq = require_eq();
     var neq = require_neq();
     var gte = require_gte();
@@ -21384,7 +21384,7 @@ var require_semver2 = __commonJS({
       sort,
       rsort,
       gt: gt2,
-      lt: lt2,
+      lt,
       eq,
       neq,
       gte,
@@ -21418,15 +21418,468 @@ var require_semver2 = __commonJS({
   }
 });
 
+// node_modules/@actions/glob/node_modules/balanced-match/index.js
+var require_balanced_match = __commonJS({
+  "node_modules/@actions/glob/node_modules/balanced-match/index.js"(exports2, module) {
+    "use strict";
+    module.exports = balanced;
+    function balanced(a, b, str) {
+      if (a instanceof RegExp) a = maybeMatch(a, str);
+      if (b instanceof RegExp) b = maybeMatch(b, str);
+      var r = range2(a, b, str);
+      return r && {
+        start: r[0],
+        end: r[1],
+        pre: str.slice(0, r[0]),
+        body: str.slice(r[0] + a.length, r[1]),
+        post: str.slice(r[1] + b.length)
+      };
+    }
+    function maybeMatch(reg, str) {
+      var m = str.match(reg);
+      return m ? m[0] : null;
+    }
+    balanced.range = range2;
+    function range2(a, b, str) {
+      var begs, beg, left, right, result;
+      var ai = str.indexOf(a);
+      var bi = str.indexOf(b, ai + 1);
+      var i = ai;
+      if (ai >= 0 && bi > 0) {
+        if (a === b) {
+          return [ai, bi];
+        }
+        begs = [];
+        left = str.length;
+        while (i >= 0 && !result) {
+          if (i == ai) {
+            begs.push(i);
+            ai = str.indexOf(a, i + 1);
+          } else if (begs.length == 1) {
+            result = [begs.pop(), bi];
+          } else {
+            beg = begs.pop();
+            if (beg < left) {
+              left = beg;
+              right = bi;
+            }
+            bi = str.indexOf(b, i + 1);
+          }
+          i = ai < bi && ai >= 0 ? ai : bi;
+        }
+        if (begs.length) {
+          result = [left, right];
+        }
+      }
+      return result;
+    }
+  }
+});
+
+// node_modules/@actions/glob/node_modules/brace-expansion/index.js
+var require_brace_expansion = __commonJS({
+  "node_modules/@actions/glob/node_modules/brace-expansion/index.js"(exports2, module) {
+    var balanced = require_balanced_match();
+    module.exports = expandTop;
+    var escSlash = "\0SLASH" + Math.random().toFixed(16) + "\0";
+    var escOpen = "\0OPEN" + Math.random().toFixed(16) + "\0";
+    var escClose = "\0CLOSE" + Math.random().toFixed(16) + "\0";
+    var escComma = "\0COMMA" + Math.random().toFixed(16) + "\0";
+    var escPeriod = "\0PERIOD" + Math.random().toFixed(16) + "\0";
+    var EXPANSION_MAX = 1e5;
+    var EXPANSION_MAX_LENGTH = 4e6;
+    var EXPANSION_MAX_DEPTH = 1e3;
+    var EXPANSION_MAX_REWRITES = 1e3;
+    var EXPANSION_MAX_STEPS = 2e7;
+    var CALL_STEPS = 16;
+    function numeric(str) {
+      return parseInt(str, 10) == str ? parseInt(str, 10) : str.charCodeAt(0);
+    }
+    function escapeBraces(str) {
+      return str.split("\\\\").join(escSlash).split("\\{").join(escOpen).split("\\}").join(escClose).split("\\,").join(escComma).split("\\.").join(escPeriod);
+    }
+    function unescapeBraces(str) {
+      return str.split(escSlash).join("\\").split(escOpen).join("{").split(escClose).join("}").split(escComma).join(",").split(escPeriod).join(".");
+    }
+    function pushAll(target, items) {
+      for (var i = 0; i < items.length; i++) {
+        target.push(items[i]);
+      }
+    }
+    function balancedWithBudget(str, masked, budget) {
+      if (budget.remaining < 0) {
+        return void 0;
+      }
+      var r = balanced.range("{", "}", masked);
+      var unmatched = r !== void 0 && masked.indexOf("{") < r[0];
+      budget.remaining -= r && !unmatched ? r[1] + 1 : str.length;
+      if (!r || budget.remaining < 0) {
+        return void 0;
+      }
+      return {
+        end: r[1],
+        pre: str.slice(0, r[0]),
+        body: str.slice(r[0] + 1, r[1]),
+        post: str.slice(r[1] + 1),
+        unmatched
+      };
+    }
+    function maskUnmatchedOpens(masked, budget) {
+      budget.remaining -= masked.length;
+      var open2 = [];
+      for (var i = 0; i < masked.length; i++) {
+        var c = masked.charCodeAt(i);
+        if (c === 123) {
+          open2.push(i);
+        } else if (c === 125 && open2.length) {
+          open2.pop();
+        }
+      }
+      var out = "";
+      var last = 0;
+      for (var j = 0; j < open2.length; j++) {
+        out += masked.slice(last, open2[j]) + "\0";
+        last = open2[j] + 1;
+      }
+      return out + masked.slice(last);
+    }
+    function commaSetFollows(str, budget) {
+      budget.remaining -= str.length;
+      if (budget.remaining < 0) {
+        return false;
+      }
+      var close = false;
+      for (var i = str.length - 1; i >= 0; i--) {
+        var c = str.charCodeAt(i);
+        if (c === 125) {
+          close = true;
+        } else if (c === 10 || c === 13 || c === 8232 || c === 8233) {
+          close = false;
+        } else if (c === 44 && close && str.charCodeAt(i + 1) !== 44) {
+          return true;
+        }
+      }
+      return false;
+    }
+    function parseCommaParts(str, budget) {
+      var parts = [];
+      var carry = "";
+      for (; ; ) {
+        var m = balancedWithBudget(str, str, budget);
+        if (budget.remaining < 0) {
+          return void 0;
+        }
+        if (!m) {
+          var tail = str.split(",");
+          tail[0] = carry + tail[0];
+          pushAll(parts, tail);
+          return parts;
+        }
+        var pre = m.pre;
+        var body2 = m.body;
+        var post = m.post;
+        var p = pre.split(",");
+        p[0] = carry + p[0];
+        p[p.length - 1] += "{" + body2 + "}";
+        if (!post.length) {
+          pushAll(parts, p);
+          return parts;
+        }
+        carry = p.pop();
+        pushAll(parts, p);
+        str = post;
+      }
+    }
+    function bound(value, fallback) {
+      return value == null || isNaN(value) ? fallback : value;
+    }
+    function expandTop(str, options) {
+      if (!str) return [];
+      options = options || {};
+      var max = bound(options.max, EXPANSION_MAX);
+      var maxLength = bound(options.maxLength, EXPANSION_MAX_LENGTH);
+      var maxDepth = bound(options.maxDepth, EXPANSION_MAX_DEPTH);
+      var maxRewrites = bound(options.maxRewrites, EXPANSION_MAX_REWRITES);
+      var maxSteps = bound(options.maxSteps, EXPANSION_MAX_STEPS);
+      if (str.substr(0, 2) === "{}") {
+        str = "\\{\\}" + str.substr(2);
+      }
+      return expand3(
+        escapeBraces(str),
+        max,
+        maxLength,
+        maxDepth,
+        0,
+        maxRewrites,
+        { remaining: maxSteps },
+        true
+      ).map(unescapeBraces);
+    }
+    function embrace(str) {
+      return "{" + str + "}";
+    }
+    function isPadded(el) {
+      return /^-?0\d/.test(el);
+    }
+    function lte(i, y) {
+      return i <= y;
+    }
+    function gte(i, y) {
+      return i >= y;
+    }
+    function combine(acc, pre, values, max, maxLength, dropEmpties, budget) {
+      var out = [];
+      var length = 0;
+      var nonEmpty;
+      outer: for (var a = 0; a < acc.length; a++) {
+        var prefix2 = acc[a] + pre;
+        var vs = values;
+        if (dropEmpties && !prefix2) {
+          if (!nonEmpty) nonEmpty = values.filter(Boolean);
+          vs = nonEmpty;
+        }
+        for (var v = 0; v < vs.length; v++) {
+          if (out.length >= max) break outer;
+          var expansion = prefix2 + vs[v];
+          if (length + expansion.length > maxLength) break outer;
+          out.push(expansion);
+          length += expansion.length;
+        }
+      }
+      budget.remaining -= out.length;
+      return out;
+    }
+    function expandSequence(body2, isAlphaSequence, max, maxLength, budget) {
+      var n = body2.split(/\.\./);
+      var N = [];
+      if (n[0] === void 0 || n[1] === void 0) {
+        return N;
+      }
+      var x = numeric(n[0]);
+      var y = numeric(n[1]);
+      var width = Math.max(n[0].length, n[1].length);
+      var incr = n.length === 3 && n[2] !== void 0 ? Math.max(Math.abs(numeric(n[2])), 1) : 1;
+      var test = lte;
+      var reverse = y < x;
+      if (reverse) {
+        incr *= -1;
+        test = gte;
+      }
+      var pad = n.some(isPadded);
+      var cost = pad ? width : 1;
+      var length = 0;
+      for (var i = x; test(i, y) && N.length < max; i += incr) {
+        budget.remaining -= cost;
+        if (budget.remaining < 0) {
+          return void 0;
+        }
+        var c;
+        if (isAlphaSequence) {
+          c = String.fromCharCode(i);
+          if (c === "\\") {
+            c = "";
+          }
+        } else {
+          c = String(i);
+          if (pad) {
+            var need = width - c.length;
+            if (need > 0) {
+              var z = new Array(need + 1).join("0");
+              if (i < 0) {
+                c = "-" + z + c.slice(1);
+              } else {
+                c = z + c;
+              }
+            }
+          }
+        }
+        if (length + c.length > maxLength) break;
+        N.push(c);
+        length += c.length;
+      }
+      return N;
+    }
+    function expand3(str, max, maxLength, maxDepth, depth, maxRewrites, budget, isTop) {
+      budget.remaining -= CALL_STEPS;
+      if (depth > maxDepth) {
+        return [str];
+      }
+      var acc = [""];
+      var rewrites = 0;
+      var dropEmpties = false;
+      var firstGroup = true;
+      var masked = str;
+      for (; ; ) {
+        const m = balancedWithBudget(str, masked, budget);
+        if (!m) {
+          return combine(acc, str, [""], max, maxLength, dropEmpties, budget);
+        }
+        if (m.unmatched) {
+          masked = maskUnmatchedOpens(masked, budget);
+        }
+        const pre = m.pre;
+        var literal = function() {
+          return combine(
+            acc,
+            pre + "{" + m.body + "}" + m.post,
+            [""],
+            max,
+            maxLength,
+            dropEmpties,
+            budget
+          );
+        };
+        if (/\$$/.test(pre)) {
+          acc = combine(
+            acc,
+            pre + "{" + m.body + "}",
+            [""],
+            max,
+            maxLength,
+            dropEmpties && !m.post.length,
+            budget
+          );
+          firstGroup = false;
+          if (!m.post.length) break;
+          str = m.post;
+          masked = masked.slice(m.end + 1);
+          continue;
+        }
+        var isNumericSequence = /^-?\d+\.\.-?\d+(?:\.\.-?\d+)?$/.test(m.body);
+        var isAlphaSequence = /^[a-zA-Z]\.\.[a-zA-Z](?:\.\.-?\d+)?$/.test(
+          m.body
+        );
+        var isSequence = isNumericSequence || isAlphaSequence;
+        var isOptions = m.body.indexOf(",") >= 0;
+        if (!isSequence && !isOptions) {
+          if (rewrites < maxRewrites && commaSetFollows(m.post, budget)) {
+            rewrites++;
+            str = m.pre + "{" + m.body + escClose + m.post;
+            masked = masked.slice(0, m.end) + escClose + masked.slice(m.end + 1);
+            isTop = true;
+            continue;
+          }
+          return literal();
+        }
+        if (firstGroup) {
+          dropEmpties = isTop && !isSequence;
+          firstGroup = false;
+        }
+        var values;
+        if (isSequence) {
+          values = expandSequence(
+            m.body,
+            isAlphaSequence,
+            max,
+            maxLength,
+            budget
+          );
+          if (!values) {
+            return literal();
+          }
+        } else {
+          var n = parseCommaParts(m.body, budget);
+          if (!n) {
+            return literal();
+          }
+          if (n.length === 1 && n[0] !== void 0) {
+            n = expand3(
+              n[0],
+              max,
+              maxLength,
+              maxDepth,
+              depth + 1,
+              maxRewrites,
+              budget,
+              false
+            ).map(embrace);
+            if (budget.remaining < 0) {
+              return literal();
+            }
+            if (n.length === 1) {
+              var single = combine(
+                acc,
+                pre + n[0],
+                [""],
+                max,
+                maxLength,
+                dropEmpties && !m.post.length,
+                budget
+              );
+              if (budget.remaining < 0) {
+                return literal();
+              }
+              acc = single;
+              if (!m.post.length) break;
+              str = m.post;
+              masked = masked.slice(m.end + 1);
+              continue;
+            }
+          }
+          var dropsEmpties = dropEmpties && !m.post.length && !pre;
+          for (var d = 0; dropsEmpties && d < acc.length; d++) {
+            if (acc[d]) {
+              dropsEmpties = false;
+            }
+          }
+          values = [];
+          var valuesLength = 0;
+          outer: for (var j = 0; j < n.length; j++) {
+            var expanded = expand3(
+              n[j],
+              max,
+              maxLength,
+              maxDepth,
+              depth + 1,
+              maxRewrites,
+              budget,
+              false
+            );
+            if (budget.remaining < 0) {
+              return literal();
+            }
+            for (var k = 0; k < expanded.length; k++) {
+              var v = expanded[k];
+              if (dropsEmpties && !v) continue;
+              if (values.length >= max || valuesLength + v.length > maxLength) {
+                break outer;
+              }
+              values.push(v);
+              valuesLength += v.length;
+            }
+          }
+        }
+        var next = combine(
+          acc,
+          pre,
+          values,
+          max,
+          maxLength,
+          dropEmpties && !m.post.length,
+          budget
+        );
+        if (budget.remaining < 0) {
+          return literal();
+        }
+        acc = next;
+        if (!m.post.length) break;
+        str = m.post;
+        masked = masked.slice(m.end + 1);
+      }
+      return acc;
+    }
+  }
+});
+
 // node_modules/ms/index.js
 var require_ms = __commonJS({
   "node_modules/ms/index.js"(exports2, module) {
-    var s2 = 1e3;
-    var m2 = s2 * 60;
-    var h2 = m2 * 60;
-    var d2 = h2 * 24;
-    var w2 = d2 * 7;
-    var y2 = d2 * 365.25;
+    var s = 1e3;
+    var m = s * 60;
+    var h = m * 60;
+    var d = h * 24;
+    var w = d * 7;
+    var y = d * 365.25;
     module.exports = function(val, options) {
       options = options || {};
       var type = typeof val;
@@ -21444,92 +21897,92 @@ var require_ms = __commonJS({
       if (str.length > 100) {
         return;
       }
-      var match2 = /^(-?(?:\d+)?\.?\d+) *(milliseconds?|msecs?|ms|seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h|days?|d|weeks?|w|years?|yrs?|y)?$/i.exec(
+      var match3 = /^(-?(?:\d+)?\.?\d+) *(milliseconds?|msecs?|ms|seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h|days?|d|weeks?|w|years?|yrs?|y)?$/i.exec(
         str
       );
-      if (!match2) {
+      if (!match3) {
         return;
       }
-      var n2 = parseFloat(match2[1]);
-      var type = (match2[2] || "ms").toLowerCase();
+      var n = parseFloat(match3[1]);
+      var type = (match3[2] || "ms").toLowerCase();
       switch (type) {
         case "years":
         case "year":
         case "yrs":
         case "yr":
         case "y":
-          return n2 * y2;
+          return n * y;
         case "weeks":
         case "week":
         case "w":
-          return n2 * w2;
+          return n * w;
         case "days":
         case "day":
         case "d":
-          return n2 * d2;
+          return n * d;
         case "hours":
         case "hour":
         case "hrs":
         case "hr":
         case "h":
-          return n2 * h2;
+          return n * h;
         case "minutes":
         case "minute":
         case "mins":
         case "min":
         case "m":
-          return n2 * m2;
+          return n * m;
         case "seconds":
         case "second":
         case "secs":
         case "sec":
         case "s":
-          return n2 * s2;
+          return n * s;
         case "milliseconds":
         case "millisecond":
         case "msecs":
         case "msec":
         case "ms":
-          return n2;
+          return n;
         default:
           return void 0;
       }
     }
     function fmtShort(ms) {
       var msAbs = Math.abs(ms);
-      if (msAbs >= d2) {
-        return Math.round(ms / d2) + "d";
+      if (msAbs >= d) {
+        return Math.round(ms / d) + "d";
       }
-      if (msAbs >= h2) {
-        return Math.round(ms / h2) + "h";
+      if (msAbs >= h) {
+        return Math.round(ms / h) + "h";
       }
-      if (msAbs >= m2) {
-        return Math.round(ms / m2) + "m";
+      if (msAbs >= m) {
+        return Math.round(ms / m) + "m";
       }
-      if (msAbs >= s2) {
-        return Math.round(ms / s2) + "s";
+      if (msAbs >= s) {
+        return Math.round(ms / s) + "s";
       }
       return ms + "ms";
     }
     function fmtLong(ms) {
       var msAbs = Math.abs(ms);
-      if (msAbs >= d2) {
-        return plural(ms, msAbs, d2, "day");
+      if (msAbs >= d) {
+        return plural(ms, msAbs, d, "day");
       }
-      if (msAbs >= h2) {
-        return plural(ms, msAbs, h2, "hour");
+      if (msAbs >= h) {
+        return plural(ms, msAbs, h, "hour");
       }
-      if (msAbs >= m2) {
-        return plural(ms, msAbs, m2, "minute");
+      if (msAbs >= m) {
+        return plural(ms, msAbs, m, "minute");
       }
-      if (msAbs >= s2) {
-        return plural(ms, msAbs, s2, "second");
+      if (msAbs >= s) {
+        return plural(ms, msAbs, s, "second");
       }
       return ms + " ms";
     }
-    function plural(ms, msAbs, n2, name) {
-      var isPlural = msAbs >= n2 * 1.5;
-      return Math.round(ms / n2) + " " + name + (isPlural ? "s" : "");
+    function plural(ms, msAbs, n, name) {
+      var isPlural = msAbs >= n * 1.5;
+      return Math.round(ms / n) + " " + name + (isPlural ? "s" : "");
     }
   }
 });
@@ -21554,8 +22007,8 @@ var require_common = __commonJS({
       createDebug.formatters = {};
       function selectColor(namespace) {
         let hash = 0;
-        for (let i2 = 0; i2 < namespace.length; i2++) {
-          hash = (hash << 5) - hash + namespace.charCodeAt(i2);
+        for (let i = 0; i < namespace.length; i++) {
+          hash = (hash << 5) - hash + namespace.charCodeAt(i);
           hash |= 0;
         }
         return createDebug.colors[Math.abs(hash) % createDebug.colors.length];
@@ -21582,19 +22035,19 @@ var require_common = __commonJS({
             args.unshift("%O");
           }
           let index = 0;
-          args[0] = args[0].replace(/%([a-zA-Z%])/g, (match2, format) => {
-            if (match2 === "%%") {
+          args[0] = args[0].replace(/%([a-zA-Z%])/g, (match3, format) => {
+            if (match3 === "%%") {
               return "%";
             }
             index++;
             const formatter = createDebug.formatters[format];
             if (typeof formatter === "function") {
               const val = args[index];
-              match2 = formatter.call(self, val);
+              match3 = formatter.call(self, val);
               args.splice(index, 1);
               index--;
             }
-            return match2;
+            return match3;
           });
           createDebug.formatArgs.call(self, args);
           const logFn = self.log || createDebug.log;
@@ -21618,8 +22071,8 @@ var require_common = __commonJS({
             }
             return enabledCache;
           },
-          set: (v2) => {
-            enableOverride = v2;
+          set: (v) => {
+            enableOverride = v;
           }
         });
         if (typeof createDebug.init === "function") {
@@ -21813,11 +22266,11 @@ var require_browser = __commonJS({
       if (typeof navigator !== "undefined" && navigator.userAgent && navigator.userAgent.toLowerCase().match(/(edge|trident)\/(\d+)/)) {
         return false;
       }
-      let m2;
+      let m;
       return typeof document !== "undefined" && document.documentElement && document.documentElement.style && document.documentElement.style.WebkitAppearance || // Is firebug? http://stackoverflow.com/a/398120/376773
       typeof window !== "undefined" && window.console && (window.console.firebug || window.console.exception && window.console.table) || // Is firefox >= v31?
       // https://developer.mozilla.org/en-US/docs/Tools/Web_Console#Styling_messages
-      typeof navigator !== "undefined" && navigator.userAgent && (m2 = navigator.userAgent.toLowerCase().match(/firefox\/(\d+)/)) && parseInt(m2[1], 10) >= 31 || // Double check webkit in userAgent just in case we are in a worker
+      typeof navigator !== "undefined" && navigator.userAgent && (m = navigator.userAgent.toLowerCase().match(/firefox\/(\d+)/)) && parseInt(m[1], 10) >= 31 || // Double check webkit in userAgent just in case we are in a worker
       typeof navigator !== "undefined" && navigator.userAgent && navigator.userAgent.toLowerCase().match(/applewebkit\/(\d+)/);
     }
     function formatArgs(args) {
@@ -21825,20 +22278,20 @@ var require_browser = __commonJS({
       if (!this.useColors) {
         return;
       }
-      const c2 = "color: " + this.color;
-      args.splice(1, 0, c2, "color: inherit");
+      const c = "color: " + this.color;
+      args.splice(1, 0, c, "color: inherit");
       let index = 0;
       let lastC = 0;
-      args[0].replace(/%[a-zA-Z%]/g, (match2) => {
-        if (match2 === "%%") {
+      args[0].replace(/%[a-zA-Z%]/g, (match3) => {
+        if (match3 === "%%") {
           return;
         }
         index++;
-        if (match2 === "%c") {
+        if (match3 === "%c") {
           lastC = index;
         }
       });
-      args.splice(lastC, 0, c2);
+      args.splice(lastC, 0, c);
     }
     exports2.log = console.debug || console.log || (() => {
     });
@@ -21853,15 +22306,15 @@ var require_browser = __commonJS({
       }
     }
     function load() {
-      let r2;
+      let r;
       try {
-        r2 = exports2.storage.getItem("debug") || exports2.storage.getItem("DEBUG");
+        r = exports2.storage.getItem("debug") || exports2.storage.getItem("DEBUG");
       } catch (error2) {
       }
-      if (!r2 && typeof process !== "undefined" && "env" in process) {
-        r2 = process.env.DEBUG;
+      if (!r && typeof process !== "undefined" && "env" in process) {
+        r = process.env.DEBUG;
       }
-      return r2;
+      return r;
     }
     function localstorage() {
       try {
@@ -21871,9 +22324,9 @@ var require_browser = __commonJS({
     }
     module.exports = require_common()(exports2);
     var { formatters } = module.exports;
-    formatters.j = function(v2) {
+    formatters.j = function(v) {
       try {
-        return JSON.stringify(v2);
+        return JSON.stringify(v);
       } catch (error2) {
         return "[UnexpectedJSONParseError]: " + error2.message;
       }
@@ -21985,8 +22438,8 @@ var require_node = __commonJS({
     exports2.inspectOpts = Object.keys(process.env).filter((key) => {
       return /^debug_/i.test(key);
     }).reduce((obj, key) => {
-      const prop = key.substring(6).toLowerCase().replace(/_([a-z])/g, (_2, k2) => {
-        return k2.toUpperCase();
+      const prop = key.substring(6).toLowerCase().replace(/_([a-z])/g, (_, k) => {
+        return k.toUpperCase();
       });
       let val = process.env[key];
       if (/^(yes|on|true|enabled)$/i.test(val)) {
@@ -22007,8 +22460,8 @@ var require_node = __commonJS({
     function formatArgs(args) {
       const { namespace: name, useColors: useColors2 } = this;
       if (useColors2) {
-        const c2 = this.color;
-        const colorCode = "\x1B[3" + (c2 < 8 ? c2 : "8;5;" + c2);
+        const c = this.color;
+        const colorCode = "\x1B[3" + (c < 8 ? c : "8;5;" + c);
         const prefix2 = `  ${colorCode};1m${name} \x1B[0m`;
         args[0] = prefix2 + args[0].split("\n").join("\n" + prefix2);
         args.push(colorCode + "m+" + module.exports.humanize(this.diff) + "\x1B[0m");
@@ -22038,19 +22491,19 @@ var require_node = __commonJS({
     function init(debug2) {
       debug2.inspectOpts = {};
       const keys = Object.keys(exports2.inspectOpts);
-      for (let i2 = 0; i2 < keys.length; i2++) {
-        debug2.inspectOpts[keys[i2]] = exports2.inspectOpts[keys[i2]];
+      for (let i = 0; i < keys.length; i++) {
+        debug2.inspectOpts[keys[i]] = exports2.inspectOpts[keys[i]];
       }
     }
     module.exports = require_common()(exports2);
     var { formatters } = module.exports;
-    formatters.o = function(v2) {
+    formatters.o = function(v) {
       this.inspectOpts.colors = this.useColors;
-      return util6.inspect(v2, this.inspectOpts).split("\n").map((str) => str.trim()).join(" ");
+      return util6.inspect(v, this.inspectOpts).split("\n").map((str) => str.trim()).join(" ");
     };
-    formatters.O = function(v2) {
+    formatters.O = function(v) {
       this.inspectOpts.colors = this.useColors;
-      return util6.inspect(v2, this.inspectOpts);
+      return util6.inspect(v, this.inspectOpts);
     };
   }
 });
@@ -22070,29 +22523,29 @@ var require_src = __commonJS({
 var require_helpers = __commonJS({
   "node_modules/agent-base/dist/helpers.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o2, m2, k2, k22) {
-      if (k22 === void 0) k22 = k2;
-      var desc = Object.getOwnPropertyDescriptor(m2, k2);
-      if (!desc || ("get" in desc ? !m2.__esModule : desc.writable || desc.configurable)) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      var desc = Object.getOwnPropertyDescriptor(m, k);
+      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
         desc = { enumerable: true, get: function() {
-          return m2[k2];
+          return m[k];
         } };
       }
-      Object.defineProperty(o2, k22, desc);
-    }) : (function(o2, m2, k2, k22) {
-      if (k22 === void 0) k22 = k2;
-      o2[k22] = m2[k2];
+      Object.defineProperty(o, k2, desc);
+    }) : (function(o, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      o[k2] = m[k];
     }));
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o2, v2) {
-      Object.defineProperty(o2, "default", { enumerable: true, value: v2 });
-    }) : function(o2, v2) {
-      o2["default"] = v2;
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
+      Object.defineProperty(o, "default", { enumerable: true, value: v });
+    }) : function(o, v) {
+      o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
       if (mod && mod.__esModule) return mod;
       var result = {};
       if (mod != null) {
-        for (var k2 in mod) if (k2 !== "default" && Object.prototype.hasOwnProperty.call(mod, k2)) __createBinding(result, mod, k2);
+        for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
       }
       __setModuleDefault(result, mod);
       return result;
@@ -22140,35 +22593,35 @@ var require_helpers = __commonJS({
 var require_dist = __commonJS({
   "node_modules/agent-base/dist/index.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o2, m2, k2, k22) {
-      if (k22 === void 0) k22 = k2;
-      var desc = Object.getOwnPropertyDescriptor(m2, k2);
-      if (!desc || ("get" in desc ? !m2.__esModule : desc.writable || desc.configurable)) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      var desc = Object.getOwnPropertyDescriptor(m, k);
+      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
         desc = { enumerable: true, get: function() {
-          return m2[k2];
+          return m[k];
         } };
       }
-      Object.defineProperty(o2, k22, desc);
-    }) : (function(o2, m2, k2, k22) {
-      if (k22 === void 0) k22 = k2;
-      o2[k22] = m2[k2];
+      Object.defineProperty(o, k2, desc);
+    }) : (function(o, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      o[k2] = m[k];
     }));
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o2, v2) {
-      Object.defineProperty(o2, "default", { enumerable: true, value: v2 });
-    }) : function(o2, v2) {
-      o2["default"] = v2;
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
+      Object.defineProperty(o, "default", { enumerable: true, value: v });
+    }) : function(o, v) {
+      o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
       if (mod && mod.__esModule) return mod;
       var result = {};
       if (mod != null) {
-        for (var k2 in mod) if (k2 !== "default" && Object.prototype.hasOwnProperty.call(mod, k2)) __createBinding(result, mod, k2);
+        for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
       }
       __setModuleDefault(result, mod);
       return result;
     };
-    var __exportStar = exports2 && exports2.__exportStar || function(m2, exports3) {
-      for (var p2 in m2) if (p2 !== "default" && !Object.prototype.hasOwnProperty.call(exports3, p2)) __createBinding(exports3, m2, p2);
+    var __exportStar = exports2 && exports2.__exportStar || function(m, exports3) {
+      for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports3, p)) __createBinding(exports3, m, p);
     };
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.Agent = void 0;
@@ -22197,7 +22650,7 @@ var require_dist = __commonJS({
         const { stack } = new Error();
         if (typeof stack !== "string")
           return false;
-        return stack.split("\n").some((l2) => l2.indexOf("(https.js:") !== -1 || l2.indexOf("node:https:") !== -1);
+        return stack.split("\n").some((l) => l.indexOf("(https.js:") !== -1 || l.indexOf("node:https:") !== -1);
       }
       // In order to support async signatures in `connect()` and Node's native
       // connection pooling in `http.Agent`, the array of sockets for each origin
@@ -22274,17 +22727,17 @@ var require_dist = __commonJS({
       get defaultPort() {
         return this[INTERNAL].defaultPort ?? (this.protocol === "https:" ? 443 : 80);
       }
-      set defaultPort(v2) {
+      set defaultPort(v) {
         if (this[INTERNAL]) {
-          this[INTERNAL].defaultPort = v2;
+          this[INTERNAL].defaultPort = v;
         }
       }
       get protocol() {
         return this[INTERNAL].protocol ?? (this.isSecureEndpoint() ? "https:" : "http:");
       }
-      set protocol(v2) {
+      set protocol(v) {
         if (this[INTERNAL]) {
-          this[INTERNAL].protocol = v2;
+          this[INTERNAL].protocol = v;
         }
       }
     };
@@ -22308,9 +22761,9 @@ var require_parse_proxy_response = __commonJS({
         let buffersLength = 0;
         const buffers = [];
         function read() {
-          const b2 = socket.read();
-          if (b2)
-            ondata(b2);
+          const b = socket.read();
+          if (b)
+            ondata(b);
           else
             socket.once("readable", read);
         }
@@ -22329,9 +22782,9 @@ var require_parse_proxy_response = __commonJS({
           debug2("onerror %o", err);
           reject(err);
         }
-        function ondata(b2) {
-          buffers.push(b2);
-          buffersLength += b2.length;
+        function ondata(b) {
+          buffers.push(b);
+          buffersLength += b.length;
           const buffered = Buffer.concat(buffers, buffersLength);
           const endOfHeaders = buffered.indexOf("\r\n\r\n");
           if (endOfHeaders === -1) {
@@ -22392,29 +22845,29 @@ var require_parse_proxy_response = __commonJS({
 var require_dist2 = __commonJS({
   "node_modules/https-proxy-agent/dist/index.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o2, m2, k2, k22) {
-      if (k22 === void 0) k22 = k2;
-      var desc = Object.getOwnPropertyDescriptor(m2, k2);
-      if (!desc || ("get" in desc ? !m2.__esModule : desc.writable || desc.configurable)) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      var desc = Object.getOwnPropertyDescriptor(m, k);
+      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
         desc = { enumerable: true, get: function() {
-          return m2[k2];
+          return m[k];
         } };
       }
-      Object.defineProperty(o2, k22, desc);
-    }) : (function(o2, m2, k2, k22) {
-      if (k22 === void 0) k22 = k2;
-      o2[k22] = m2[k2];
+      Object.defineProperty(o, k2, desc);
+    }) : (function(o, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      o[k2] = m[k];
     }));
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o2, v2) {
-      Object.defineProperty(o2, "default", { enumerable: true, value: v2 });
-    }) : function(o2, v2) {
-      o2["default"] = v2;
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
+      Object.defineProperty(o, "default", { enumerable: true, value: v });
+    }) : function(o, v) {
+      o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
       if (mod && mod.__esModule) return mod;
       var result = {};
       if (mod != null) {
-        for (var k2 in mod) if (k2 !== "default" && Object.prototype.hasOwnProperty.call(mod, k2)) __createBinding(result, mod, k2);
+        for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
       }
       __setModuleDefault(result, mod);
       return result;
@@ -22515,11 +22968,11 @@ var require_dist2 = __commonJS({
         socket.destroy();
         const fakeSocket = new net.Socket({ writable: false });
         fakeSocket.readable = true;
-        req.once("socket", (s2) => {
+        req.once("socket", (s) => {
           debug2("Replaying proxy buffer for failed request");
-          (0, assert_1.default)(s2.listenerCount("data") > 0);
-          s2.push(buffered);
-          s2.push(null);
+          (0, assert_1.default)(s.listenerCount("data") > 0);
+          s.push(buffered);
+          s.push(null);
         });
         return fakeSocket;
       }
@@ -22549,29 +23002,29 @@ var require_dist2 = __commonJS({
 var require_dist3 = __commonJS({
   "node_modules/http-proxy-agent/dist/index.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o2, m2, k2, k22) {
-      if (k22 === void 0) k22 = k2;
-      var desc = Object.getOwnPropertyDescriptor(m2, k2);
-      if (!desc || ("get" in desc ? !m2.__esModule : desc.writable || desc.configurable)) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      var desc = Object.getOwnPropertyDescriptor(m, k);
+      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
         desc = { enumerable: true, get: function() {
-          return m2[k2];
+          return m[k];
         } };
       }
-      Object.defineProperty(o2, k22, desc);
-    }) : (function(o2, m2, k2, k22) {
-      if (k22 === void 0) k22 = k2;
-      o2[k22] = m2[k2];
+      Object.defineProperty(o, k2, desc);
+    }) : (function(o, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      o[k2] = m[k];
     }));
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o2, v2) {
-      Object.defineProperty(o2, "default", { enumerable: true, value: v2 });
-    }) : function(o2, v2) {
-      o2["default"] = v2;
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
+      Object.defineProperty(o, "default", { enumerable: true, value: v });
+    }) : function(o, v) {
+      o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
       if (mod && mod.__esModule) return mod;
       var result = {};
       if (mod != null) {
-        for (var k2 in mod) if (k2 !== "default" && Object.prototype.hasOwnProperty.call(mod, k2)) __createBinding(result, mod, k2);
+        for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
       }
       __setModuleDefault(result, mod);
       return result;
@@ -22786,14 +23239,14 @@ var require_json_typings = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.isJsonObject = exports2.typeofJsonValue = void 0;
     function typeofJsonValue(value) {
-      let t2 = typeof value;
-      if (t2 == "object") {
+      let t = typeof value;
+      if (t == "object") {
         if (Array.isArray(value))
           return "array";
         if (value === null)
           return "null";
       }
-      return t2;
+      return t;
     }
     exports2.typeofJsonValue = typeofJsonValue;
     function isJsonObject(value) {
@@ -22811,8 +23264,8 @@ var require_base64 = __commonJS({
     exports2.base64encode = exports2.base64decode = void 0;
     var encTable = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/".split("");
     var decTable = [];
-    for (let i2 = 0; i2 < encTable.length; i2++)
-      decTable[encTable[i2].charCodeAt(0)] = i2;
+    for (let i = 0; i < encTable.length; i++)
+      decTable[encTable[i].charCodeAt(0)] = i;
     decTable["-".charCodeAt(0)] = encTable.indexOf("+");
     decTable["_".charCodeAt(0)] = encTable.indexOf("/");
     function base64decode(base64Str) {
@@ -22821,11 +23274,11 @@ var require_base64 = __commonJS({
         es -= 2;
       else if (base64Str[base64Str.length - 1] == "=")
         es -= 1;
-      let bytes = new Uint8Array(es), bytePos = 0, groupPos = 0, b2, p2 = 0;
-      for (let i2 = 0; i2 < base64Str.length; i2++) {
-        b2 = decTable[base64Str.charCodeAt(i2)];
-        if (b2 === void 0) {
-          switch (base64Str[i2]) {
+      let bytes = new Uint8Array(es), bytePos = 0, groupPos = 0, b, p = 0;
+      for (let i = 0; i < base64Str.length; i++) {
+        b = decTable[base64Str.charCodeAt(i)];
+        if (b === void 0) {
+          switch (base64Str[i]) {
             case "=":
               groupPos = 0;
             // reset state when padding found
@@ -22841,21 +23294,21 @@ var require_base64 = __commonJS({
         }
         switch (groupPos) {
           case 0:
-            p2 = b2;
+            p = b;
             groupPos = 1;
             break;
           case 1:
-            bytes[bytePos++] = p2 << 2 | (b2 & 48) >> 4;
-            p2 = b2;
+            bytes[bytePos++] = p << 2 | (b & 48) >> 4;
+            p = b;
             groupPos = 2;
             break;
           case 2:
-            bytes[bytePos++] = (p2 & 15) << 4 | (b2 & 60) >> 2;
-            p2 = b2;
+            bytes[bytePos++] = (p & 15) << 4 | (b & 60) >> 2;
+            p = b;
             groupPos = 3;
             break;
           case 3:
-            bytes[bytePos++] = (p2 & 3) << 6 | b2;
+            bytes[bytePos++] = (p & 3) << 6 | b;
             groupPos = 0;
             break;
         }
@@ -22866,29 +23319,29 @@ var require_base64 = __commonJS({
     }
     exports2.base64decode = base64decode;
     function base64encode2(bytes) {
-      let base64 = "", groupPos = 0, b2, p2 = 0;
-      for (let i2 = 0; i2 < bytes.length; i2++) {
-        b2 = bytes[i2];
+      let base64 = "", groupPos = 0, b, p = 0;
+      for (let i = 0; i < bytes.length; i++) {
+        b = bytes[i];
         switch (groupPos) {
           case 0:
-            base64 += encTable[b2 >> 2];
-            p2 = (b2 & 3) << 4;
+            base64 += encTable[b >> 2];
+            p = (b & 3) << 4;
             groupPos = 1;
             break;
           case 1:
-            base64 += encTable[p2 | b2 >> 4];
-            p2 = (b2 & 15) << 2;
+            base64 += encTable[p | b >> 4];
+            p = (b & 15) << 2;
             groupPos = 2;
             break;
           case 2:
-            base64 += encTable[p2 | b2 >> 6];
-            base64 += encTable[b2 & 63];
+            base64 += encTable[p | b >> 6];
+            base64 += encTable[b & 63];
             groupPos = 0;
             break;
         }
       }
       if (groupPos) {
-        base64 += encTable[p2];
+        base64 += encTable[p];
         base64 += "=";
         if (groupPos == 1)
           base64 += "=";
@@ -22909,31 +23362,31 @@ var require_protobufjs_utf8 = __commonJS({
     function utf8read(bytes) {
       if (bytes.length < 1)
         return "";
-      let pos = 0, parts = [], chunk = [], i2 = 0, t2;
+      let pos = 0, parts = [], chunk = [], i = 0, t;
       let len = bytes.length;
       while (pos < len) {
-        t2 = bytes[pos++];
-        if (t2 < 128)
-          chunk[i2++] = t2;
-        else if (t2 > 191 && t2 < 224)
-          chunk[i2++] = (t2 & 31) << 6 | bytes[pos++] & 63;
-        else if (t2 > 239 && t2 < 365) {
-          t2 = ((t2 & 7) << 18 | (bytes[pos++] & 63) << 12 | (bytes[pos++] & 63) << 6 | bytes[pos++] & 63) - 65536;
-          chunk[i2++] = 55296 + (t2 >> 10);
-          chunk[i2++] = 56320 + (t2 & 1023);
+        t = bytes[pos++];
+        if (t < 128)
+          chunk[i++] = t;
+        else if (t > 191 && t < 224)
+          chunk[i++] = (t & 31) << 6 | bytes[pos++] & 63;
+        else if (t > 239 && t < 365) {
+          t = ((t & 7) << 18 | (bytes[pos++] & 63) << 12 | (bytes[pos++] & 63) << 6 | bytes[pos++] & 63) - 65536;
+          chunk[i++] = 55296 + (t >> 10);
+          chunk[i++] = 56320 + (t & 1023);
         } else
-          chunk[i2++] = (t2 & 15) << 12 | (bytes[pos++] & 63) << 6 | bytes[pos++] & 63;
-        if (i2 > 8191) {
+          chunk[i++] = (t & 15) << 12 | (bytes[pos++] & 63) << 6 | bytes[pos++] & 63;
+        if (i > 8191) {
           parts.push(fromCharCodes(chunk));
-          i2 = 0;
+          i = 0;
         }
       }
       if (parts.length) {
-        if (i2)
-          parts.push(fromCharCodes(chunk.slice(0, i2)));
+        if (i)
+          parts.push(fromCharCodes(chunk.slice(0, i)));
         return parts.join("");
       }
-      return fromCharCodes(chunk.slice(0, i2));
+      return fromCharCodes(chunk.slice(0, i));
     }
     exports2.utf8read = utf8read;
   }
@@ -22953,8 +23406,8 @@ var require_binary_format_contract = __commonJS({
         container.push({ no: fieldNo, wireType, data });
       };
       UnknownFieldHandler5.onWrite = (typeName, message, writer) => {
-        for (let { no: no2, wireType, data } of UnknownFieldHandler5.list(message))
-          writer.tag(no2, wireType).raw(data);
+        for (let { no, wireType, data } of UnknownFieldHandler5.list(message))
+          writer.tag(no, wireType).raw(data);
       };
       UnknownFieldHandler5.list = (message, fieldNo) => {
         if (is(message)) {
@@ -22966,8 +23419,8 @@ var require_binary_format_contract = __commonJS({
       UnknownFieldHandler5.last = (message, fieldNo) => UnknownFieldHandler5.list(message, fieldNo).slice(-1)[0];
       const is = (message) => message && Array.isArray(message[UnknownFieldHandler5.symbol]);
     })(UnknownFieldHandler4 = exports2.UnknownFieldHandler || (exports2.UnknownFieldHandler = {}));
-    function mergeBinaryOptions(a2, b2) {
-      return Object.assign(Object.assign({}, a2), b2);
+    function mergeBinaryOptions(a, b) {
+      return Object.assign(Object.assign({}, a), b);
     }
     exports2.mergeBinaryOptions = mergeBinaryOptions;
     var WireType4;
@@ -22992,9 +23445,9 @@ var require_goog_varint = __commonJS({
       let lowBits = 0;
       let highBits = 0;
       for (let shift = 0; shift < 28; shift += 7) {
-        let b2 = this.buf[this.pos++];
-        lowBits |= (b2 & 127) << shift;
-        if ((b2 & 128) == 0) {
+        let b = this.buf[this.pos++];
+        lowBits |= (b & 127) << shift;
+        if ((b & 128) == 0) {
           this.assertBounds();
           return [lowBits, highBits];
         }
@@ -23007,9 +23460,9 @@ var require_goog_varint = __commonJS({
         return [lowBits, highBits];
       }
       for (let shift = 3; shift <= 31; shift += 7) {
-        let b2 = this.buf[this.pos++];
-        highBits |= (b2 & 127) << shift;
-        if ((b2 & 128) == 0) {
+        let b = this.buf[this.pos++];
+        highBits |= (b & 127) << shift;
+        if ((b & 128) == 0) {
           this.assertBounds();
           return [lowBits, highBits];
         }
@@ -23018,8 +23471,8 @@ var require_goog_varint = __commonJS({
     }
     exports2.varint64read = varint64read;
     function varint64write(lo, hi, bytes) {
-      for (let i2 = 0; i2 < 28; i2 = i2 + 7) {
-        const shift = lo >>> i2;
+      for (let i = 0; i < 28; i = i + 7) {
+        const shift = lo >>> i;
         const hasNext = !(shift >>> 7 == 0 && hi == 0);
         const byte = (hasNext ? shift | 128 : shift) & 255;
         bytes.push(byte);
@@ -23033,8 +23486,8 @@ var require_goog_varint = __commonJS({
       if (!hasMoreBits) {
         return;
       }
-      for (let i2 = 3; i2 < 31; i2 = i2 + 7) {
-        const shift = hi >>> i2;
+      for (let i = 3; i < 31; i = i + 7) {
+        const shift = hi >>> i;
         const hasNext = !(shift >>> 7 == 0);
         const byte = (hasNext ? shift | 128 : shift) & 255;
         bytes.push(byte);
@@ -23120,7 +23573,7 @@ var require_goog_varint = __commonJS({
         }
         bytes.push(value);
       } else {
-        for (let i2 = 0; i2 < 9; i2++) {
+        for (let i = 0; i < 9; i++) {
           bytes.push(value & 127 | 128);
           value = value >> 7;
         }
@@ -23129,35 +23582,35 @@ var require_goog_varint = __commonJS({
     }
     exports2.varint32write = varint32write;
     function varint32read() {
-      let b2 = this.buf[this.pos++];
-      let result = b2 & 127;
-      if ((b2 & 128) == 0) {
+      let b = this.buf[this.pos++];
+      let result = b & 127;
+      if ((b & 128) == 0) {
         this.assertBounds();
         return result;
       }
-      b2 = this.buf[this.pos++];
-      result |= (b2 & 127) << 7;
-      if ((b2 & 128) == 0) {
+      b = this.buf[this.pos++];
+      result |= (b & 127) << 7;
+      if ((b & 128) == 0) {
         this.assertBounds();
         return result;
       }
-      b2 = this.buf[this.pos++];
-      result |= (b2 & 127) << 14;
-      if ((b2 & 128) == 0) {
+      b = this.buf[this.pos++];
+      result |= (b & 127) << 14;
+      if ((b & 128) == 0) {
         this.assertBounds();
         return result;
       }
-      b2 = this.buf[this.pos++];
-      result |= (b2 & 127) << 21;
-      if ((b2 & 128) == 0) {
+      b = this.buf[this.pos++];
+      result |= (b & 127) << 21;
+      if ((b & 128) == 0) {
         this.assertBounds();
         return result;
       }
-      b2 = this.buf[this.pos++];
-      result |= (b2 & 15) << 28;
-      for (let readBytes = 5; (b2 & 128) !== 0 && readBytes < 10; readBytes++)
-        b2 = this.buf[this.pos++];
-      if ((b2 & 128) != 0)
+      b = this.buf[this.pos++];
+      result |= (b & 15) << 28;
+      for (let readBytes = 5; (b & 128) !== 0 && readBytes < 10; readBytes++)
+        b = this.buf[this.pos++];
+      if ((b & 128) != 0)
         throw new Error("invalid varint");
       this.assertBounds();
       return result >>> 0;
@@ -23364,8 +23817,8 @@ var require_pb_long = __commonJS({
         if (BI)
           return this.toBigInt().toString();
         if (this.isNegative()) {
-          let n2 = this.negate();
-          return "-" + goog_varint_1.int64toString(n2.lo, n2.hi);
+          let n = this.negate();
+          return "-" + goog_varint_1.int64toString(n.lo, n.hi);
         }
         return goog_varint_1.int64toString(this.lo, this.hi);
       }
@@ -23444,9 +23897,9 @@ var require_binary_reader = __commonJS({
             this.pos += len;
             break;
           case binary_format_contract_1.WireType.StartGroup:
-            let t2;
-            while ((t2 = this.tag()[1]) !== binary_format_contract_1.WireType.EndGroup) {
-              this.skip(t2);
+            let t;
+            while ((t = this.tag()[1]) !== binary_format_contract_1.WireType.EndGroup) {
+              this.skip(t);
             }
             break;
           default:
@@ -23492,9 +23945,9 @@ var require_binary_reader = __commonJS({
        */
       sint64() {
         let [lo, hi] = this.varint64();
-        let s2 = -(lo & 1);
-        lo = (lo >>> 1 | (hi & 1) << 31) ^ s2;
-        hi = hi >>> 1 ^ s2;
+        let s = -(lo & 1);
+        lo = (lo >>> 1 | (hi & 1) << 31) ^ s;
+        hi = hi >>> 1 ^ s;
         return new pb_long_1.PbLong(lo, hi);
       }
       /**
@@ -23638,13 +24091,13 @@ var require_binary_writer = __commonJS({
       finish() {
         this.chunks.push(new Uint8Array(this.buf));
         let len = 0;
-        for (let i2 = 0; i2 < this.chunks.length; i2++)
-          len += this.chunks[i2].length;
+        for (let i = 0; i < this.chunks.length; i++)
+          len += this.chunks[i].length;
         let bytes = new Uint8Array(len);
         let offset = 0;
-        for (let i2 = 0; i2 < this.chunks.length; i2++) {
-          bytes.set(this.chunks[i2], offset);
-          offset += this.chunks[i2].length;
+        for (let i = 0; i < this.chunks.length; i++) {
+          bytes.set(this.chunks[i], offset);
+          offset += this.chunks[i].length;
         }
         this.chunks = [];
         return bytes;
@@ -23856,11 +24309,11 @@ var require_json_format_contract = __commonJS({
       return options ? Object.assign(Object.assign({}, defaultsWrite), options) : defaultsWrite;
     }
     exports2.jsonWriteOptions = jsonWriteOptions;
-    function mergeJsonOptions(a2, b2) {
+    function mergeJsonOptions(a, b) {
       var _a, _b;
-      let c2 = Object.assign(Object.assign({}, a2), b2);
-      c2.typeRegistry = [...(_a = a2 === null || a2 === void 0 ? void 0 : a2.typeRegistry) !== null && _a !== void 0 ? _a : [], ...(_b = b2 === null || b2 === void 0 ? void 0 : b2.typeRegistry) !== null && _b !== void 0 ? _b : []];
-      return c2;
+      let c = Object.assign(Object.assign({}, a), b);
+      c.typeRegistry = [...(_a = a === null || a === void 0 ? void 0 : a.typeRegistry) !== null && _a !== void 0 ? _a : [], ...(_b = b === null || b === void 0 ? void 0 : b.typeRegistry) !== null && _b !== void 0 ? _b : []];
+      return c;
     }
     exports2.mergeJsonOptions = mergeJsonOptions;
   }
@@ -23885,8 +24338,8 @@ var require_lower_camel_case = __commonJS({
     function lowerCamelCase(snakeCase) {
       let capNext = false;
       const sb = [];
-      for (let i2 = 0; i2 < snakeCase.length; i2++) {
-        let next = snakeCase.charAt(i2);
+      for (let i = 0; i < snakeCase.length; i++) {
+        let next = snakeCase.charAt(i);
         if (next == "_") {
           capNext = true;
         } else if (/\d/.test(next)) {
@@ -23895,7 +24348,7 @@ var require_lower_camel_case = __commonJS({
         } else if (capNext) {
           sb.push(next.toUpperCase());
           capNext = false;
-        } else if (i2 == 0) {
+        } else if (i == 0) {
           sb.push(next.toLowerCase());
         } else {
           sb.push(next);
@@ -23955,13 +24408,13 @@ var require_reflection_info = __commonJS({
     exports2.normalizeFieldInfo = normalizeFieldInfo;
     function readFieldOptions(messageType, fieldName, extensionName, extensionType) {
       var _a;
-      const options = (_a = messageType.fields.find((m2, i2) => m2.localName == fieldName || i2 == fieldName)) === null || _a === void 0 ? void 0 : _a.options;
+      const options = (_a = messageType.fields.find((m, i) => m.localName == fieldName || i == fieldName)) === null || _a === void 0 ? void 0 : _a.options;
       return options && options[extensionName] ? extensionType.fromJson(options[extensionName]) : void 0;
     }
     exports2.readFieldOptions = readFieldOptions;
     function readFieldOption(messageType, fieldName, extensionName, extensionType) {
       var _a;
-      const options = (_a = messageType.fields.find((m2, i2) => m2.localName == fieldName || i2 == fieldName)) === null || _a === void 0 ? void 0 : _a.options;
+      const options = (_a = messageType.fields.find((m, i) => m.localName == fieldName || i == fieldName)) === null || _a === void 0 ? void 0 : _a.options;
       if (!options) {
         return void 0;
       }
@@ -24118,10 +24571,10 @@ var require_reflection_type_check = __commonJS({
           return false;
         this.prepare();
         let keys = Object.keys(message), data = this.data;
-        if (keys.length < data.req.length || data.req.some((n2) => !keys.includes(n2)))
+        if (keys.length < data.req.length || data.req.some((n) => !keys.includes(n)))
           return false;
         if (!allowExcessProperties) {
-          if (keys.some((k2) => !data.known.includes(k2)))
+          if (keys.some((k) => !data.known.includes(k)))
             return false;
         }
         if (depth < 1) {
@@ -24133,7 +24586,7 @@ var require_reflection_type_check = __commonJS({
             return false;
           if (group2.oneofKind === void 0)
             continue;
-          const field = this.fields.find((f2) => f2.localName === group2.oneofKind);
+          const field = this.fields.find((f) => f.localName === group2.oneofKind);
           if (!field)
             return false;
           if (!this.field(group2[group2.oneofKind], field, allowExcessProperties, depth))
@@ -24199,12 +24652,12 @@ var require_reflection_type_check = __commonJS({
         if (depth < 2)
           return true;
         if (allowExcessProperties) {
-          for (let i2 = 0; i2 < arg.length && i2 < depth; i2++)
-            if (!type.isAssignable(arg[i2], depth - 1))
+          for (let i = 0; i < arg.length && i < depth; i++)
+            if (!type.isAssignable(arg[i], depth - 1))
               return false;
         } else {
-          for (let i2 = 0; i2 < arg.length && i2 < depth; i2++)
-            if (!type.is(arg[i2], depth - 1))
+          for (let i = 0; i < arg.length && i < depth; i++)
+            if (!type.is(arg[i], depth - 1))
               return false;
         }
         return true;
@@ -24244,8 +24697,8 @@ var require_reflection_type_check = __commonJS({
         if (depth < 2)
           return true;
         if (Array.isArray(arg)) {
-          for (let i2 = 0; i2 < arg.length && i2 < depth; i2++)
-            if (!this.scalar(arg[i2], type, longType))
+          for (let i = 0; i < arg.length && i < depth; i++)
+            if (!this.scalar(arg[i], type, longType))
               return false;
         }
         return true;
@@ -24258,9 +24711,9 @@ var require_reflection_type_check = __commonJS({
           case reflection_info_1.ScalarType.SFIXED32:
           case reflection_info_1.ScalarType.SINT32:
           case reflection_info_1.ScalarType.UINT32:
-            return this.scalars(keys.slice(0, depth).map((k2) => parseInt(k2)), type, depth);
+            return this.scalars(keys.slice(0, depth).map((k) => parseInt(k)), type, depth);
           case reflection_info_1.ScalarType.BOOL:
-            return this.scalars(keys.slice(0, depth).map((k2) => k2 == "true" ? true : k2 == "false" ? false : k2), type, depth);
+            return this.scalars(keys.slice(0, depth).map((k) => k == "true" ? true : k == "false" ? false : k), type, depth);
           default:
             return this.scalars(keys, type, depth, reflection_info_1.LongType.STRING);
         }
@@ -24469,7 +24922,7 @@ var require_reflection_json_reader = __commonJS({
         assert_1.assert(false, `Unable to parse field ${this.info.typeName}#${fieldName}, cannot parse enum value from ${typeof json}".`);
       }
       scalar(json, type, longType, fieldName) {
-        let e2;
+        let e;
         try {
           switch (type) {
             // float, double: JSON value will be a number or one of the special string values "NaN", "Infinity", and "-Infinity".
@@ -24485,11 +24938,11 @@ var require_reflection_json_reader = __commonJS({
               if (json === "-Infinity")
                 return Number.NEGATIVE_INFINITY;
               if (json === "") {
-                e2 = "empty string";
+                e = "empty string";
                 break;
               }
               if (typeof json == "string" && json.trim().length !== json.length) {
-                e2 = "extra whitespace";
+                e = "extra whitespace";
                 break;
               }
               if (typeof json != "string" && typeof json != "number") {
@@ -24497,11 +24950,11 @@ var require_reflection_json_reader = __commonJS({
               }
               let float = Number(json);
               if (Number.isNaN(float)) {
-                e2 = "not a number";
+                e = "not a number";
                 break;
               }
               if (!Number.isFinite(float)) {
-                e2 = "too large or small";
+                e = "too large or small";
                 break;
               }
               if (type == reflection_info_1.ScalarType.FLOAT)
@@ -24519,10 +24972,10 @@ var require_reflection_json_reader = __commonJS({
               if (typeof json == "number")
                 int32 = json;
               else if (json === "")
-                e2 = "empty string";
+                e = "empty string";
               else if (typeof json == "string") {
                 if (json.trim().length !== json.length)
-                  e2 = "extra whitespace";
+                  e = "extra whitespace";
                 else
                   int32 = Number(json);
               }
@@ -24561,13 +25014,13 @@ var require_reflection_json_reader = __commonJS({
               if (json === null)
                 return "";
               if (typeof json !== "string") {
-                e2 = "extra whitespace";
+                e = "extra whitespace";
                 break;
               }
               try {
                 encodeURIComponent(json);
-              } catch (e3) {
-                e3 = "invalid UTF8";
+              } catch (e2) {
+                e2 = "invalid UTF8";
                 break;
               }
               return json;
@@ -24581,9 +25034,9 @@ var require_reflection_json_reader = __commonJS({
               return base64_1.base64decode(json);
           }
         } catch (error2) {
-          e2 = error2.message;
+          e = error2.message;
         }
-        this.assert(false, fieldName + (e2 ? " - " + e2 : ""), json);
+        this.assert(false, fieldName + (e ? " - " + e : ""), json);
       }
     };
     exports2.ReflectionJsonReader = ReflectionJsonReader;
@@ -24665,25 +25118,25 @@ var require_reflection_json_writer = __commonJS({
           const jsonArr = [];
           switch (field.kind) {
             case "scalar":
-              for (let i2 = 0; i2 < value.length; i2++) {
-                const val = this.scalar(field.T, value[i2], field.name, field.opt, true);
+              for (let i = 0; i < value.length; i++) {
+                const val = this.scalar(field.T, value[i], field.name, field.opt, true);
                 assert_1.assert(val !== void 0);
                 jsonArr.push(val);
               }
               break;
             case "enum":
               const enumInfo = field.T();
-              for (let i2 = 0; i2 < value.length; i2++) {
-                assert_1.assert(value[i2] === void 0 || typeof value[i2] == "number");
-                const val = this.enum(enumInfo, value[i2], field.name, field.opt, true, options.enumAsInteger);
+              for (let i = 0; i < value.length; i++) {
+                assert_1.assert(value[i] === void 0 || typeof value[i] == "number");
+                const val = this.enum(enumInfo, value[i], field.name, field.opt, true, options.enumAsInteger);
                 assert_1.assert(val !== void 0);
                 jsonArr.push(val);
               }
               break;
             case "message":
               const messageType = field.T();
-              for (let i2 = 0; i2 < value.length; i2++) {
-                const val = this.message(messageType, value[i2], field.name, options);
+              for (let i = 0; i < value.length; i++) {
+                const val = this.message(messageType, value[i], field.name, options);
                 assert_1.assert(val !== void 0);
                 jsonArr.push(val);
               }
@@ -24881,12 +25334,12 @@ var require_reflection_binary_reader = __commonJS({
         while (reader.pos < end) {
           const [fieldNo, wireType] = reader.tag(), field = this.fieldNoToField.get(fieldNo);
           if (!field) {
-            let u2 = options.readUnknownField;
-            if (u2 == "throw")
+            let u = options.readUnknownField;
+            if (u == "throw")
               throw new Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.info.typeName}`);
-            let d2 = reader.skip(wireType);
-            if (u2 !== false)
-              (u2 === true ? binary_format_contract_1.UnknownFieldHandler.onRead : u2)(this.info.typeName, message, fieldNo, wireType, d2);
+            let d = reader.skip(wireType);
+            if (u !== false)
+              (u === true ? binary_format_contract_1.UnknownFieldHandler.onRead : u)(this.info.typeName, message, fieldNo, wireType, d);
             continue;
           }
           let target = message, repeated = field.repeat, localName = field.localName;
@@ -24900,18 +25353,18 @@ var require_reflection_binary_reader = __commonJS({
           switch (field.kind) {
             case "scalar":
             case "enum":
-              let T2 = field.kind == "enum" ? reflection_info_1.ScalarType.INT32 : field.T;
-              let L2 = field.kind == "scalar" ? field.L : void 0;
+              let T = field.kind == "enum" ? reflection_info_1.ScalarType.INT32 : field.T;
+              let L = field.kind == "scalar" ? field.L : void 0;
               if (repeated) {
                 let arr = target[localName];
-                if (wireType == binary_format_contract_1.WireType.LengthDelimited && T2 != reflection_info_1.ScalarType.STRING && T2 != reflection_info_1.ScalarType.BYTES) {
-                  let e2 = reader.uint32() + reader.pos;
-                  while (reader.pos < e2)
-                    arr.push(this.scalar(reader, T2, L2));
+                if (wireType == binary_format_contract_1.WireType.LengthDelimited && T != reflection_info_1.ScalarType.STRING && T != reflection_info_1.ScalarType.BYTES) {
+                  let e = reader.uint32() + reader.pos;
+                  while (reader.pos < e)
+                    arr.push(this.scalar(reader, T, L));
                 } else
-                  arr.push(this.scalar(reader, T2, L2));
+                  arr.push(this.scalar(reader, T, L));
               } else
-                target[localName] = this.scalar(reader, T2, L2);
+                target[localName] = this.scalar(reader, T, L);
               break;
             case "message":
               if (repeated) {
@@ -25036,7 +25489,7 @@ var require_reflection_binary_writer = __commonJS({
       prepare() {
         if (!this.fields) {
           const fieldsInput = this.info.fields ? this.info.fields.concat() : [];
-          this.fields = fieldsInput.sort((a2, b2) => a2.no - b2.no);
+          this.fields = fieldsInput.sort((a, b) => a.no - b.no);
         }
       }
       /**
@@ -25059,18 +25512,18 @@ var require_reflection_binary_writer = __commonJS({
           switch (field.kind) {
             case "scalar":
             case "enum":
-              let T2 = field.kind == "enum" ? reflection_info_1.ScalarType.INT32 : field.T;
+              let T = field.kind == "enum" ? reflection_info_1.ScalarType.INT32 : field.T;
               if (repeated) {
                 assert_1.assert(Array.isArray(value));
                 if (repeated == reflection_info_1.RepeatType.PACKED)
-                  this.packed(writer, T2, field.no, value);
+                  this.packed(writer, T, field.no, value);
                 else
                   for (const item of value)
-                    this.scalar(writer, T2, field.no, item, true);
+                    this.scalar(writer, T, field.no, item, true);
               } else if (value === void 0)
                 assert_1.assert(field.opt);
               else
-                this.scalar(writer, T2, field.no, value, emitDefault || field.opt);
+                this.scalar(writer, T, field.no, value, emitDefault || field.opt);
               break;
             case "message":
               if (repeated) {
@@ -25088,9 +25541,9 @@ var require_reflection_binary_writer = __commonJS({
               break;
           }
         }
-        let u2 = options.writeUnknownFields;
-        if (u2 !== false)
-          (u2 === true ? binary_format_contract_1.UnknownFieldHandler.onWrite : u2)(this.info.typeName, message, writer);
+        let u = options.writeUnknownFields;
+        if (u !== false)
+          (u === true ? binary_format_contract_1.UnknownFieldHandler.onWrite : u)(this.info.typeName, message, writer);
       }
       mapEntry(writer, options, field, key, value) {
         writer.tag(field.no, binary_format_contract_1.WireType.LengthDelimited);
@@ -25149,8 +25602,8 @@ var require_reflection_binary_writer = __commonJS({
         writer.tag(fieldNo, binary_format_contract_1.WireType.LengthDelimited);
         writer.fork();
         let [, method] = this.scalarInfo(type);
-        for (let i2 = 0; i2 < value.length; i2++)
-          writer[method](value[i2]);
+        for (let i = 0; i < value.length; i++)
+          writer[method](value[i]);
         writer.join();
       }
       /**
@@ -25164,74 +25617,74 @@ var require_reflection_binary_writer = __commonJS({
        * If argument `value` is omitted, [2] is always false.
        */
       scalarInfo(type, value) {
-        let t2 = binary_format_contract_1.WireType.Varint;
-        let m2;
-        let i2 = value === void 0;
-        let d2 = value === 0;
+        let t = binary_format_contract_1.WireType.Varint;
+        let m;
+        let i = value === void 0;
+        let d = value === 0;
         switch (type) {
           case reflection_info_1.ScalarType.INT32:
-            m2 = "int32";
+            m = "int32";
             break;
           case reflection_info_1.ScalarType.STRING:
-            d2 = i2 || !value.length;
-            t2 = binary_format_contract_1.WireType.LengthDelimited;
-            m2 = "string";
+            d = i || !value.length;
+            t = binary_format_contract_1.WireType.LengthDelimited;
+            m = "string";
             break;
           case reflection_info_1.ScalarType.BOOL:
-            d2 = value === false;
-            m2 = "bool";
+            d = value === false;
+            m = "bool";
             break;
           case reflection_info_1.ScalarType.UINT32:
-            m2 = "uint32";
+            m = "uint32";
             break;
           case reflection_info_1.ScalarType.DOUBLE:
-            t2 = binary_format_contract_1.WireType.Bit64;
-            m2 = "double";
+            t = binary_format_contract_1.WireType.Bit64;
+            m = "double";
             break;
           case reflection_info_1.ScalarType.FLOAT:
-            t2 = binary_format_contract_1.WireType.Bit32;
-            m2 = "float";
+            t = binary_format_contract_1.WireType.Bit32;
+            m = "float";
             break;
           case reflection_info_1.ScalarType.INT64:
-            d2 = i2 || pb_long_1.PbLong.from(value).isZero();
-            m2 = "int64";
+            d = i || pb_long_1.PbLong.from(value).isZero();
+            m = "int64";
             break;
           case reflection_info_1.ScalarType.UINT64:
-            d2 = i2 || pb_long_1.PbULong.from(value).isZero();
-            m2 = "uint64";
+            d = i || pb_long_1.PbULong.from(value).isZero();
+            m = "uint64";
             break;
           case reflection_info_1.ScalarType.FIXED64:
-            d2 = i2 || pb_long_1.PbULong.from(value).isZero();
-            t2 = binary_format_contract_1.WireType.Bit64;
-            m2 = "fixed64";
+            d = i || pb_long_1.PbULong.from(value).isZero();
+            t = binary_format_contract_1.WireType.Bit64;
+            m = "fixed64";
             break;
           case reflection_info_1.ScalarType.BYTES:
-            d2 = i2 || !value.byteLength;
-            t2 = binary_format_contract_1.WireType.LengthDelimited;
-            m2 = "bytes";
+            d = i || !value.byteLength;
+            t = binary_format_contract_1.WireType.LengthDelimited;
+            m = "bytes";
             break;
           case reflection_info_1.ScalarType.FIXED32:
-            t2 = binary_format_contract_1.WireType.Bit32;
-            m2 = "fixed32";
+            t = binary_format_contract_1.WireType.Bit32;
+            m = "fixed32";
             break;
           case reflection_info_1.ScalarType.SFIXED32:
-            t2 = binary_format_contract_1.WireType.Bit32;
-            m2 = "sfixed32";
+            t = binary_format_contract_1.WireType.Bit32;
+            m = "sfixed32";
             break;
           case reflection_info_1.ScalarType.SFIXED64:
-            d2 = i2 || pb_long_1.PbLong.from(value).isZero();
-            t2 = binary_format_contract_1.WireType.Bit64;
-            m2 = "sfixed64";
+            d = i || pb_long_1.PbLong.from(value).isZero();
+            t = binary_format_contract_1.WireType.Bit64;
+            m = "sfixed64";
             break;
           case reflection_info_1.ScalarType.SINT32:
-            m2 = "sint32";
+            m = "sint32";
             break;
           case reflection_info_1.ScalarType.SINT64:
-            d2 = i2 || pb_long_1.PbLong.from(value).isZero();
-            m2 = "sint64";
+            d = i || pb_long_1.PbLong.from(value).isZero();
+            m = "sint64";
             break;
         }
-        return [t2, m2, i2 || d2];
+        return [t, m, i || d];
       }
     };
     exports2.ReflectionBinaryWriter = ReflectionBinaryWriter;
@@ -25310,20 +25763,20 @@ var require_reflection_merge_partial = __commonJS({
           case "scalar":
           case "enum":
             if (field.repeat)
-              for (let i2 = 0; i2 < fieldValue.length; i2++)
-                output[name][i2] = fieldValue[i2];
+              for (let i = 0; i < fieldValue.length; i++)
+                output[name][i] = fieldValue[i];
             else
               output[name] = fieldValue;
             break;
           case "message":
-            let T2 = field.T();
+            let T = field.T();
             if (field.repeat)
-              for (let i2 = 0; i2 < fieldValue.length; i2++)
-                output[name][i2] = T2.create(fieldValue[i2]);
+              for (let i = 0; i < fieldValue.length; i++)
+                output[name][i] = T.create(fieldValue[i]);
             else if (output[name] === void 0)
-              output[name] = T2.create(fieldValue);
+              output[name] = T.create(fieldValue);
             else
-              T2.mergePartial(output[name], fieldValue);
+              T.mergePartial(output[name], fieldValue);
             break;
           case "map":
             switch (field.V.kind) {
@@ -25332,9 +25785,9 @@ var require_reflection_merge_partial = __commonJS({
                 Object.assign(output[name], fieldValue);
                 break;
               case "message":
-                let T3 = field.V.T();
-                for (let k2 of Object.keys(fieldValue))
-                  output[name][k2] = T3.create(fieldValue[k2]);
+                let T2 = field.V.T();
+                for (let k of Object.keys(fieldValue))
+                  output[name][k] = T2.create(fieldValue[k]);
                 break;
             }
             break;
@@ -25352,20 +25805,20 @@ var require_reflection_equals = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.reflectionEquals = void 0;
     var reflection_info_1 = require_reflection_info();
-    function reflectionEquals(info2, a2, b2) {
-      if (a2 === b2)
+    function reflectionEquals(info2, a, b) {
+      if (a === b)
         return true;
-      if (!a2 || !b2)
+      if (!a || !b)
         return false;
       for (let field of info2.fields) {
         let localName = field.localName;
-        let val_a = field.oneof ? a2[field.oneof][localName] : a2[localName];
-        let val_b = field.oneof ? b2[field.oneof][localName] : b2[localName];
+        let val_a = field.oneof ? a[field.oneof][localName] : a[localName];
+        let val_b = field.oneof ? b[field.oneof][localName] : b[localName];
         switch (field.kind) {
           case "enum":
           case "scalar":
-            let t2 = field.kind == "enum" ? reflection_info_1.ScalarType.INT32 : field.T;
-            if (!(field.repeat ? repeatedPrimitiveEq(t2, val_a, val_b) : primitiveEq(t2, val_a, val_b)))
+            let t = field.kind == "enum" ? reflection_info_1.ScalarType.INT32 : field.T;
+            if (!(field.repeat ? repeatedPrimitiveEq(t, val_a, val_b) : primitiveEq(t, val_a, val_b)))
               return false;
             break;
           case "map":
@@ -25373,8 +25826,8 @@ var require_reflection_equals = __commonJS({
               return false;
             break;
           case "message":
-            let T2 = field.T();
-            if (!(field.repeat ? repeatedMsgEq(T2, val_a, val_b) : T2.equals(val_a, val_b)))
+            let T = field.T();
+            if (!(field.repeat ? repeatedMsgEq(T, val_a, val_b) : T.equals(val_a, val_b)))
               return false;
             break;
         }
@@ -25383,33 +25836,33 @@ var require_reflection_equals = __commonJS({
     }
     exports2.reflectionEquals = reflectionEquals;
     var objectValues = Object.values;
-    function primitiveEq(type, a2, b2) {
-      if (a2 === b2)
+    function primitiveEq(type, a, b) {
+      if (a === b)
         return true;
       if (type !== reflection_info_1.ScalarType.BYTES)
         return false;
-      let ba = a2;
-      let bb = b2;
+      let ba = a;
+      let bb = b;
       if (ba.length !== bb.length)
         return false;
-      for (let i2 = 0; i2 < ba.length; i2++)
-        if (ba[i2] != bb[i2])
+      for (let i = 0; i < ba.length; i++)
+        if (ba[i] != bb[i])
           return false;
       return true;
     }
-    function repeatedPrimitiveEq(type, a2, b2) {
-      if (a2.length !== b2.length)
+    function repeatedPrimitiveEq(type, a, b) {
+      if (a.length !== b.length)
         return false;
-      for (let i2 = 0; i2 < a2.length; i2++)
-        if (!primitiveEq(type, a2[i2], b2[i2]))
+      for (let i = 0; i < a.length; i++)
+        if (!primitiveEq(type, a[i], b[i]))
           return false;
       return true;
     }
-    function repeatedMsgEq(type, a2, b2) {
-      if (a2.length !== b2.length)
+    function repeatedMsgEq(type, a, b) {
+      if (a.length !== b.length)
         return false;
-      for (let i2 = 0; i2 < a2.length; i2++)
-        if (!type.equals(a2[i2], b2[i2]))
+      for (let i = 0; i < a.length; i++)
+        if (!type.equals(a[i], b[i]))
           return false;
       return true;
     }
@@ -25475,8 +25928,8 @@ var require_message_type = __commonJS({
        * and messages recursively.
        * Will also return true if both messages are `undefined`.
        */
-      equals(a2, b2) {
-        return reflection_equals_1.reflectionEquals(this, a2, b2);
+      equals(a, b) {
+        return reflection_equals_1.reflectionEquals(this, a, b);
       }
       /**
        * Is the given value assignable to our message type
@@ -25622,8 +26075,8 @@ var require_enum_object = __commonJS({
       if (!arg.hasOwnProperty(0)) {
         return false;
       }
-      for (let k2 of Object.keys(arg)) {
-        let num = parseInt(k2);
+      for (let k of Object.keys(arg)) {
+        let num = parseInt(k);
         if (!Number.isNaN(num)) {
           let nam = arg[num];
           if (nam === void 0)
@@ -25631,7 +26084,7 @@ var require_enum_object = __commonJS({
           if (arg[nam] !== num)
             return false;
         } else {
-          let num2 = arg[k2];
+          let num2 = arg[k];
           if (num2 === void 0)
             return false;
           if (typeof num2 !== "number")
@@ -25859,25 +26312,25 @@ var require_reflection_info2 = __commonJS({
     var runtime_1 = require_commonjs();
     function normalizeMethodInfo(method, service) {
       var _a, _b, _c;
-      let m2 = method;
-      m2.service = service;
-      m2.localName = (_a = m2.localName) !== null && _a !== void 0 ? _a : runtime_1.lowerCamelCase(m2.name);
-      m2.serverStreaming = !!m2.serverStreaming;
-      m2.clientStreaming = !!m2.clientStreaming;
-      m2.options = (_b = m2.options) !== null && _b !== void 0 ? _b : {};
-      m2.idempotency = (_c = m2.idempotency) !== null && _c !== void 0 ? _c : void 0;
-      return m2;
+      let m = method;
+      m.service = service;
+      m.localName = (_a = m.localName) !== null && _a !== void 0 ? _a : runtime_1.lowerCamelCase(m.name);
+      m.serverStreaming = !!m.serverStreaming;
+      m.clientStreaming = !!m.clientStreaming;
+      m.options = (_b = m.options) !== null && _b !== void 0 ? _b : {};
+      m.idempotency = (_c = m.idempotency) !== null && _c !== void 0 ? _c : void 0;
+      return m;
     }
     exports2.normalizeMethodInfo = normalizeMethodInfo;
     function readMethodOptions(service, methodName, extensionName, extensionType) {
       var _a;
-      const options = (_a = service.methods.find((m2, i2) => m2.localName === methodName || i2 === methodName)) === null || _a === void 0 ? void 0 : _a.options;
+      const options = (_a = service.methods.find((m, i) => m.localName === methodName || i === methodName)) === null || _a === void 0 ? void 0 : _a.options;
       return options && options[extensionName] ? extensionType.fromJson(options[extensionName]) : void 0;
     }
     exports2.readMethodOptions = readMethodOptions;
     function readMethodOption(service, methodName, extensionName, extensionType) {
       var _a;
-      const options = (_a = service.methods.find((m2, i2) => m2.localName === methodName || i2 === methodName)) === null || _a === void 0 ? void 0 : _a.options;
+      const options = (_a = service.methods.find((m, i) => m.localName === methodName || i === methodName)) === null || _a === void 0 ? void 0 : _a.options;
       if (!options) {
         return void 0;
       }
@@ -25913,7 +26366,7 @@ var require_service_type = __commonJS({
     var ServiceType2 = class {
       constructor(typeName, methods, options) {
         this.typeName = typeName;
-        this.methods = methods.map((i2) => reflection_info_1.normalizeMethodInfo(i2, this));
+        this.methods = methods.map((i) => reflection_info_1.normalizeMethodInfo(i, this));
         this.options = options !== null && options !== void 0 ? options : {};
       }
     };
@@ -25936,23 +26389,23 @@ var require_rpc_error = __commonJS({
         this.meta = meta !== null && meta !== void 0 ? meta : {};
       }
       toString() {
-        const l2 = [this.name + ": " + this.message];
+        const l = [this.name + ": " + this.message];
         if (this.code) {
-          l2.push("");
-          l2.push("Code: " + this.code);
+          l.push("");
+          l.push("Code: " + this.code);
         }
         if (this.serviceName && this.methodName) {
-          l2.push("Method: " + this.serviceName + "/" + this.methodName);
+          l.push("Method: " + this.serviceName + "/" + this.methodName);
         }
-        let m2 = Object.entries(this.meta);
-        if (m2.length) {
-          l2.push("");
-          l2.push("Meta:");
-          for (let [k2, v2] of m2) {
-            l2.push(`  ${k2}: ${v2}`);
+        let m = Object.entries(this.meta);
+        if (m.length) {
+          l.push("");
+          l.push("Meta:");
+          for (let [k, v] of m) {
+            l.push(`  ${k}: ${v}`);
           }
         }
-        return l2.join("\n");
+        return l.join("\n");
       }
     };
     exports2.RpcError = RpcError;
@@ -25966,45 +26419,45 @@ var require_rpc_options = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.mergeRpcOptions = void 0;
     var runtime_1 = require_commonjs();
-    function mergeRpcOptions(defaults2, options) {
+    function mergeRpcOptions(defaults3, options) {
       if (!options)
-        return defaults2;
-      let o2 = {};
-      copy(defaults2, o2);
-      copy(options, o2);
+        return defaults3;
+      let o = {};
+      copy(defaults3, o);
+      copy(options, o);
       for (let key of Object.keys(options)) {
         let val = options[key];
         switch (key) {
           case "jsonOptions":
-            o2.jsonOptions = runtime_1.mergeJsonOptions(defaults2.jsonOptions, o2.jsonOptions);
+            o.jsonOptions = runtime_1.mergeJsonOptions(defaults3.jsonOptions, o.jsonOptions);
             break;
           case "binaryOptions":
-            o2.binaryOptions = runtime_1.mergeBinaryOptions(defaults2.binaryOptions, o2.binaryOptions);
+            o.binaryOptions = runtime_1.mergeBinaryOptions(defaults3.binaryOptions, o.binaryOptions);
             break;
           case "meta":
-            o2.meta = {};
-            copy(defaults2.meta, o2.meta);
-            copy(options.meta, o2.meta);
+            o.meta = {};
+            copy(defaults3.meta, o.meta);
+            copy(options.meta, o.meta);
             break;
           case "interceptors":
-            o2.interceptors = defaults2.interceptors ? defaults2.interceptors.concat(val) : val.concat();
+            o.interceptors = defaults3.interceptors ? defaults3.interceptors.concat(val) : val.concat();
             break;
         }
       }
-      return o2;
+      return o;
     }
     exports2.mergeRpcOptions = mergeRpcOptions;
-    function copy(a2, into) {
-      if (!a2)
+    function copy(a, into) {
+      if (!a)
         return;
-      let c2 = into;
-      for (let [k2, v2] of Object.entries(a2)) {
-        if (v2 instanceof Date)
-          c2[k2] = new Date(v2.getTime());
-        else if (Array.isArray(v2))
-          c2[k2] = v2.concat();
+      let c = into;
+      for (let [k, v] of Object.entries(a)) {
+        if (v instanceof Date)
+          c[k] = new Date(v.getTime());
+        else if (Array.isArray(v))
+          c[k] = v.concat();
         else
-          c2[k2] = v2;
+          c[k] = v;
       }
     }
   }
@@ -26042,7 +26495,7 @@ var require_deferred = __commonJS({
           this._reject = reject;
         });
         if (preventUnhandledRejectionWarning) {
-          this._promise.catch((_2) => {
+          this._promise.catch((_) => {
           });
         }
       }
@@ -26130,15 +26583,15 @@ var require_rpc_output_stream = __commonJS({
       addLis(callback, list) {
         list.push(callback);
         return () => {
-          let i2 = list.indexOf(callback);
-          if (i2 >= 0)
-            list.splice(i2, 1);
+          let i = list.indexOf(callback);
+          if (i >= 0)
+            list.splice(i, 1);
         };
       }
       // remove all listeners
       clearLis() {
-        for (let l2 of Object.values(this._lis))
-          l2.splice(0, l2.length);
+        for (let l of Object.values(this._lis))
+          l.splice(0, l.length);
       }
       // --- Controller API
       /**
@@ -26169,8 +26622,8 @@ var require_rpc_output_stream = __commonJS({
       notifyMessage(message) {
         runtime_1.assert(!this.closed, "stream is closed");
         this.pushIt({ value: message, done: false });
-        this._lis.msg.forEach((l2) => l2(message));
-        this._lis.nxt.forEach((l2) => l2(message, void 0, false));
+        this._lis.msg.forEach((l) => l(message));
+        this._lis.nxt.forEach((l) => l(message, void 0, false));
       }
       /**
        * Closes the stream with an error. Throws if stream is closed.
@@ -26181,8 +26634,8 @@ var require_rpc_output_stream = __commonJS({
         runtime_1.assert(!this.closed, "stream is closed");
         this._closed = error2;
         this.pushIt(error2);
-        this._lis.err.forEach((l2) => l2(error2));
-        this._lis.nxt.forEach((l2) => l2(void 0, error2, false));
+        this._lis.err.forEach((l) => l(error2));
+        this._lis.nxt.forEach((l) => l(void 0, error2, false));
         this.clearLis();
       }
       /**
@@ -26194,8 +26647,8 @@ var require_rpc_output_stream = __commonJS({
         runtime_1.assert(!this.closed, "stream is closed");
         this._closed = true;
         this.pushIt({ value: null, done: true });
-        this._lis.cmp.forEach((l2) => l2());
-        this._lis.nxt.forEach((l2) => l2(void 0, void 0, true));
+        this._lis.cmp.forEach((l) => l());
+        this._lis.nxt.forEach((l) => l(void 0, void 0, true));
         this.clearLis();
       }
       /**
@@ -26234,9 +26687,9 @@ var require_rpc_output_stream = __commonJS({
       pushIt(result) {
         let state3 = this._itState;
         if (state3.p) {
-          const p2 = state3.p;
-          runtime_1.assert(p2.state == deferred_1.DeferredState.PENDING, "iterator contract broken");
-          "value" in result ? p2.resolve(result) : p2.reject(result);
+          const p = state3.p;
+          runtime_1.assert(p.state == deferred_1.DeferredState.PENDING, "iterator contract broken");
+          "value" in result ? p.resolve(result) : p.reject(result);
           delete state3.p;
         } else {
           state3.q.push(result);
@@ -26251,25 +26704,25 @@ var require_rpc_output_stream = __commonJS({
 var require_unary_call = __commonJS({
   "node_modules/@protobuf-ts/runtime-rpc/build/commonjs/unary-call.js"(exports2) {
     "use strict";
-    var __awaiter25 = exports2 && exports2.__awaiter || function(thisArg, _arguments, P2, generator) {
+    var __awaiter25 = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
       function adopt(value) {
-        return value instanceof P2 ? value : new P2(function(resolve3) {
+        return value instanceof P ? value : new P(function(resolve3) {
           resolve3(value);
         });
       }
-      return new (P2 || (P2 = Promise))(function(resolve3, reject) {
+      return new (P || (P = Promise))(function(resolve3, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
-          } catch (e2) {
-            reject(e2);
+          } catch (e) {
+            reject(e);
           }
         }
         function rejected(value) {
           try {
             step(generator["throw"](value));
-          } catch (e2) {
-            reject(e2);
+          } catch (e) {
+            reject(e);
           }
         }
         function step(result) {
@@ -26320,25 +26773,25 @@ var require_unary_call = __commonJS({
 var require_server_streaming_call = __commonJS({
   "node_modules/@protobuf-ts/runtime-rpc/build/commonjs/server-streaming-call.js"(exports2) {
     "use strict";
-    var __awaiter25 = exports2 && exports2.__awaiter || function(thisArg, _arguments, P2, generator) {
+    var __awaiter25 = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
       function adopt(value) {
-        return value instanceof P2 ? value : new P2(function(resolve3) {
+        return value instanceof P ? value : new P(function(resolve3) {
           resolve3(value);
         });
       }
-      return new (P2 || (P2 = Promise))(function(resolve3, reject) {
+      return new (P || (P = Promise))(function(resolve3, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
-          } catch (e2) {
-            reject(e2);
+          } catch (e) {
+            reject(e);
           }
         }
         function rejected(value) {
           try {
             step(generator["throw"](value));
-          } catch (e2) {
-            reject(e2);
+          } catch (e) {
+            reject(e);
           }
         }
         function step(result) {
@@ -26390,25 +26843,25 @@ var require_server_streaming_call = __commonJS({
 var require_client_streaming_call = __commonJS({
   "node_modules/@protobuf-ts/runtime-rpc/build/commonjs/client-streaming-call.js"(exports2) {
     "use strict";
-    var __awaiter25 = exports2 && exports2.__awaiter || function(thisArg, _arguments, P2, generator) {
+    var __awaiter25 = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
       function adopt(value) {
-        return value instanceof P2 ? value : new P2(function(resolve3) {
+        return value instanceof P ? value : new P(function(resolve3) {
           resolve3(value);
         });
       }
-      return new (P2 || (P2 = Promise))(function(resolve3, reject) {
+      return new (P || (P = Promise))(function(resolve3, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
-          } catch (e2) {
-            reject(e2);
+          } catch (e) {
+            reject(e);
           }
         }
         function rejected(value) {
           try {
             step(generator["throw"](value));
-          } catch (e2) {
-            reject(e2);
+          } catch (e) {
+            reject(e);
           }
         }
         function step(result) {
@@ -26459,25 +26912,25 @@ var require_client_streaming_call = __commonJS({
 var require_duplex_streaming_call = __commonJS({
   "node_modules/@protobuf-ts/runtime-rpc/build/commonjs/duplex-streaming-call.js"(exports2) {
     "use strict";
-    var __awaiter25 = exports2 && exports2.__awaiter || function(thisArg, _arguments, P2, generator) {
+    var __awaiter25 = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
       function adopt(value) {
-        return value instanceof P2 ? value : new P2(function(resolve3) {
+        return value instanceof P ? value : new P(function(resolve3) {
           resolve3(value);
         });
       }
-      return new (P2 || (P2 = Promise))(function(resolve3, reject) {
+      return new (P || (P = Promise))(function(resolve3, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
-          } catch (e2) {
-            reject(e2);
+          } catch (e) {
+            reject(e);
           }
         }
         function rejected(value) {
           try {
             step(generator["throw"](value));
-          } catch (e2) {
-            reject(e2);
+          } catch (e) {
+            reject(e);
           }
         }
         function step(result) {
@@ -26527,25 +26980,25 @@ var require_duplex_streaming_call = __commonJS({
 var require_test_transport = __commonJS({
   "node_modules/@protobuf-ts/runtime-rpc/build/commonjs/test-transport.js"(exports2) {
     "use strict";
-    var __awaiter25 = exports2 && exports2.__awaiter || function(thisArg, _arguments, P2, generator) {
+    var __awaiter25 = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
       function adopt(value) {
-        return value instanceof P2 ? value : new P2(function(resolve3) {
+        return value instanceof P ? value : new P(function(resolve3) {
           resolve3(value);
         });
       }
-      return new (P2 || (P2 = Promise))(function(resolve3, reject) {
+      return new (P || (P = Promise))(function(resolve3, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
-          } catch (e2) {
-            reject(e2);
+          } catch (e) {
+            reject(e);
           }
         }
         function rejected(value) {
           try {
             step(generator["throw"](value));
-          } catch (e2) {
-            reject(e2);
+          } catch (e) {
+            reject(e);
           }
         }
         function step(result) {
@@ -26609,17 +27062,17 @@ var require_test_transport = __commonJS({
         if (this.data.response instanceof rpc_error_1.RpcError) {
           return Promise.reject(this.data.response);
         }
-        let r2;
+        let r;
         if (Array.isArray(this.data.response)) {
           runtime_1.assert(this.data.response.length > 0);
-          r2 = this.data.response[0];
+          r = this.data.response[0];
         } else if (this.data.response !== void 0) {
-          r2 = this.data.response;
+          r = this.data.response;
         } else {
-          r2 = method.O.create();
+          r = method.O.create();
         }
-        runtime_1.assert(method.O.is(r2));
-        return Promise.resolve(r2);
+        runtime_1.assert(method.O.is(r));
+        return Promise.resolve(r);
       }
       /**
        * Pushes response messages from the mock data to the output stream.
@@ -26688,8 +27141,8 @@ var require_test_transport = __commonJS({
       }
       maybeSuppressUncaught(...promise) {
         if (this.suppressUncaughtRejections) {
-          for (let p2 of promise) {
-            p2.catch(() => {
+          for (let p of promise) {
+            p.catch(() => {
             });
           }
         }
@@ -26699,10 +27152,10 @@ var require_test_transport = __commonJS({
       }
       unary(method, input, options) {
         var _a;
-        const requestHeaders = (_a = options.meta) !== null && _a !== void 0 ? _a : {}, headersPromise = this.promiseHeaders().then(delay4(this.headerDelay, options.abort)), responsePromise = headersPromise.catch((_2) => {
-        }).then(delay4(this.responseDelay, options.abort)).then((_2) => this.promiseSingleResponse(method)), statusPromise = responsePromise.catch((_2) => {
-        }).then(delay4(this.afterResponseDelay, options.abort)).then((_2) => this.promiseStatus()), trailersPromise = responsePromise.catch((_2) => {
-        }).then(delay4(this.afterResponseDelay, options.abort)).then((_2) => this.promiseTrailers());
+        const requestHeaders = (_a = options.meta) !== null && _a !== void 0 ? _a : {}, headersPromise = this.promiseHeaders().then(delay4(this.headerDelay, options.abort)), responsePromise = headersPromise.catch((_) => {
+        }).then(delay4(this.responseDelay, options.abort)).then((_) => this.promiseSingleResponse(method)), statusPromise = responsePromise.catch((_) => {
+        }).then(delay4(this.afterResponseDelay, options.abort)).then((_) => this.promiseStatus()), trailersPromise = responsePromise.catch((_) => {
+        }).then(delay4(this.afterResponseDelay, options.abort)).then((_) => this.promiseTrailers());
         this.maybeSuppressUncaught(statusPromise, trailersPromise);
         this.lastInput = { single: input };
         return new unary_call_1.UnaryCall(method, requestHeaders, input, headersPromise, responsePromise, statusPromise, trailersPromise);
@@ -26717,10 +27170,10 @@ var require_test_transport = __commonJS({
       }
       clientStreaming(method, options) {
         var _a;
-        const requestHeaders = (_a = options.meta) !== null && _a !== void 0 ? _a : {}, headersPromise = this.promiseHeaders().then(delay4(this.headerDelay, options.abort)), responsePromise = headersPromise.catch((_2) => {
-        }).then(delay4(this.responseDelay, options.abort)).then((_2) => this.promiseSingleResponse(method)), statusPromise = responsePromise.catch((_2) => {
-        }).then(delay4(this.afterResponseDelay, options.abort)).then((_2) => this.promiseStatus()), trailersPromise = responsePromise.catch((_2) => {
-        }).then(delay4(this.afterResponseDelay, options.abort)).then((_2) => this.promiseTrailers());
+        const requestHeaders = (_a = options.meta) !== null && _a !== void 0 ? _a : {}, headersPromise = this.promiseHeaders().then(delay4(this.headerDelay, options.abort)), responsePromise = headersPromise.catch((_) => {
+        }).then(delay4(this.responseDelay, options.abort)).then((_) => this.promiseSingleResponse(method)), statusPromise = responsePromise.catch((_) => {
+        }).then(delay4(this.afterResponseDelay, options.abort)).then((_) => this.promiseStatus()), trailersPromise = responsePromise.catch((_) => {
+        }).then(delay4(this.afterResponseDelay, options.abort)).then((_) => this.promiseTrailers());
         this.maybeSuppressUncaught(statusPromise, trailersPromise);
         this.lastInput = new TestInputStream(this.data, options.abort);
         return new client_streaming_call_1.ClientStreamingCall(method, requestHeaders, this.lastInput, headersPromise, responsePromise, statusPromise, trailersPromise);
@@ -26746,11 +27199,11 @@ var require_test_transport = __commonJS({
       responseTrailer: "test"
     };
     function delay4(ms, abort) {
-      return (v2) => new Promise((resolve3, reject) => {
+      return (v) => new Promise((resolve3, reject) => {
         if (abort === null || abort === void 0 ? void 0 : abort.aborted) {
           reject(new rpc_error_1.RpcError("user cancel", "CANCELLED"));
         } else {
-          const id = setTimeout(() => resolve3(v2), ms);
+          const id = setTimeout(() => resolve3(v), ms);
           if (abort) {
             abort.addEventListener("abort", (ev) => {
               clearTimeout(id);
@@ -26806,7 +27259,7 @@ var require_rpc_interceptor = __commonJS({
       var _a, _b, _c, _d;
       if (kind == "unary") {
         let tail = (mtd, inp, opt) => transport.unary(mtd, inp, opt);
-        for (const curr of ((_a = options.interceptors) !== null && _a !== void 0 ? _a : []).filter((i2) => i2.interceptUnary).reverse()) {
+        for (const curr of ((_a = options.interceptors) !== null && _a !== void 0 ? _a : []).filter((i) => i.interceptUnary).reverse()) {
           const next = tail;
           tail = (mtd, inp, opt) => curr.interceptUnary(next, mtd, inp, opt);
         }
@@ -26814,7 +27267,7 @@ var require_rpc_interceptor = __commonJS({
       }
       if (kind == "serverStreaming") {
         let tail = (mtd, inp, opt) => transport.serverStreaming(mtd, inp, opt);
-        for (const curr of ((_b = options.interceptors) !== null && _b !== void 0 ? _b : []).filter((i2) => i2.interceptServerStreaming).reverse()) {
+        for (const curr of ((_b = options.interceptors) !== null && _b !== void 0 ? _b : []).filter((i) => i.interceptServerStreaming).reverse()) {
           const next = tail;
           tail = (mtd, inp, opt) => curr.interceptServerStreaming(next, mtd, inp, opt);
         }
@@ -26822,7 +27275,7 @@ var require_rpc_interceptor = __commonJS({
       }
       if (kind == "clientStreaming") {
         let tail = (mtd, opt) => transport.clientStreaming(mtd, opt);
-        for (const curr of ((_c = options.interceptors) !== null && _c !== void 0 ? _c : []).filter((i2) => i2.interceptClientStreaming).reverse()) {
+        for (const curr of ((_c = options.interceptors) !== null && _c !== void 0 ? _c : []).filter((i) => i.interceptClientStreaming).reverse()) {
           const next = tail;
           tail = (mtd, opt) => curr.interceptClientStreaming(next, mtd, opt);
         }
@@ -26830,7 +27283,7 @@ var require_rpc_interceptor = __commonJS({
       }
       if (kind == "duplex") {
         let tail = (mtd, opt) => transport.duplex(mtd, opt);
-        for (const curr of ((_d = options.interceptors) !== null && _d !== void 0 ? _d : []).filter((i2) => i2.interceptDuplex).reverse()) {
+        for (const curr of ((_d = options.interceptors) !== null && _d !== void 0 ? _d : []).filter((i) => i.interceptDuplex).reverse()) {
           const next = tail;
           tail = (mtd, opt) => curr.interceptDuplex(next, mtd, opt);
         }
@@ -26884,8 +27337,8 @@ var require_server_call_context = __commonJS({
       notifyCancelled() {
         if (!this._cancelled) {
           this._cancelled = true;
-          for (let l2 of this._listeners) {
-            l2();
+          for (let l of this._listeners) {
+            l();
           }
         }
       }
@@ -26911,12 +27364,12 @@ var require_server_call_context = __commonJS({
        * Add a callback for cancellation.
        */
       onCancel(callback) {
-        const l2 = this._listeners;
-        l2.push(callback);
+        const l = this._listeners;
+        l.push(callback);
         return () => {
-          let i2 = l2.indexOf(callback);
-          if (i2 >= 0)
-            l2.splice(i2, 1);
+          let i = l.indexOf(callback);
+          if (i >= 0)
+            l.splice(i, 1);
         };
       }
     };
@@ -27059,8 +27512,8 @@ var require_proxy = __commonJS({
       if (typeof reqPort === "number") {
         upperReqHosts.push(`${upperReqHosts[0]}:${reqPort}`);
       }
-      for (const upperNoProxyItem of noProxy.split(",").map((x2) => x2.trim().toUpperCase()).filter((x2) => x2)) {
-        if (upperNoProxyItem === "*" || upperReqHosts.some((x2) => x2 === upperNoProxyItem || x2.endsWith(`.${upperNoProxyItem}`) || upperNoProxyItem.startsWith(".") && x2.endsWith(`${upperNoProxyItem}`))) {
+      for (const upperNoProxyItem of noProxy.split(",").map((x) => x.trim().toUpperCase()).filter((x) => x)) {
+        if (upperNoProxyItem === "*" || upperReqHosts.some((x) => x === upperNoProxyItem || x.endsWith(`.${upperNoProxyItem}`) || upperNoProxyItem.startsWith(".") && x.endsWith(`${upperNoProxyItem}`))) {
           return true;
         }
       }
@@ -27090,62 +27543,62 @@ var require_proxy = __commonJS({
 var require_lib = __commonJS({
   "node_modules/@actions/github/node_modules/@actions/http-client/lib/index.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o2, m2, k2, k22) {
-      if (k22 === void 0) k22 = k2;
-      var desc = Object.getOwnPropertyDescriptor(m2, k2);
-      if (!desc || ("get" in desc ? !m2.__esModule : desc.writable || desc.configurable)) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      var desc = Object.getOwnPropertyDescriptor(m, k);
+      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
         desc = { enumerable: true, get: function() {
-          return m2[k2];
+          return m[k];
         } };
       }
-      Object.defineProperty(o2, k22, desc);
-    }) : (function(o2, m2, k2, k22) {
-      if (k22 === void 0) k22 = k2;
-      o2[k22] = m2[k2];
+      Object.defineProperty(o, k2, desc);
+    }) : (function(o, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      o[k2] = m[k];
     }));
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o2, v2) {
-      Object.defineProperty(o2, "default", { enumerable: true, value: v2 });
-    }) : function(o2, v2) {
-      o2["default"] = v2;
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
+      Object.defineProperty(o, "default", { enumerable: true, value: v });
+    }) : function(o, v) {
+      o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || /* @__PURE__ */ (function() {
-      var ownKeys = function(o2) {
-        ownKeys = Object.getOwnPropertyNames || function(o3) {
-          var ar2 = [];
-          for (var k2 in o3) if (Object.prototype.hasOwnProperty.call(o3, k2)) ar2[ar2.length] = k2;
-          return ar2;
+      var ownKeys = function(o) {
+        ownKeys = Object.getOwnPropertyNames || function(o2) {
+          var ar = [];
+          for (var k in o2) if (Object.prototype.hasOwnProperty.call(o2, k)) ar[ar.length] = k;
+          return ar;
         };
-        return ownKeys(o2);
+        return ownKeys(o);
       };
       return function(mod) {
         if (mod && mod.__esModule) return mod;
         var result = {};
         if (mod != null) {
-          for (var k2 = ownKeys(mod), i2 = 0; i2 < k2.length; i2++) if (k2[i2] !== "default") __createBinding(result, mod, k2[i2]);
+          for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
         }
         __setModuleDefault(result, mod);
         return result;
       };
     })();
-    var __awaiter25 = exports2 && exports2.__awaiter || function(thisArg, _arguments, P2, generator) {
+    var __awaiter25 = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
       function adopt(value) {
-        return value instanceof P2 ? value : new P2(function(resolve3) {
+        return value instanceof P ? value : new P(function(resolve3) {
           resolve3(value);
         });
       }
-      return new (P2 || (P2 = Promise))(function(resolve3, reject) {
+      return new (P || (P = Promise))(function(resolve3, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
-          } catch (e2) {
-            reject(e2);
+          } catch (e) {
+            reject(e);
           }
         }
         function rejected(value) {
           try {
             step(generator["throw"](value));
-          } catch (e2) {
-            reject(e2);
+          } catch (e) {
+            reject(e);
           }
         }
         function step(result) {
@@ -27731,9 +28184,9 @@ var require_lib = __commonJS({
             }
             function dateTimeDeserializer(key, value) {
               if (typeof value === "string") {
-                const a2 = new Date(value);
-                if (!isNaN(a2.valueOf())) {
-                  return a2;
+                const a = new Date(value);
+                if (!isNaN(a.valueOf())) {
+                  return a;
                 }
               }
               return value;
@@ -27773,14 +28226,14 @@ var require_lib = __commonJS({
       }
     };
     exports2.HttpClient = HttpClient3;
-    var lowercaseKeys3 = (obj) => Object.keys(obj).reduce((c2, k2) => (c2[k2.toLowerCase()] = obj[k2], c2), {});
+    var lowercaseKeys3 = (obj) => Object.keys(obj).reduce((c, k) => (c[k.toLowerCase()] = obj[k], c), {});
   }
 });
 
 // src/index.js
 import fs10 from "node:fs";
 import os10 from "node:os";
-import path14 from "node:path";
+import path15 from "node:path";
 import crypto4 from "node:crypto";
 import { pipeline as pipeline3 } from "node:stream/promises";
 import { pathToFileURL, fileURLToPath } from "node:url";
@@ -27885,11 +28338,11 @@ var Command = class {
     return cmdStr;
   }
 };
-function escapeData(s2) {
-  return toCommandValue(s2).replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A");
+function escapeData(s) {
+  return toCommandValue(s).replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A");
 }
-function escapeProperty(s2) {
-  return toCommandValue(s2).replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A").replace(/:/g, "%3A").replace(/,/g, "%2C");
+function escapeProperty(s) {
+  return toCommandValue(s).replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A").replace(/:/g, "%3A").replace(/,/g, "%2C");
 }
 
 // node_modules/@actions/core/lib/file-command.js
@@ -27976,8 +28429,8 @@ function checkBypass(reqUrl) {
   if (typeof reqPort === "number") {
     upperReqHosts.push(`${upperReqHosts[0]}:${reqPort}`);
   }
-  for (const upperNoProxyItem of noProxy.split(",").map((x2) => x2.trim().toUpperCase()).filter((x2) => x2)) {
-    if (upperNoProxyItem === "*" || upperReqHosts.some((x2) => x2 === upperNoProxyItem || x2.endsWith(`.${upperNoProxyItem}`) || upperNoProxyItem.startsWith(".") && x2.endsWith(`${upperNoProxyItem}`))) {
+  for (const upperNoProxyItem of noProxy.split(",").map((x) => x.trim().toUpperCase()).filter((x) => x)) {
+    if (upperNoProxyItem === "*" || upperReqHosts.some((x) => x === upperNoProxyItem || x.endsWith(`.${upperNoProxyItem}`) || upperNoProxyItem.startsWith(".") && x.endsWith(`${upperNoProxyItem}`))) {
       return true;
     }
   }
@@ -28004,25 +28457,25 @@ var DecodedURL = class extends URL {
 // node_modules/@actions/http-client/lib/index.js
 var tunnel = __toESM(require_tunnel2(), 1);
 var import_undici = __toESM(require_undici(), 1);
-var __awaiter = function(thisArg, _arguments, P2, generator) {
+var __awaiter = function(thisArg, _arguments, P, generator) {
   function adopt(value) {
-    return value instanceof P2 ? value : new P2(function(resolve3) {
+    return value instanceof P ? value : new P(function(resolve3) {
       resolve3(value);
     });
   }
-  return new (P2 || (P2 = Promise))(function(resolve3, reject) {
+  return new (P || (P = Promise))(function(resolve3, reject) {
     function fulfilled(value) {
       try {
         step(generator.next(value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function rejected(value) {
       try {
         step(generator["throw"](value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function step(result) {
@@ -28589,9 +29042,9 @@ var HttpClient = class {
         }
         function dateTimeDeserializer(key, value) {
           if (typeof value === "string") {
-            const a2 = new Date(value);
-            if (!isNaN(a2.valueOf())) {
-              return a2;
+            const a = new Date(value);
+            if (!isNaN(a.valueOf())) {
+              return a;
             }
           }
           return value;
@@ -28630,28 +29083,28 @@ var HttpClient = class {
     });
   }
 };
-var lowercaseKeys = (obj) => Object.keys(obj).reduce((c2, k2) => (c2[k2.toLowerCase()] = obj[k2], c2), {});
+var lowercaseKeys = (obj) => Object.keys(obj).reduce((c, k) => (c[k.toLowerCase()] = obj[k], c), {});
 
 // node_modules/@actions/http-client/lib/auth.js
-var __awaiter2 = function(thisArg, _arguments, P2, generator) {
+var __awaiter2 = function(thisArg, _arguments, P, generator) {
   function adopt(value) {
-    return value instanceof P2 ? value : new P2(function(resolve3) {
+    return value instanceof P ? value : new P(function(resolve3) {
       resolve3(value);
     });
   }
-  return new (P2 || (P2 = Promise))(function(resolve3, reject) {
+  return new (P || (P = Promise))(function(resolve3, reject) {
     function fulfilled(value) {
       try {
         step(generator.next(value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function rejected(value) {
       try {
         step(generator["throw"](value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function step(result) {
@@ -28684,25 +29137,25 @@ var BearerCredentialHandler = class {
 };
 
 // node_modules/@actions/core/lib/oidc-utils.js
-var __awaiter3 = function(thisArg, _arguments, P2, generator) {
+var __awaiter3 = function(thisArg, _arguments, P, generator) {
   function adopt(value) {
-    return value instanceof P2 ? value : new P2(function(resolve3) {
+    return value instanceof P ? value : new P(function(resolve3) {
       resolve3(value);
     });
   }
-  return new (P2 || (P2 = Promise))(function(resolve3, reject) {
+  return new (P || (P = Promise))(function(resolve3, reject) {
     function fulfilled(value) {
       try {
         step(generator.next(value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function rejected(value) {
       try {
         step(generator["throw"](value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function step(result) {
@@ -28773,25 +29226,25 @@ var OidcClient = class _OidcClient {
 // node_modules/@actions/core/lib/summary.js
 import { EOL as EOL3 } from "os";
 import { constants, promises } from "fs";
-var __awaiter4 = function(thisArg, _arguments, P2, generator) {
+var __awaiter4 = function(thisArg, _arguments, P, generator) {
   function adopt(value) {
-    return value instanceof P2 ? value : new P2(function(resolve3) {
+    return value instanceof P ? value : new P(function(resolve3) {
       resolve3(value);
     });
   }
-  return new (P2 || (P2 = Promise))(function(resolve3, reject) {
+  return new (P || (P = Promise))(function(resolve3, reject) {
     function fulfilled(value) {
       try {
         step(generator.next(value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function rejected(value) {
       try {
         step(generator["throw"](value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function step(result) {
@@ -29110,25 +29563,25 @@ import * as path3 from "path";
 // node_modules/@actions/io/lib/io-util.js
 import * as fs2 from "fs";
 import * as path2 from "path";
-var __awaiter5 = function(thisArg, _arguments, P2, generator) {
+var __awaiter5 = function(thisArg, _arguments, P, generator) {
   function adopt(value) {
-    return value instanceof P2 ? value : new P2(function(resolve3) {
+    return value instanceof P ? value : new P(function(resolve3) {
       resolve3(value);
     });
   }
-  return new (P2 || (P2 = Promise))(function(resolve3, reject) {
+  return new (P || (P = Promise))(function(resolve3, reject) {
     function fulfilled(value) {
       try {
         step(generator.next(value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function rejected(value) {
       try {
         step(generator["throw"](value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function step(result) {
@@ -29168,15 +29621,15 @@ function isDirectory(fsPath_1) {
     return stats.isDirectory();
   });
 }
-function isRooted(p2) {
-  p2 = normalizeSeparators(p2);
-  if (!p2) {
+function isRooted(p) {
+  p = normalizeSeparators(p);
+  if (!p) {
     throw new Error('isRooted() parameter "p" cannot be empty');
   }
   if (IS_WINDOWS) {
-    return p2.startsWith("\\") || /^[A-Z]:/i.test(p2);
+    return p.startsWith("\\") || /^[A-Z]:/i.test(p);
   }
-  return p2.startsWith("/");
+  return p.startsWith("/");
 }
 function tryGetExecutablePath(filePath, extensions) {
   return __awaiter5(this, void 0, void 0, function* () {
@@ -29236,38 +29689,38 @@ function tryGetExecutablePath(filePath, extensions) {
     return "";
   });
 }
-function normalizeSeparators(p2) {
-  p2 = p2 || "";
+function normalizeSeparators(p) {
+  p = p || "";
   if (IS_WINDOWS) {
-    p2 = p2.replace(/\//g, "\\");
-    return p2.replace(/\\\\+/g, "\\");
+    p = p.replace(/\//g, "\\");
+    return p.replace(/\\\\+/g, "\\");
   }
-  return p2.replace(/\/\/+/g, "/");
+  return p.replace(/\/\/+/g, "/");
 }
 function isUnixExecutable(stats) {
   return (stats.mode & 1) > 0 || (stats.mode & 8) > 0 && process.getgid !== void 0 && stats.gid === process.getgid() || (stats.mode & 64) > 0 && process.getuid !== void 0 && stats.uid === process.getuid();
 }
 
 // node_modules/@actions/io/lib/io.js
-var __awaiter6 = function(thisArg, _arguments, P2, generator) {
+var __awaiter6 = function(thisArg, _arguments, P, generator) {
   function adopt(value) {
-    return value instanceof P2 ? value : new P2(function(resolve3) {
+    return value instanceof P ? value : new P(function(resolve3) {
       resolve3(value);
     });
   }
-  return new (P2 || (P2 = Promise))(function(resolve3, reject) {
+  return new (P || (P = Promise))(function(resolve3, reject) {
     function fulfilled(value) {
       try {
         step(generator.next(value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function rejected(value) {
       try {
         step(generator["throw"](value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function step(result) {
@@ -29395,9 +29848,9 @@ function findInPath(tool) {
     }
     const directories = [];
     if (process.env.PATH) {
-      for (const p2 of process.env.PATH.split(path3.delimiter)) {
-        if (p2) {
-          directories.push(p2);
+      for (const p of process.env.PATH.split(path3.delimiter)) {
+        if (p) {
+          directories.push(p);
         }
       }
     }
@@ -29443,8 +29896,8 @@ function copyFile2(srcFile, destFile, force) {
       try {
         yield lstat(destFile);
         yield unlink(destFile);
-      } catch (e2) {
-        if (e2.code === "EPERM") {
+      } catch (e) {
+        if (e.code === "EPERM") {
           yield chmod(destFile, "0666");
           yield unlink(destFile);
         }
@@ -29459,25 +29912,25 @@ function copyFile2(srcFile, destFile, force) {
 
 // node_modules/@actions/exec/lib/toolrunner.js
 import { setTimeout as setTimeout2 } from "timers";
-var __awaiter7 = function(thisArg, _arguments, P2, generator) {
+var __awaiter7 = function(thisArg, _arguments, P, generator) {
   function adopt(value) {
-    return value instanceof P2 ? value : new P2(function(resolve3) {
+    return value instanceof P ? value : new P(function(resolve3) {
       resolve3(value);
     });
   }
-  return new (P2 || (P2 = Promise))(function(resolve3, reject) {
+  return new (P || (P = Promise))(function(resolve3, reject) {
     function fulfilled(value) {
       try {
         step(generator.next(value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function rejected(value) {
       try {
         step(generator["throw"](value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function step(result) {
@@ -29509,39 +29962,39 @@ var ToolRunner = class extends events.EventEmitter {
     if (IS_WINDOWS2) {
       if (this._isCmdFile()) {
         cmd += toolPath;
-        for (const a2 of args) {
-          cmd += ` ${a2}`;
+        for (const a of args) {
+          cmd += ` ${a}`;
         }
       } else if (options.windowsVerbatimArguments) {
         cmd += `"${toolPath}"`;
-        for (const a2 of args) {
-          cmd += ` ${a2}`;
+        for (const a of args) {
+          cmd += ` ${a}`;
         }
       } else {
         cmd += this._windowsQuoteCmdArg(toolPath);
-        for (const a2 of args) {
-          cmd += ` ${this._windowsQuoteCmdArg(a2)}`;
+        for (const a of args) {
+          cmd += ` ${this._windowsQuoteCmdArg(a)}`;
         }
       }
     } else {
       cmd += toolPath;
-      for (const a2 of args) {
-        cmd += ` ${a2}`;
+      for (const a of args) {
+        cmd += ` ${a}`;
       }
     }
     return cmd;
   }
   _processLineBuffer(data, strBuffer, onLine) {
     try {
-      let s2 = strBuffer + data.toString();
-      let n2 = s2.indexOf(os3.EOL);
-      while (n2 > -1) {
-        const line = s2.substring(0, n2);
+      let s = strBuffer + data.toString();
+      let n = s.indexOf(os3.EOL);
+      while (n > -1) {
+        const line = s.substring(0, n);
         onLine(line);
-        s2 = s2.substring(n2 + os3.EOL.length);
-        n2 = s2.indexOf(os3.EOL);
+        s = s.substring(n + os3.EOL.length);
+        n = s.indexOf(os3.EOL);
       }
-      return s2;
+      return s;
     } catch (err) {
       this._debug(`error processing line. Failed with error ${err}`);
       return "";
@@ -29559,9 +30012,9 @@ var ToolRunner = class extends events.EventEmitter {
     if (IS_WINDOWS2) {
       if (this._isCmdFile()) {
         let argline = `/D /S /C "${this._windowsQuoteCmdArg(this.toolPath)}`;
-        for (const a2 of this.args) {
+        for (const a of this.args) {
           argline += " ";
-          argline += options.windowsVerbatimArguments ? a2 : this._windowsQuoteCmdArg(a2);
+          argline += options.windowsVerbatimArguments ? a : this._windowsQuoteCmdArg(a);
         }
         argline += '"';
         return [argline];
@@ -29609,7 +30062,7 @@ var ToolRunner = class extends events.EventEmitter {
     ];
     let needsQuotes = false;
     for (const char of arg) {
-      if (cmdSpecialChars.some((x2) => x2 === char)) {
+      if (cmdSpecialChars.some((x) => x === char)) {
         needsQuotes = true;
         break;
       }
@@ -29619,11 +30072,11 @@ var ToolRunner = class extends events.EventEmitter {
     }
     let reverse = '"';
     let quoteHit = true;
-    for (let i2 = arg.length; i2 > 0; i2--) {
-      reverse += arg[i2 - 1];
-      if (quoteHit && arg[i2 - 1] === "\\") {
+    for (let i = arg.length; i > 0; i--) {
+      reverse += arg[i - 1];
+      if (quoteHit && arg[i - 1] === "\\") {
         reverse += "\\";
-      } else if (arg[i2 - 1] === '"') {
+      } else if (arg[i - 1] === '"') {
         quoteHit = true;
         reverse += '"';
       } else {
@@ -29645,11 +30098,11 @@ var ToolRunner = class extends events.EventEmitter {
     }
     let reverse = '"';
     let quoteHit = true;
-    for (let i2 = arg.length; i2 > 0; i2--) {
-      reverse += arg[i2 - 1];
-      if (quoteHit && arg[i2 - 1] === "\\") {
+    for (let i = arg.length; i > 0; i--) {
+      reverse += arg[i - 1];
+      if (quoteHit && arg[i - 1] === "\\") {
         reverse += "\\";
-      } else if (arg[i2 - 1] === '"') {
+      } else if (arg[i - 1] === '"') {
         quoteHit = true;
         reverse += "\\";
       } else {
@@ -29743,8 +30196,8 @@ var ToolRunner = class extends events.EventEmitter {
               this.options.listeners.stderr(data);
             }
             if (!optionsNonNull.silent && optionsNonNull.errStream && optionsNonNull.outStream) {
-              const s2 = optionsNonNull.failOnStdErr ? optionsNonNull.errStream : optionsNonNull.outStream;
-              s2.write(data);
+              const s = optionsNonNull.failOnStdErr ? optionsNonNull.errStream : optionsNonNull.outStream;
+              s.write(data);
             }
             errbuffer = this._processLineBuffer(data, errbuffer, (line) => {
               if (this.options.listeners && this.options.listeners.errline) {
@@ -29801,39 +30254,39 @@ function argStringToArray(argString) {
   let inQuotes = false;
   let escaped = false;
   let arg = "";
-  function append(c2) {
-    if (escaped && c2 !== '"') {
+  function append(c) {
+    if (escaped && c !== '"') {
       arg += "\\";
     }
-    arg += c2;
+    arg += c;
     escaped = false;
   }
-  for (let i2 = 0; i2 < argString.length; i2++) {
-    const c2 = argString.charAt(i2);
-    if (c2 === '"') {
+  for (let i = 0; i < argString.length; i++) {
+    const c = argString.charAt(i);
+    if (c === '"') {
       if (!escaped) {
         inQuotes = !inQuotes;
       } else {
-        append(c2);
+        append(c);
       }
       continue;
     }
-    if (c2 === "\\" && escaped) {
-      append(c2);
+    if (c === "\\" && escaped) {
+      append(c);
       continue;
     }
-    if (c2 === "\\" && inQuotes) {
+    if (c === "\\" && inQuotes) {
       escaped = true;
       continue;
     }
-    if (c2 === " " && !inQuotes) {
+    if (c === " " && !inQuotes) {
       if (arg.length > 0) {
         args.push(arg);
         arg = "";
       }
       continue;
     }
-    append(c2);
+    append(c);
   }
   if (arg.length > 0) {
     args.push(arg.trim());
@@ -29904,25 +30357,25 @@ var ExecState = class _ExecState extends events.EventEmitter {
 };
 
 // node_modules/@actions/exec/lib/exec.js
-var __awaiter8 = function(thisArg, _arguments, P2, generator) {
+var __awaiter8 = function(thisArg, _arguments, P, generator) {
   function adopt(value) {
-    return value instanceof P2 ? value : new P2(function(resolve3) {
+    return value instanceof P ? value : new P(function(resolve3) {
       resolve3(value);
     });
   }
-  return new (P2 || (P2 = Promise))(function(resolve3, reject) {
+  return new (P || (P = Promise))(function(resolve3, reject) {
     function fulfilled(value) {
       try {
         step(generator.next(value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function rejected(value) {
       try {
         step(generator["throw"](value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function step(result) {
@@ -29977,25 +30430,25 @@ function getExecOutput(commandLine, args, options) {
 }
 
 // node_modules/@actions/core/lib/platform.js
-var __awaiter9 = function(thisArg, _arguments, P2, generator) {
+var __awaiter9 = function(thisArg, _arguments, P, generator) {
   function adopt(value) {
-    return value instanceof P2 ? value : new P2(function(resolve3) {
+    return value instanceof P ? value : new P(function(resolve3) {
       resolve3(value);
     });
   }
-  return new (P2 || (P2 = Promise))(function(resolve3, reject) {
+  return new (P || (P = Promise))(function(resolve3, reject) {
     function fulfilled(value) {
       try {
         step(generator.next(value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function rejected(value) {
       try {
         step(generator["throw"](value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function step(result) {
@@ -30056,25 +30509,25 @@ function getDetails() {
 }
 
 // node_modules/@actions/core/lib/core.js
-var __awaiter10 = function(thisArg, _arguments, P2, generator) {
+var __awaiter10 = function(thisArg, _arguments, P, generator) {
   function adopt(value) {
-    return value instanceof P2 ? value : new P2(function(resolve3) {
+    return value instanceof P ? value : new P(function(resolve3) {
       resolve3(value);
     });
   }
-  return new (P2 || (P2 = Promise))(function(resolve3, reject) {
+  return new (P || (P = Promise))(function(resolve3, reject) {
     function fulfilled(value) {
       try {
         step(generator.next(value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function rejected(value) {
       try {
         step(generator["throw"](value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function step(result) {
@@ -30120,7 +30573,7 @@ function getInput(name, options) {
   return val.trim();
 }
 function getMultilineInput(name, options) {
-  const inputs = getInput(name, options).split("\n").filter((x2) => x2 !== "");
+  const inputs = getInput(name, options).split("\n").filter((x) => x !== "");
   if (options && options.trimWhitespace === false) {
     return inputs;
   }
@@ -30230,25 +30683,25 @@ var semver = __toESM(require_semver2(), 1);
 import * as os6 from "os";
 import * as cp2 from "child_process";
 import * as fs3 from "fs";
-var __awaiter11 = function(thisArg, _arguments, P2, generator) {
+var __awaiter11 = function(thisArg, _arguments, P, generator) {
   function adopt(value) {
-    return value instanceof P2 ? value : new P2(function(resolve3) {
+    return value instanceof P ? value : new P(function(resolve3) {
       resolve3(value);
     });
   }
-  return new (P2 || (P2 = Promise))(function(resolve3, reject) {
+  return new (P || (P = Promise))(function(resolve3, reject) {
     function fulfilled(value) {
       try {
         step(generator.next(value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function rejected(value) {
       try {
         step(generator["throw"](value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function step(result) {
@@ -30274,7 +30727,7 @@ function _findMatch(versionSpec, stable, candidates, archFilter) {
   return __awaiter11(this, void 0, void 0, function* () {
     const platFilter = os6.platform();
     let result;
-    let match2;
+    let match3;
     let file;
     for (const candidate of candidates) {
       const version3 = candidate.version;
@@ -30295,13 +30748,13 @@ function _findMatch(versionSpec, stable, candidates, archFilter) {
         });
         if (file) {
           debug(`matched ${candidate.version}`);
-          match2 = candidate;
+          match3 = candidate;
           break;
         }
       }
     }
-    if (match2 && file) {
-      result = Object.assign({}, match2);
+    if (match3 && file) {
+      result = Object.assign({}, match3);
       result.files = [file];
     }
     return result;
@@ -30337,25 +30790,25 @@ import * as util from "util";
 import { ok as ok2 } from "assert";
 
 // node_modules/@actions/tool-cache/lib/retry-helper.js
-var __awaiter12 = function(thisArg, _arguments, P2, generator) {
+var __awaiter12 = function(thisArg, _arguments, P, generator) {
   function adopt(value) {
-    return value instanceof P2 ? value : new P2(function(resolve3) {
+    return value instanceof P ? value : new P(function(resolve3) {
       resolve3(value);
     });
   }
-  return new (P2 || (P2 = Promise))(function(resolve3, reject) {
+  return new (P || (P = Promise))(function(resolve3, reject) {
     function fulfilled(value) {
       try {
         step(generator.next(value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function rejected(value) {
       try {
         step(generator["throw"](value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function step(result) {
@@ -30407,25 +30860,25 @@ var RetryHelper = class {
 };
 
 // node_modules/@actions/tool-cache/lib/tool-cache.js
-var __awaiter13 = function(thisArg, _arguments, P2, generator) {
+var __awaiter13 = function(thisArg, _arguments, P, generator) {
   function adopt(value) {
-    return value instanceof P2 ? value : new P2(function(resolve3) {
+    return value instanceof P ? value : new P(function(resolve3) {
       resolve3(value);
     });
   }
-  return new (P2 || (P2 = Promise))(function(resolve3, reject) {
+  return new (P || (P = Promise))(function(resolve3, reject) {
     function fulfilled(value) {
       try {
         step(generator.next(value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function rejected(value) {
       try {
         step(generator["throw"](value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function step(result) {
@@ -30709,8 +31162,8 @@ function cacheDir(sourceDir, tool, version3, arch3) {
     }
     const destPath = yield _createToolPath(tool, version3, arch3);
     for (const itemName of fs4.readdirSync(sourceDir)) {
-      const s2 = path6.join(sourceDir, itemName);
-      yield cp(s2, destPath, { recursive: true });
+      const s = path6.join(sourceDir, itemName);
+      yield cp(s, destPath, { recursive: true });
     }
     _completeToolPath(tool, version3, arch3);
     return destPath;
@@ -30743,8 +31196,8 @@ function find(toolName, versionSpec, arch3) {
   arch3 = arch3 || os7.arch();
   if (!isExplicitVersion(versionSpec)) {
     const localVersions = findAllVersions(toolName, arch3);
-    const match2 = evaluateVersions(localVersions, versionSpec);
-    versionSpec = match2;
+    const match3 = evaluateVersions(localVersions, versionSpec);
+    versionSpec = match3;
   }
   let toolPath = "";
   if (versionSpec) {
@@ -30813,8 +31266,8 @@ function getManifestFromRepo(owner_1, repo_1, auth_1) {
 }
 function findFromManifest(versionSpec_1, stable_1, manifest_1) {
   return __awaiter13(this, arguments, void 0, function* (versionSpec, stable, manifest, archFilter = os7.arch()) {
-    const match2 = yield _findMatch(versionSpec, stable, manifest, archFilter);
-    return match2;
+    const match3 = yield _findMatch(versionSpec, stable, manifest, archFilter);
+    return match3;
   });
 }
 function _createExtractFolder(dest) {
@@ -30844,23 +31297,23 @@ function _completeToolPath(tool, version3, arch3) {
   debug("finished caching tool");
 }
 function isExplicitVersion(versionSpec) {
-  const c2 = semver2.clean(versionSpec) || "";
-  debug(`isExplicit: ${c2}`);
-  const valid2 = semver2.valid(c2) != null;
+  const c = semver2.clean(versionSpec) || "";
+  debug(`isExplicit: ${c}`);
+  const valid2 = semver2.valid(c) != null;
   debug(`explicit? ${valid2}`);
   return valid2;
 }
 function evaluateVersions(versions, versionSpec) {
   let version3 = "";
   debug(`evaluating ${versions.length} versions`);
-  versions = versions.sort((a2, b2) => {
-    if (semver2.gt(a2, b2)) {
+  versions = versions.sort((a, b) => {
+    if (semver2.gt(a, b)) {
       return 1;
     }
     return -1;
   });
-  for (let i2 = versions.length - 1; i2 >= 0; i2--) {
-    const potential = versions[i2];
+  for (let i = versions.length - 1; i >= 0; i--) {
+    const potential = versions[i];
     const satisfied = semver2.satisfies(potential, versionSpec);
     if (satisfied) {
       version3 = potential;
@@ -30906,7 +31359,7 @@ __export(cache_exports, {
   restoreCache: () => restoreCache,
   saveCache: () => saveCache2
 });
-import * as path13 from "path";
+import * as path14 from "path";
 
 // node_modules/@actions/glob/lib/internal-globber.js
 import * as fs5 from "fs";
@@ -30946,18 +31399,18 @@ function getOptions(copy) {
 }
 
 // node_modules/@actions/glob/lib/internal-globber.js
-import * as path10 from "path";
+import * as path11 from "path";
 
 // node_modules/@actions/glob/lib/internal-path-helper.js
 import * as path7 from "path";
 import assert from "assert";
 var IS_WINDOWS4 = process.platform === "win32";
-function dirname5(p2) {
-  p2 = safeTrimTrailingSeparator(p2);
-  if (IS_WINDOWS4 && /^\\\\[^\\]+(\\[^\\]+)?$/.test(p2)) {
-    return p2;
+function dirname5(p) {
+  p = safeTrimTrailingSeparator(p);
+  if (IS_WINDOWS4 && /^\\\\[^\\]+(\\[^\\]+)?$/.test(p)) {
+    return p;
   }
-  let result = path7.dirname(p2);
+  let result = path7.dirname(p);
   if (IS_WINDOWS4 && /^\\\\[^\\]+\\[^\\]+\\$/.test(result)) {
     result = safeTrimTrailingSeparator(result);
   }
@@ -31014,30 +31467,30 @@ function hasRoot(itemPath) {
   }
   return itemPath.startsWith("/");
 }
-function normalizeSeparators2(p2) {
-  p2 = p2 || "";
+function normalizeSeparators2(p) {
+  p = p || "";
   if (IS_WINDOWS4) {
-    p2 = p2.replace(/\//g, "\\");
-    const isUnc = /^\\\\+[^\\]/.test(p2);
-    return (isUnc ? "\\" : "") + p2.replace(/\\\\+/g, "\\");
+    p = p.replace(/\//g, "\\");
+    const isUnc = /^\\\\+[^\\]/.test(p);
+    return (isUnc ? "\\" : "") + p.replace(/\\\\+/g, "\\");
   }
-  return p2.replace(/\/\/+/g, "/");
+  return p.replace(/\/\/+/g, "/");
 }
-function safeTrimTrailingSeparator(p2) {
-  if (!p2) {
+function safeTrimTrailingSeparator(p) {
+  if (!p) {
     return "";
   }
-  p2 = normalizeSeparators2(p2);
-  if (!p2.endsWith(path7.sep)) {
-    return p2;
+  p = normalizeSeparators2(p);
+  if (!p.endsWith(path7.sep)) {
+    return p;
   }
-  if (p2 === path7.sep) {
-    return p2;
+  if (p === path7.sep) {
+    return p;
   }
-  if (IS_WINDOWS4 && /^[A-Z]:\\$/i.test(p2)) {
-    return p2;
+  if (IS_WINDOWS4 && /^[A-Z]:\\$/i.test(p)) {
+    return p;
   }
-  return p2.substr(0, p2.length - 1);
+  return p.substr(0, p.length - 1);
 }
 
 // node_modules/@actions/glob/lib/internal-match-kind.js
@@ -31052,7 +31505,7 @@ var MatchKind;
 // node_modules/@actions/glob/lib/internal-pattern-helper.js
 var IS_WINDOWS5 = process.platform === "win32";
 function getSearchPaths(patterns) {
-  patterns = patterns.filter((x2) => !x2.negate);
+  patterns = patterns.filter((x) => !x.negate);
   const searchPathMap = {};
   for (const pattern of patterns) {
     const key = IS_WINDOWS5 ? pattern.searchPath.toUpperCase() : pattern.searchPath;
@@ -31094,1059 +31547,159 @@ function match(patterns, itemPath) {
   return result;
 }
 function partialMatch(patterns, itemPath) {
-  return patterns.some((x2) => !x2.negate && x2.partialMatch(itemPath));
+  return patterns.some((x) => !x.negate && x.partialMatch(itemPath));
 }
 
 // node_modules/@actions/glob/lib/internal-pattern.js
 import * as os8 from "os";
-import * as path9 from "path";
+import * as path10 from "path";
 import assert3 from "assert";
 
-// node_modules/minimatch/dist/esm/index.min.js
-var e = (e2, t2, n2) => {
-  let r2, i2, a2, o2, s2, c2 = n2.indexOf(e2), l2 = n2.indexOf(t2, c2 + 1), u2 = c2;
-  if (c2 >= 0 && l2 > 0) {
-    if (e2 === t2) return [c2, l2];
-    for (r2 = [], a2 = n2.length; u2 >= 0 && !s2; ) {
-      if (u2 === c2) r2.push(u2), c2 = n2.indexOf(e2, u2 + 1);
-      else if (r2.length === 1) {
-        let e3 = r2.pop();
-        e3 !== void 0 && (s2 = [e3, l2]);
-      } else (i2 = r2.pop()) !== void 0 && i2 < a2 && (a2 = i2, o2 = l2), l2 = n2.indexOf(t2, u2 + 1);
-      u2 = c2 < l2 && c2 >= 0 ? c2 : l2;
-    }
-    r2.length && o2 !== void 0 && (s2 = [a2, o2]);
+// node_modules/@actions/glob/node_modules/minimatch/dist/mjs/index.js
+var import_brace_expansion = __toESM(require_brace_expansion(), 1);
+var minimatch = (p, pattern, options = {}) => {
+  assertValidPattern(pattern);
+  if (!options.nocomment && pattern.charAt(0) === "#") {
+    return false;
   }
-  return s2;
+  return new Minimatch(pattern, options).match(p);
 };
-var t = `\0SLASH` + Math.random().toFixed(16) + ``;
-var n = `\0OPEN` + Math.random().toFixed(16) + ``;
-var r = `\0CLOSE` + Math.random().toFixed(16) + ``;
-var i = `\0COMMA` + Math.random().toFixed(16) + ``;
-var a = `\0PERIOD` + Math.random().toFixed(16) + ``;
-var o = `\0RCLOS` + Math.random().toFixed(16) + ``;
-var s = new RegExp(t, `g`);
-var c = new RegExp(n, `g`);
-var l = new RegExp(r, `g`);
-var u = new RegExp(i, `g`);
-var d = new RegExp(a, `g`);
-var f = new RegExp(o, `g`);
-var p = /\\\\/g;
-var m = /\\{/g;
-var h = /\\}/g;
-var g = /\\,/g;
-var _ = /\\\./g;
-function v(e2) {
-  return isNaN(e2) ? e2.charCodeAt(0) : parseInt(e2, 10);
-}
-function y(e2) {
-  return e2.indexOf(`\0`) === -1 ? e2 : e2.replace(s, `\\`).replace(c, `{`).replace(l, `}`).replace(f, `}`).replace(u, `,`).replace(d, `.`);
-}
-function b(e2, t2) {
-  for (let n2 = 0; n2 < t2.length; n2++) e2.push(t2[n2]);
-}
-function x(e2, t2) {
-  return t2.escaped || t2.rewrote ? y(e2).length : e2.length;
-}
-function ee(t2, n2, r2) {
-  if (r2.remaining < 0) return;
-  let i2 = e(`{`, `}`, n2), a2 = i2 !== void 0 && n2.indexOf(`{`) < i2[0];
-  if (r2.remaining -= i2 && !a2 ? i2[1] + 1 : t2.length, !(!i2 || r2.remaining < 0)) return { end: i2[1], pre: t2.slice(0, i2[0]), body: t2.slice(i2[0] + 1, i2[1]), post: t2.slice(i2[1] + 1), unmatched: a2 };
-}
-function te(e2, t2) {
-  t2.remaining -= e2.length;
-  let n2 = [];
-  for (let t3 = 0; t3 < e2.length; t3++) {
-    let r3 = e2.charCodeAt(t3);
-    r3 === 123 ? n2.push(t3) : r3 === 125 && n2.length && n2.pop();
+var starDotExtRE = /^\*+([^+@!?\*\[\(]*)$/;
+var starDotExtTest = (ext2) => (f) => !f.startsWith(".") && f.endsWith(ext2);
+var starDotExtTestDot = (ext2) => (f) => f.endsWith(ext2);
+var starDotExtTestNocase = (ext2) => {
+  ext2 = ext2.toLowerCase();
+  return (f) => !f.startsWith(".") && f.toLowerCase().endsWith(ext2);
+};
+var starDotExtTestNocaseDot = (ext2) => {
+  ext2 = ext2.toLowerCase();
+  return (f) => f.toLowerCase().endsWith(ext2);
+};
+var starDotStarRE = /^\*+\.\*+$/;
+var starDotStarTest = (f) => !f.startsWith(".") && f.includes(".");
+var starDotStarTestDot = (f) => f !== "." && f !== ".." && f.includes(".");
+var dotStarRE = /^\.\*+$/;
+var dotStarTest = (f) => f !== "." && f !== ".." && f.startsWith(".");
+var starRE = /^\*+$/;
+var starTest = (f) => f.length !== 0 && !f.startsWith(".");
+var starTestDot = (f) => f.length !== 0 && f !== "." && f !== "..";
+var qmarksRE = /^\?+([^+@!?\*\[\(]*)?$/;
+var qmarksTestNocase = ([$0, ext2 = ""]) => {
+  const noext = qmarksTestNoExt([$0]);
+  if (!ext2)
+    return noext;
+  ext2 = ext2.toLowerCase();
+  return (f) => noext(f) && f.toLowerCase().endsWith(ext2);
+};
+var qmarksTestNocaseDot = ([$0, ext2 = ""]) => {
+  const noext = qmarksTestNoExtDot([$0]);
+  if (!ext2)
+    return noext;
+  ext2 = ext2.toLowerCase();
+  return (f) => noext(f) && f.toLowerCase().endsWith(ext2);
+};
+var qmarksTestDot = ([$0, ext2 = ""]) => {
+  const noext = qmarksTestNoExtDot([$0]);
+  return !ext2 ? noext : (f) => noext(f) && f.endsWith(ext2);
+};
+var qmarksTest = ([$0, ext2 = ""]) => {
+  const noext = qmarksTestNoExt([$0]);
+  return !ext2 ? noext : (f) => noext(f) && f.endsWith(ext2);
+};
+var qmarksTestNoExt = ([$0]) => {
+  const len = $0.length;
+  return (f) => f.length === len && !f.startsWith(".");
+};
+var qmarksTestNoExtDot = ([$0]) => {
+  const len = $0.length;
+  return (f) => f.length === len && f !== "." && f !== "..";
+};
+var platform3 = typeof process === "object" && process ? typeof process.env === "object" && process.env && process.env.__MINIMATCH_TESTING_PLATFORM__ || process.platform : "posix";
+var isWindows2 = platform3 === "win32";
+var path8 = isWindows2 ? { sep: "\\" } : { sep: "/" };
+var sep4 = path8.sep;
+minimatch.sep = sep4;
+var GLOBSTAR = /* @__PURE__ */ Symbol("globstar **");
+minimatch.GLOBSTAR = GLOBSTAR;
+var plTypes = {
+  "!": { open: "(?:(?!(?:", close: "))[^/]*?)" },
+  "?": { open: "(?:", close: ")?" },
+  "+": { open: "(?:", close: ")+" },
+  "*": { open: "(?:", close: ")*" },
+  "@": { open: "(?:", close: ")" }
+};
+var qmark = "[^/]";
+var star = qmark + "*?";
+var twoStarDot = "(?:(?!(?:\\/|^)(?:\\.{1,2})($|\\/)).)*?";
+var twoStarNoDot = "(?:(?!(?:\\/|^)\\.).)*?";
+var charSet = (s) => s.split("").reduce((set, c) => {
+  set[c] = true;
+  return set;
+}, {});
+var reSpecials = charSet("().*{}+?[]^$\\!");
+var addPatternStartSet = charSet("[.(");
+var filter = (pattern, options = {}) => (p) => minimatch(p, pattern, options);
+minimatch.filter = filter;
+var ext = (a, b = {}) => Object.assign({}, a, b);
+var defaults = (def) => {
+  if (!def || typeof def !== "object" || !Object.keys(def).length) {
+    return minimatch;
   }
-  let r2 = ``, i2 = 0;
-  for (let t3 = 0; t3 < n2.length; t3++) {
-    let a2 = n2[t3];
-    r2 += e2.slice(i2, a2) + `\0`, i2 = a2 + 1;
-  }
-  return r2 + e2.slice(i2);
-}
-function ne(e2, t2) {
-  if (t2.remaining -= e2.length, t2.remaining < 0) return false;
-  let n2 = false;
-  for (let t3 = e2.length - 1; t3 >= 0; t3--) {
-    let r2 = e2.charCodeAt(t3);
-    if (r2 === 125) n2 = true;
-    else if (r2 === 10 || r2 === 13 || r2 === 8232 || r2 === 8233) n2 = false;
-    else if (r2 === 44 && n2 && e2.charCodeAt(t3 + 1) !== 44) return true;
-  }
-  return false;
-}
-var re = /^[-+]?\d+\.\.[-+]?\d+(?:\.\.[-+]?\d+)?$/;
-var ie = /^[a-zA-Z]\.\.[a-zA-Z](?:\.\.[-+]?\d+)?$/;
-function ae(e2, t2, n2) {
-  if (e2.indexOf(`..`) === -1 || (n2.remaining -= e2.length, n2.remaining < 0)) return `none`;
-  let r2 = [], i2 = false;
-  for (let n3 = 0; n3 < e2.length; n3++) {
-    let a2 = e2.charCodeAt(n3);
-    if (a2 === 123) {
-      let t3 = r2[r2.length - 1];
-      t3 && (t3.hasChild = true), r2.push({ start: n3, dollar: n3 > 0 && e2.charCodeAt(n3 - 1) === 36, hasChild: false, hasSeqDots: false, hasValid: false });
-    } else if (a2 === 125) {
-      let a3 = r2.pop();
-      if (!a3) continue;
-      let o2 = r2.length + 1, s2 = false;
-      if (!a3.dollar) {
-        if (a3.hasChild) s2 = !a3.hasSeqDots && a3.hasValid;
-        else if (a3.hasSeqDots && o2 <= t2) {
-          let t3 = e2.slice(a3.start + 1, n3);
-          s2 = re.test(t3) || ie.test(t3);
-        }
+  const orig = minimatch;
+  const m = (p, pattern, options = {}) => orig(p, pattern, ext(def, options));
+  return Object.assign(m, {
+    Minimatch: class Minimatch extends orig.Minimatch {
+      constructor(pattern, options = {}) {
+        super(pattern, ext(def, options));
       }
-      if (s2) {
-        let e3 = r2[r2.length - 1];
-        e3 ? e3.hasValid = true : i2 = true;
+      static defaults(options) {
+        return orig.defaults(ext(def, options)).Minimatch;
       }
-    } else if (a2 === 46 && e2.charCodeAt(n3 + 1) === 46) {
-      let t3 = r2[r2.length - 1];
-      if (t3) e2.charCodeAt(n3 + 2) !== 125 && !e2.startsWith(o, n3 + 2) && (t3.hasSeqDots = true);
-      else if (n3 + 2 < e2.length && !e2.startsWith(o, n3 + 2)) return `topLevelSeq`;
-    }
-  }
-  return i2 ? `nestedSeq` : `none`;
-}
-function oe(e2, t2) {
-  let n2 = Math.min(e2.length, t2.remaining + 1), r2 = 0, i2 = false;
-  for (let a2 = 0; a2 < n2; a2++) {
-    let n3 = e2.charCodeAt(a2);
-    if (n3 === 123) r2++;
-    else if (n3 === 125) {
-      if (r2 > 0) r2--;
-      else if (i2) return t2.remaining -= a2 + 1, a2;
-    } else r2 === 0 && (n3 === 44 || n3 === 46 && e2.charCodeAt(a2 + 1) === 46 && e2.charCodeAt(a2 + 2) !== 125 && !e2.startsWith(o, a2 + 2)) && (i2 = true);
-  }
-  return t2.remaining -= e2.length, -1;
-}
-function se(e2, t2) {
-  let n2 = [], r2 = ``;
-  for (; ; ) {
-    let i2 = ee(e2, e2, t2);
-    if (t2.remaining < 0) return;
-    if (!i2) {
-      let t3 = e2.split(`,`);
-      return t3[0] = r2 + t3[0], b(n2, t3), n2;
-    }
-    let { pre: a2, body: o2, post: s2 } = i2, c2 = a2.split(`,`);
-    if (c2[0] = r2 + c2[0], c2[c2.length - 1] += `{` + o2 + `}`, !s2.length) return b(n2, c2), n2;
-    r2 = c2.pop(), b(n2, c2), e2 = s2;
-  }
-}
-function S(e2, t2) {
-  return e2 === void 0 || isNaN(e2) ? t2 : e2;
-}
-function ce(e2, o2 = {}) {
-  var s2;
-  if (!e2) return [];
-  let c2 = S(o2.max, 1e5), l2 = S(o2.maxLength, 4e6), u2 = S(o2.maxDepth, 1e3), d2 = S(o2.maxRewrites, 1e3), f2 = S(o2.maxSteps, 2e7);
-  e2.slice(0, 2) === `{}` && (e2 = `\\{\\}` + e2.slice(2));
-  let v2 = (s2 = e2).indexOf(`\\`) === -1 ? s2 : s2.replace(p, t).replace(m, n).replace(h, r).replace(g, i).replace(_, a), b2 = { remaining: f2, rewrote: false, escaped: v2 !== e2 }, x2 = E(v2, c2, l2, u2, 0, d2, b2, true);
-  return v2 === e2 && !b2.rewrote ? x2 : x2.map(y);
-}
-function le(e2) {
-  return `{` + e2 + `}`;
-}
-function C(e2) {
-  return /^-?0\d/.test(e2);
-}
-function ue(e2, t2) {
-  return e2 <= t2;
-}
-function w(e2, t2) {
-  return e2 >= t2;
-}
-function T(e2, t2, n2, r2, i2, a2, o2, s2, c2 = []) {
-  let l2 = [], u2 = 0, d2, f2 = s2.escaped || s2.rewrote, p2 = x(n2, s2), m2 = [], h2 = [];
-  e: for (let s3 = 0; s3 < e2.length; s3++) {
-    let g2 = e2[s3] + n2, _2 = f2 ? (t2[s3] ?? e2[s3].length) + p2 : g2.length, v2 = r2, b2 = m2;
-    o2 && !g2 && (v2 = d2 ||= r2.filter((e3) => e3), b2 = h2);
-    for (let e3 = 0; e3 < v2.length; e3++) {
-      if (l2.length >= i2) break e;
-      let t3 = v2[e3], n3 = _2 + (f2 ? b2[e3] ??= y(t3).length : t3.length);
-      if (u2 + n3 > a2) break e;
-      l2.push(g2 + t3), f2 && c2.push(n3), u2 += n3;
-    }
-  }
-  return s2.remaining -= l2.length, l2;
-}
-function de(e2, t2, n2, r2, i2) {
-  let a2 = e2.split(/\.\./), o2 = [];
-  if (a2[0] === void 0 || a2[1] === void 0) return o2;
-  let s2 = v(a2[0]), c2 = v(a2[1]), l2 = Math.max(a2[0].length, a2[1].length), u2 = a2.length === 3 && a2[2] !== void 0 ? Math.max(Math.abs(v(a2[2])), 1) : 1, d2 = ue;
-  c2 < s2 && (u2 *= -1, d2 = w);
-  let f2 = C(a2[0]) || C(a2[1]), p2 = f2 ? l2 : 1, m2 = 0;
-  for (let e3 = s2; d2(e3, c2) && o2.length < n2; e3 += u2) {
-    if (i2.remaining -= p2, i2.remaining < 0) return;
-    let n3;
-    if (t2) (n3 = String.fromCharCode(e3)) === `\\` && (n3 = ``);
-    else if (n3 = String(e3), f2) {
-      let t3 = l2 - n3.length;
-      if (t3 > 0) {
-        let r3 = Array(t3 + 1).join(`0`);
-        n3 = e3 < 0 ? `-` + r3 + n3.slice(1) : r3 + n3;
-      }
-    }
-    if (m2 + n3.length > r2) break;
-    o2.push(n3), m2 += n3.length;
-  }
-  return o2;
-}
-function E(e2, t2, n2, r2, i2, a2, s2, c2) {
-  if (s2.remaining -= 16, i2 > r2) return [e2];
-  let l2 = [``], u2 = [], d2 = 0, f2 = false, p2 = true, m2 = e2, h2 = false, g2 = false, _2 = ``;
-  for (; ; ) {
-    let v2 = ee(e2, m2, s2);
-    if (!v2) {
-      let r3 = _2 + e2;
-      return T(l2, u2, r3, [``], t2, n2, f2, s2);
-    }
-    v2.unmatched && (m2 = te(m2, s2));
-    let y2 = _2 + v2.pre, b2 = () => T(l2, u2, y2 + `{` + v2.body + `}` + v2.post, [``], t2, n2, f2, s2);
-    if (/\$$/.test(v2.pre)) {
-      _2 = ``;
-      let r3 = [];
-      if (l2 = T(l2, u2, y2 + `{` + v2.body + `}`, [``], t2, n2, f2 && !v2.post.length, s2, r3), u2 = r3, p2 = false, !v2.post.length) break;
-      e2 = v2.post, m2 = m2.slice(v2.end + 1);
-      continue;
-    }
-    let S2 = re.test(v2.body), ce2 = ie.test(v2.body), C2 = S2 || ce2, ue2 = v2.body.indexOf(`,`) >= 0, w2;
-    if (!C2 && !ue2) {
-      let x2 = ae(v2.body, r2 - i2, s2);
-      if (s2.remaining < 0) return b2();
-      if (v2.post.length && x2 !== `topLevelSeq`) {
-        if (!h2 && d2 < a2) {
-          if (ne(v2.post, s2)) {
-            d2++, s2.rewrote = true, e2 = v2.pre + `{` + v2.body + o + v2.post, m2 = m2.slice(0, v2.end) + o + m2.slice(v2.end + 1), c2 = true;
-            continue;
-          }
-          if (s2.remaining < 0) return b2();
-          h2 = true;
-        }
-        if (!g2) {
-          let t3 = oe(v2.post, s2);
-          if (s2.remaining < 0) return b2();
-          if (t3 >= 0) {
-            p2 = false, _2 = y2 + `{` + v2.body + `}` + v2.post.slice(0, t3 + 1), e2 = v2.post.slice(t3 + 1), m2 = m2.slice(v2.end + 1 + t3 + 1);
-            continue;
-          }
-          g2 = true;
-        }
-      }
-      if (x2 === `nestedSeq`) {
-        let o2 = E(v2.body, t2, n2, r2, i2 + 1, a2, s2, false);
-        if (s2.remaining < 0) return b2();
-        _2 = ``, p2 = false;
-        let c3 = [], d3 = T(l2, u2, y2, o2.map(le), t2, n2, f2 && !v2.post.length, s2, c3);
-        if (s2.remaining < 0) return b2();
-        if (l2 = d3, u2 = c3, !v2.post.length) break;
-        e2 = v2.post, m2 = m2.slice(v2.end + 1);
-        continue;
-      }
-      p2 = false, _2 = y2 + `{` + v2.body + `}`, e2 = v2.post, m2 = m2.slice(v2.end + 1);
-      continue;
-    }
-    if (_2 = ``, p2 &&= (f2 = c2 && !C2, false), C2) {
-      if (!(w2 = de(v2.body, ce2, t2, n2, s2))) return b2();
-    } else {
-      let o2 = se(v2.body, s2);
-      if (!o2) return b2();
-      if (o2.length === 1 && o2[0] !== void 0) {
-        if (o2 = E(o2[0], t2, n2, r2, i2 + 1, a2, s2, false).map(le), s2.remaining < 0) return b2();
-        if (o2.length === 1) {
-          let r3 = [], i3 = T(l2, u2, y2 + o2[0], [``], t2, n2, f2 && !v2.post.length, s2, r3);
-          if (s2.remaining < 0) return b2();
-          if (l2 = i3, u2 = r3, !v2.post.length) break;
-          e2 = v2.post, m2 = m2.slice(v2.end + 1);
-          continue;
-        }
-      }
-      let c3 = f2 && !v2.post.length && !y2;
-      for (let e3 = 0; c3 && e3 < l2.length; e3++) l2[e3] && (c3 = false);
-      w2 = [];
-      let d3 = 0;
-      e: for (let e3 = 0; e3 < o2.length; e3++) {
-        let l3 = E(o2[e3], t2, n2, r2, i2 + 1, a2, s2, false);
-        if (s2.remaining < 0) return b2();
-        for (let e4 = 0; e4 < l3.length; e4++) {
-          let r3 = l3[e4];
-          if (c3 && !r3) continue;
-          let i3 = x(r3, s2);
-          if (w2.length >= t2 || d3 + i3 > n2) break e;
-          w2.push(r3), d3 += i3;
-        }
-      }
-    }
-    let D2 = [], et2 = T(l2, u2, y2, w2, t2, n2, f2 && !v2.post.length, s2, D2);
-    if (s2.remaining < 0) return b2();
-    if (l2 = et2, u2 = D2, !v2.post.length) break;
-    e2 = v2.post, m2 = m2.slice(v2.end + 1);
-  }
-  return l2;
-}
-var D = (e2, t2) => e2 === t2 ? { t: `lit`, ch: String(e2) } : { t: `class`, re: RegExp(`^[${e2}-${t2}]$`) };
-var et = (e2, t2) => t2.map((t3) => [D(e2, e2), ...t3]);
-var O = (e2, t2) => {
-  let n2 = 0;
-  for (; n2 < e2.length && e2[n2] === t2[n2]; ) n2++;
-  if (n2) {
-    let r3 = Array.from(e2.slice(0, n2), (e3) => D(+e3, +e3));
-    return O(e2.slice(n2), t2.slice(n2)).map((e3) => [...r3, ...e3]);
-  }
-  if (!e2) return [[]];
-  let r2 = +e2[0], i2 = +t2[0], a2 = e2.slice(1), o2 = t2.slice(1), s2 = `0`.repeat(a2.length), c2 = `9`.repeat(a2.length), l2 = [];
-  a2 !== s2 && l2.push(...et(r2++, O(a2, c2)));
-  let u2 = o2 === c2 ? [] : et(i2--, O(s2, o2));
-  return r2 <= i2 && l2.push([D(r2, i2), ...Array.from(a2, () => D(0, 9))]), l2.push(...u2), l2;
+    },
+    filter: (pattern, options = {}) => orig.filter(pattern, ext(def, options)),
+    defaults: (options) => orig.defaults(ext(def, options)),
+    makeRe: (pattern, options = {}) => orig.makeRe(pattern, ext(def, options)),
+    braceExpand: (pattern, options = {}) => orig.braceExpand(pattern, ext(def, options)),
+    match: (list, pattern, options = {}) => orig.match(list, pattern, ext(def, options)),
+    sep: orig.sep,
+    GLOBSTAR
+  });
 };
-var tt = (e2, t2, n2) => {
-  if (n2) return O(String(e2).padStart(n2, `0`), String(t2).padStart(n2, `0`));
-  let r2 = [];
-  for (let n3 = String(e2).length; n3 <= String(t2).length; n3++) {
-    let i2 = Math.max(e2, n3 === 1 ? 0 : 10 ** (n3 - 1)), a2 = Math.min(t2, 10 ** n3 - 1);
-    r2.push(...O(String(i2), String(a2)));
+minimatch.defaults = defaults;
+var braceExpand = (pattern, options = {}) => {
+  assertValidPattern(pattern);
+  if (options.nobrace || !/\{(?:(?!\{).)*\}/.test(pattern)) {
+    return [pattern];
   }
-  return r2;
+  return (0, import_brace_expansion.default)(pattern);
 };
-var nt = (e2, t2) => {
-  let n2 = Number(e2), r2 = Number(t2);
-  if (!Number.isSafeInteger(n2) || !Number.isSafeInteger(r2)) return;
-  n2 > r2 && ([n2, r2] = [r2, n2]);
-  let i2 = /^-?0\d/.test(e2) || /^-?0\d/.test(t2) ? Math.max(e2.length, t2.length) : 0, a2 = [];
-  if (n2 < 0) {
-    let e3 = tt(Math.max(-r2, 1), -n2, i2 && i2 - 1);
-    a2.push(...e3.map((e4) => [{ t: `lit`, ch: `-` }, ...e4]));
+minimatch.braceExpand = braceExpand;
+var MAX_PATTERN_LENGTH = 1024 * 64;
+var assertValidPattern = (pattern) => {
+  if (typeof pattern !== "string") {
+    throw new TypeError("invalid pattern");
   }
-  return r2 >= 0 && a2.push(...tt(Math.max(n2, 0), r2, i2)), a2;
-};
-var rt = { "[:alnum:]": [`\\p{L}\\p{Nl}\\p{Nd}`], "[:alpha:]": [`\\p{L}\\p{Nl}`], "[:ascii:]": [`\\x00-\\x7f`], "[:blank:]": [`\\p{Zs}\\t`], "[:cntrl:]": [`\\p{Cc}`], "[:digit:]": [`\\p{Nd}`], "[:graph:]": [`\\p{Z}\\p{C}`, true], "[:lower:]": [`\\p{Ll}`], "[:print:]": [`\\p{C}`, true], "[:punct:]": [`\\p{P}\\p{S}`], "[:space:]": [`\\p{Z}\\t\\r\\n\\v\\f`], "[:upper:]": [`\\p{Lu}`], "[:word:]": [`\\p{L}\\p{Nl}\\p{Nd}\\p{Pc}`], "[:xdigit:]": [`A-Fa-f0-9`] };
-var k = (e2) => e2.replace(/[[\]\\^-]/g, `\\$&`);
-var it = /$./;
-var at = /^./su;
-var ot = (e2, t2, n2 = false, r2) => {
-  let i2 = (e3) => {
-    let t3 = r2 ? e3.normalize(r2) : e3;
-    return [...t3].length === 1 ? t3 : e3;
-  }, a2 = t2;
-  if (e2.charAt(a2) !== `[`) throw Error(`not in a brace expression`);
-  let o2 = [], s2 = [], c2 = a2 + 1, l2 = false, u2 = false, d2 = false, f2 = a2, p2 = ``, m2 = false;
-  e: for (; c2 < e2.length; ) {
-    let t3 = String.fromCodePoint(e2.codePointAt(c2));
-    if ((t3 === `!` || t3 === `^`) && c2 === a2 + 1) {
-      d2 = true, c2++;
-      continue;
-    }
-    if (t3 === `]` && l2 && !u2) {
-      f2 = c2 + 1;
-      break;
-    }
-    if (l2 = true, t3 === `\\` && !u2) {
-      u2 = true, c2++;
-      continue;
-    }
-    if (t3 === `[` && !u2) {
-      for (let [t4, [n4, r3]] of Object.entries(rt)) if (e2.startsWith(t4, c2)) {
-        p2 && (m2 = true), c2 += t4.length, r3 ? s2.push(n4) : o2.push(n4);
-        continue e;
-      }
-    }
-    u2 = false;
-    let n3 = i2(t3);
-    p2 ? (n3.codePointAt(0) > p2.codePointAt(0) ? o2.push(k(p2) + `-` + k(n3)) : n3 === p2 && o2.push(k(n3)), p2 = ``, c2 += t3.length) : e2.startsWith(`-]`, c2 + t3.length) ? (o2.push(k(n3 + `-`)), c2 += t3.length + 1) : e2.startsWith(`-`, c2 + t3.length) ? (p2 = n3, c2 += t3.length + 1) : (o2.push(k(n3)), c2 += t3.length);
-  }
-  if (f2 < c2) return [it, 0];
-  if (m2 || !o2.length && !s2.length) return [d2 && !m2 ? at : it, f2 - a2];
-  let h2 = `[` + (d2 ? `^` : ``) + o2.join(``) + `]`, g2 = `[` + (d2 ? `` : `^`) + s2.join(``) + `]`, _2 = `^` + (o2.length && s2.length ? `(` + h2 + `|` + g2 + `)` : o2.length ? h2 : g2);
-  return [new RegExp(_2, n2 ? `iu` : `u`), f2 - a2];
-};
-var st = { t: `match`, id: 0 };
-var A = (e2) => ({ t: `lit`, ch: e2 });
-var ct = (e2) => e2.replace(/[\\^$.*+?()[\]{}|/]/g, `\\$&`);
-var lt = (e2) => RegExp(`^${ct(e2)}$`, `iu`);
-var j = /* @__PURE__ */ new Map();
-var ut = (e2) => {
-  let t2 = j.get(e2);
-  return t2 || (t2 = lt(e2), j.size >= 1e3 && j.clear(), j.set(e2, t2)), t2;
-};
-var dt = (e2, t2) => {
-  if (t2 === e2.ch) return true;
-  if (!e2.re) return false;
-  let n2 = t2.charCodeAt(0);
-  if (n2 >= 128) return e2.re.test(t2);
-  let r2 = e2.ascii ??= /* @__PURE__ */ new Uint8Array(128);
-  return r2[n2] ||= e2.re.test(t2) ? 1 : 2, r2[n2] === 1;
-};
-var en = (e2, t2, n2, r2, i2) => {
-  let a2 = [];
-  for (let o2 = 0; o2 < e2.length; ) {
-    let s2 = String.fromCodePoint(e2.codePointAt(o2));
-    if (i2) {
-      let t3 = s2 === `\\` && e2.startsWith(i2, o2 + 1) ? 1 : 0;
-      if (t3 || s2 === i2) {
-        let n3 = o2 + t3 + i2.length, r3 = e2.indexOf(i2, n3), s3 = /^(-?\d+)\.\.(-?\d+)$/.exec(e2.slice(n3, r3)), c2 = r3 !== -1 && s3 && nt(s3[1], s3[2]);
-        if (c2) {
-          a2.push({ t: `ext`, type: `@`, alts: c2 }), o2 = r3 + i2.length;
-          continue;
-        }
-      }
-    }
-    if (s2 === `\\`) {
-      let t3 = e2.codePointAt(o2 + 1), n3 = t3 === void 0 ? s2 : String.fromCodePoint(t3);
-      a2.push(A(n3)), o2 += 1 + n3.length;
-    } else {
-      if (s2 === `[`) {
-        let [n3, i3] = ot(e2, o2, t2, r2);
-        if (i3) {
-          a2.push({ t: `class`, re: n3 }), o2 += i3;
-          continue;
-        }
-      }
-      !n2 && `!?+*@`.includes(s2) && e2[o2 + 1] === `(` ? (a2.push({ t: `open`, type: s2 }), o2 += 2) : (a2.push(!n2 && s2 === `|` ? { t: `bar` } : !n2 && s2 === `)` ? { t: `close` } : s2 === `*` ? { t: `star` } : s2 === `?` ? { t: `any` } : A(s2)), o2 += s2.length);
-    }
-  }
-  return a2;
-};
-var tn = (e2) => {
-  let t2 = /* @__PURE__ */ new Map(), n2 = [];
-  return e2.forEach((e3, r2) => {
-    e3.t === `open` ? n2.push(r2) : e3.t === `close` && n2.length && t2.set(n2.pop(), r2);
-  }), t2;
-};
-var nn = (e2, t2, n2, r2, i2) => {
-  let a2 = [], o2 = [a2];
-  for (let s2 = n2; s2 < r2; s2++) {
-    let n3 = e2[s2], r3 = t2.get(s2);
-    if (n3.t === `open` && r3 !== void 0) {
-      let i3 = nn(e2, t2, s2 + 1, r3, false);
-      a2.push({ t: `ext`, type: n3.type, alts: i3 }), s2 = r3;
-    } else n3.t === `bar` && !i2 ? o2.push(a2 = []) : n3.t === `open` ? a2.push(A(n3.type), A(`(`)) : n3.t === `bar` ? a2.push(A(`|`)) : n3.t === `close` ? a2.push(A(`)`)) : a2.push(n3);
-  }
-  return o2;
-};
-var rn = (e2, t2) => {
-  let n2 = [], r2 = ``, i2 = () => {
-    for (let e3 of r2.normalize(t2)) n2.push(A(e3));
-    r2 = ``;
-  };
-  for (let a2 of e2) a2.t === `lit` ? r2 += a2.ch : (i2(), n2.push(a2.t === `ext` ? { ...a2, alts: a2.alts.map((e3) => rn(e3, t2)) } : a2));
-  return i2(), n2;
-};
-var an = (e2, t2) => {
-  let n2 = 1, r2 = (e3) => ({ t: `split`, id: n2++, out: e3 }), i2 = (e3, t3) => e3.reduceRight((e4, t4) => a2(t4, e4), t3), a2 = (e3, a3) => {
-    switch (e3.t) {
-      case `lit`:
-        let r3 = t2 ? ut(e3.ch) : void 0;
-        return { t: `lit`, id: n2++, ch: e3.ch, re: r3, next: a3 };
-      case `any`:
-      case `star`:
-        return { t: e3.t, id: n2++, next: a3 };
-      case `class`:
-        return { t: `class`, id: n2++, re: e3.re, next: a3 };
-    }
-    let o2 = (t3) => e3.alts.map((e4) => i2(e4, t3));
-    switch (e3.type) {
-      case `@`:
-        return r2(o2(a3));
-      case `?`:
-        return r2([a3, ...o2(a3)]);
-      case `!`:
-        return { t: `neg`, id: n2++, sub: r2(o2(st)), next: a3 };
-    }
-    let s2 = r2([]), c2 = r2(o2(s2));
-    return s2.out.push(a3, c2), e3.type === `*` ? s2 : c2;
-  };
-  return [i2(e2, st), n2];
-};
-var on = (e2) => {
-  let t2 = [], n2 = /* @__PURE__ */ new Set(), r2 = (e3) => e3.t === `match` ? `match` : String(e3.id), i2 = (e3, a2) => {
-    if (e3.t === `match` || n2.has(e3)) return;
-    n2.add(e3);
-    let o2 = (n3) => t2.push(`${a2}${e3.id}: ${n3}`);
-    switch (e3.t) {
-      case `split`:
-        o2(`split -> ${e3.out.map(r2).join(`, `)}`);
-        for (let t3 of e3.out) i2(t3, a2);
-        return;
-      case `neg`:
-        return o2(`!(${r2(e3.sub)}) -> ${r2(e3.next)}`), i2(e3.sub, a2 + `  `), i2(e3.next, a2);
-      case `lit`:
-        o2(`${JSON.stringify(e3.ch)} -> ${r2(e3.next)}`);
-        break;
-      case `class`:
-        o2(`${e3.re} -> ${r2(e3.next)}`);
-        break;
-      default:
-        o2(`${e3.t === `any` ? `?` : `*`} -> ${r2(e3.next)}`);
-    }
-    i2(e3.next, a2);
-  };
-  return i2(e2, ``), [`start -> ${r2(e2)}`, ...t2].join(`
-`);
-};
-var sn = class {
-  gen;
-  threads = [];
-  match = false;
-  runs = [];
-  byNeg = /* @__PURE__ */ new Map();
-  ids = [];
-  constructor(e2) {
-    this.gen = e2;
-  }
-  get dead() {
-    return !this.threads.length && !this.match && !this.runs.length;
+  if (pattern.length > MAX_PATTERN_LENGTH) {
+    throw new TypeError("pattern is too long");
   }
 };
-var cn = 0;
-var ln = 0;
-var M = (e2 = 1) => {
-  if ((cn += e2) > ln) throw RangeError(`pattern is too complex to match`);
+var SUBPARSE = /* @__PURE__ */ Symbol("subparse");
+var makeRe = (pattern, options = {}) => new Minimatch(pattern, options).makeRe();
+minimatch.makeRe = makeRe;
+var match2 = (list, pattern, options = {}) => {
+  const mm = new Minimatch(pattern, options);
+  list = list.filter((f) => mm.match(f));
+  if (mm.options.nonull && !list.length) {
+    list.push(pattern);
+  }
+  return list;
 };
-var un = (e2, t2) => {
-  if (M(), e2.ids.length !== t2.ids.length || e2.runs.length !== t2.runs.length) return false;
-  for (let n2 = 0; n2 < e2.ids.length; n2++) if (M(), e2.ids[n2] !== t2.ids[n2]) return false;
-  return e2.runs.every((e3) => t2.byNeg.get(e3.neg)?.some((t3) => un(t3.state, e3.state)));
-};
-var dn = (e2) => ({ has: new Float64Array(e2), seen: new Float64Array(e2), gen: 0 });
-var N = class {
-  dots;
-  dotStart;
-  #e;
-  constructor(e2, t2, n2) {
-    this.dots = e2, this.dotStart = t2, this.#e = n2;
-  }
-  state() {
-    return new sn(++this.#e.gen);
-  }
-  done(e2) {
-    return M(e2.threads.length + 1), e2.ids = e2.threads.map((e3) => e3.id).sort((e3, t2) => e3 - t2), e2.match && e2.ids.unshift(st.id), e2;
-  }
-  #t(e2, t2) {
-    let { seen: n2 } = this.#e;
-    return n2[t2.id] !== e2.gen && (n2[t2.id] = e2.gen, true);
-  }
-  #n(e2, t2) {
-    let { has: n2 } = this.#e;
-    return n2[t2.id] !== e2.gen && (n2[t2.id] = e2.gen, e2.threads.push(t2), true);
-  }
-  restricted(e2, t2) {
-    return t2 && (this.dots || this.dotStart && e2 === 0);
-  }
-  add(e2, t2, n2, r2) {
-    switch (M(), t2.t) {
-      case `split`:
-        if (!this.#t(e2, t2)) return;
-        for (let i3 of t2.out) this.add(e2, i3, n2, r2);
-        return;
-      case `neg`:
-        if (!this.#t(e2, t2)) return;
-        let i2 = this.state();
-        return this.add(i2, t2.sub, n2, false), this.done(i2), this.addRun(e2, { t: `run`, neg: t2, state: i2 }, n2, r2);
-      case `star`:
-        if (this.restricted(n2, r2)) return;
-        this.#n(e2, t2) && this.add(e2, t2.next, n2, r2);
-        return;
-      case `match`:
-        e2.match = true;
-        return;
-      default:
-        this.#n(e2, t2);
-    }
-  }
-  addRun(e2, t2, n2, r2) {
-    let i2 = e2.byNeg.get(t2.neg);
-    if (!i2) e2.byNeg.set(t2.neg, [t2]);
-    else {
-      for (let e3 of i2) if (un(e3.state, t2.state)) return;
-      i2.push(t2);
-    }
-    e2.runs.push(t2), t2.state.match || this.add(e2, t2.neg.next, n2, r2);
-  }
-  step(e2, t2, n2, r2) {
-    let i2 = this.state();
-    for (let a2 of e2.threads) switch (a2.t) {
-      case `lit`:
-        dt(a2, t2) && this.add(i2, a2.next, n2 + 1, r2);
-        break;
-      case `any`:
-        this.restricted(n2, r2) || this.add(i2, a2.next, n2 + 1, r2);
-        break;
-      case `class`:
-        !this.restricted(n2, r2) && a2.re.test(t2) && this.add(i2, a2.next, n2 + 1, r2);
-        break;
-      case `star`:
-        this.restricted(n2, r2) || this.add(i2, a2, n2 + 1, r2);
-    }
-    if (!this.restricted(n2, r2)) for (let a2 of e2.runs) {
-      if (a2.state.dead) {
-        this.addRun(i2, a2, n2 + 1, r2);
-        continue;
-      }
-      let e3 = this.step(a2.state, t2, n2, false);
-      this.addRun(i2, { t: `run`, neg: a2.neg, state: e3 }, n2 + 1, r2);
-    }
-    return this.done(i2);
-  }
-};
-var er = (e2) => {
-  M(e2.ids.length + 1);
-  let t2 = e2.ids.join();
-  return e2.runs.length ? `${t2}|${e2.runs.map((e3) => `${e3.neg.id}(${er(e3.state)})`).sort().join(`|`)}` : t2;
-};
-var tr = class {
-  #e;
-  #t = /* @__PURE__ */ new Map();
-  #n = 0;
-  #r;
-  #i;
-  #a;
-  #o;
-  constructor(e2, t2) {
-    this.#e = e2, this.#a = new N(false, false, t2), this.#o = new N(false, true, t2);
-  }
-  #s(e2) {
-    return { state: e2, match: e2.match, dead: e2.dead, next: /* @__PURE__ */ new Map() };
-  }
-  #c(e2) {
-    this.#n > 262144 && this.#l();
-    let t2 = er(e2), n2 = this.#t.get(t2);
-    if (n2) return n2;
-    let r2 = this.#s(e2);
-    return this.#t.set(t2, r2), this.#n += t2.length + 1, r2;
-  }
-  #l() {
-    this.#t.clear(), this.#n = 0, this.#r = void 0, this.#i = void 0;
-  }
-  start(e2) {
-    if (e2) {
-      if (this.#i) return this.#i;
-      let e3 = this.#o.state();
-      return this.#o.add(e3, this.#e, 0, true), this.#i = this.#s(this.#o.done(e3));
-    }
-    if (this.#r) return this.#r;
-    let t2 = this.#a.state();
-    return this.#a.add(t2, this.#e, 0, true), this.#r = this.#c(this.#a.done(t2));
-  }
-  next(e2, t2) {
-    let n2 = t2.charCodeAt(0), r2 = n2 < 128 ? void 0 : e2.next.get(t2);
-    if (r2) return r2;
-    let i2 = e2 === this.#i ? this.#c(this.#o.step(e2.state, t2, 0, true)) : this.#c(this.#a.step(e2.state, t2, 1, true));
-    return n2 < 128 ? (e2.ascii || (e2.ascii = Array(128), this.#n += 128), e2.ascii[n2] = i2) : e2.next.set(t2, i2), this.#n++, i2;
-  }
-};
-var nr = (e2) => {
-  let t2 = [];
-  for (let n2 = e2; n2.t !== `match`; n2 = n2.next) {
-    if (n2.t === `split` || n2.t === `neg`) return;
-    t2.push(n2);
-  }
-  return t2;
-};
-var rr = (e2, t2, n2, r2) => {
-  let i2 = e2.length - 1;
-  for (; i2 >= 0 && e2[i2].t !== `star`; ) i2--;
-  let a2 = 0, o2 = n2, s2 = -1, c2 = 0;
-  for (; o2 < r2; ) {
-    let n3 = e2[a2];
-    if (n3?.t === `star`) {
-      if (a2 === i2) {
-        let t3 = r2 - (e2.length - ++a2);
-        if (t3 < o2) return false;
-        o2 = t3, s2 = -1;
-        continue;
-      }
-      s2 = a2++, c2 = o2;
-      continue;
-    }
-    let l2 = t2[o2];
-    if (n3 && (n3.t === `any` || n3.t === `lit` && dt(n3, l2) || n3.t === `class` && n3.re.test(l2))) a2++, o2++;
-    else {
-      if (s2 === -1) return false;
-      a2 = s2 + 1, o2 = ++c2;
-    }
-  }
-  for (; e2[a2]?.t === `star`; ) a2++;
-  return a2 === e2.length;
-};
-var ir = (e2) => {
-  let t2 = 0, n2 = 0;
-  for (let r2 of e2) {
-    let [e3, i2] = ar(r2);
-    t2 += e3, n2 += i2;
-  }
-  return [t2, n2];
-};
-var ar = (e2) => {
-  if (e2.t === `star`) return [0, 1 / 0];
-  if (e2.t !== `ext`) return [1, 1];
-  if (e2.type === `!`) return [0, 1 / 0];
-  let t2 = e2.alts.map(ir), n2 = Math.min(...t2.map((e3) => e3[0])), r2 = Math.max(...t2.map((e3) => e3[1])), i2 = r2 === 0 ? 0 : 1 / 0;
-  return e2.type === `@` ? [n2, r2] : e2.type === `?` ? [0, r2] : e2.type === `*` ? [0, i2] : [n2, i2];
-};
-var or = (e2, t2, n2) => {
-  for (let r2 = 0; r2 < e2.length; r2++) if (!dt(e2[r2], t2[n2 + r2])) return false;
-  return true;
-};
-var sr = /[/\ud800-\udfff]/;
-var cr = /[\ud800-\udfff]/;
-var P = (e2) => cr.test(e2) ? [...e2] : e2;
-var lr = (e2) => {
-  if (e2.includes(`/`)) throw Error(`can only match a single path portion, got: ` + e2);
-};
-var ur = class {
-  pattern;
-  options;
-  #e;
-  #t;
-  #n;
-  #r;
-  #i;
-  #a = false;
-  #o;
-  #s;
-  #c = false;
-  #l = 0;
-  #u = 1 / 0;
-  #d = [];
-  #f = [];
-  #p;
-  #m;
-  #h = false;
-  #g;
-  #_;
-  constructor(e2, t2 = {}) {
-    if (e2.includes(`/`)) throw Error(`can only match a single path portion, got pattern: ` + e2);
-    this.pattern = e2, this.options = t2;
-    let { nocase: n2 = false, noext: r2 = false, normalize: i2 } = t2;
-    this.#_ = i2 === true ? `NFC` : i2 || void 0;
-    let a2 = /^[?*+@]\(\)$/.test(e2), o2 = en(e2, n2, r2 || a2, this.#_, t2.rangeMark), [s2] = nn(o2, tn(o2), 0, o2.length, true);
-    this.#_ && (s2 = rn(s2, this.#_));
-    let [c2, l2] = an(s2, n2);
-    if (this.#e = c2, this.#t = l2, s2.every((e3) => e3.t === `lit`)) this.#i = s2.map((e3) => e3.ch).join(``), this.#a = n2;
-    else {
-      let e3 = (e4) => e4.t === `lit` ? n2 ? { ch: e4.ch, re: ut(e4.ch) } : { ch: e4.ch } : void 0;
-      for (let t4 of s2) {
-        let n3 = e3(t4);
-        if (!n3) break;
-        this.#d.push(n3);
-      }
-      for (let t4 = s2.length - 1; t4 >= 0; t4--) {
-        let n3 = e3(s2[t4]);
-        if (!n3) break;
-        this.#f.unshift(n3);
-      }
-      this.#h = !!(this.#d.length || this.#f.length), n2 || (this.#p = this.#d.map((e4) => e4.ch).join(``), this.#m = this.#f.map((e4) => e4.ch).join(``)), this.#s = nr(this.#e)?.slice(this.#d.length, -this.#f.length || void 0), this.#c = !!this.#s?.every((e4) => e4.t === `star` || e4.t === `any`);
-      let [t3, r3] = ir(s2);
-      this.#l = t3, this.#u = r3;
-    }
-  }
-  test(e2) {
-    return this.#_ ? (lr(e2), this.#v(e2.normalize(this.#_))) : sr.test(e2) ? (lr(e2), this.#v(e2, [...e2])) : this.#v(e2, e2);
-  }
-  testUnchecked(e2) {
-    return this.#v(this.#_ ? e2.normalize(this.#_) : e2);
-  }
-  #v(e2, t2) {
-    if (this.#i !== void 0) return this.#a ? (this.#o ??= lt(this.#i)).test(e2) : e2 === this.#i;
-    let n2 = this.#l, r2 = this.#u;
-    if (t2 === void 0) {
-      let i3 = e2.length, a3 = i3 + 1 >> 1;
-      if (i3 < n2 || a3 > r2) return false;
-      (a3 < n2 || i3 > r2) && (t2 = P(e2));
-    }
-    if (t2 !== void 0 && (t2.length < n2 || t2.length > r2)) return false;
-    let i2 = this.#d.length;
-    if (this.#h) {
-      if (this.#p !== void 0 && this.#m !== void 0) {
-        if (!e2.startsWith(this.#p) || !e2.endsWith(this.#m)) return false;
-      } else {
-        t2 ??= P(e2);
-        let n3 = t2.length - this.#f.length;
-        if (!or(this.#d, t2, 0) || !or(this.#f, t2, n3)) return false;
-      }
-    }
-    let a2 = !this.options.dot && e2.startsWith(`.`);
-    if (this.#s) {
-      if (e2 === `.` || e2 === `..` || a2 && !i2) return false;
-      if (this.#c) return true;
-      t2 ??= P(e2);
-      let n3 = t2.length - this.#f.length;
-      return rr(this.#s, t2, i2, n3);
-    }
-    if (t2 ??= P(e2), cn = 0, ln = Math.min(16 * (t2.length + 1) * this.#t, 4194304), e2 === `.` || e2 === `..`) {
-      this.#n ??= dn(this.#t);
-      let e3 = this.#r ??= new N(true, false, this.#n), n3 = e3.state();
-      e3.add(n3, this.#e, 0, true);
-      let r3 = e3.done(n3);
-      for (let n4 = 0; n4 < t2.length; n4++) r3 = e3.step(r3, t2[n4], n4, true);
-      return r3.match;
-    }
-    this.#n ??= dn(this.#t);
-    let o2 = this.#g ??= new tr(this.#e, this.#n), s2 = o2.start(a2), c2 = t2 === e2;
-    for (let n3 = 0; n3 < t2.length; n3++) {
-      if (s2.dead) return false;
-      let r3 = c2 ? e2.charCodeAt(n3) : t2[n3].charCodeAt(0);
-      s2 = s2.ascii?.[r3] ?? o2.next(s2, t2[n3]);
-    }
-    return s2.match;
-  }
-  toString() {
-    return on(this.#e);
-  }
-};
-var F = (e2) => {
-  if (typeof e2 != `string`) throw TypeError(`invalid pattern`);
-  if (e2.length > 65536) throw TypeError(`pattern is too long`);
-};
-var dr = (e2, { windowsPathsNoEscape: t2 = false, allowWindowsEscape: n2, magicalBraces: r2 = false } = {}) => {
-  let i2 = t2 || n2 === false, a2 = r2 ? i2 ? e2.replace(/[?*()[\]{}]/g, `[$&]`) : e2.replace(/[?*()[\]\\{}]/g, `\\$&`) : i2 ? e2.replace(/[?*()[\]]/g, `[$&]`) : e2.replace(/[?*()[\]\\]/g, `\\$&`), o2 = a2.charAt(0);
-  return o2 === `#` ? (i2 ? `[#]` : `\\#`) + a2.slice(1) : o2 === `!` ? (i2 ? `@(!)` : `\\!`) + a2.slice(1) : a2;
-};
-var I = (e2, { windowsPathsNoEscape: t2 = false, allowWindowsEscape: n2, magicalBraces: r2 = true } = {}) => {
-  let i2 = t2 || n2 === false;
-  return i2 && e2.startsWith(`@(!)`) ? `!` + I(e2.slice(4), { windowsPathsNoEscape: i2, magicalBraces: r2 }) : r2 ? i2 ? e2.replace(/\[([^/\\])\]/gu, `$1`) : e2.replace(/\\.|\[([^/\\])\]/gu, (e3, t3) => t3 ?? e3).replace(/\\([^/])/g, `$1`) : i2 ? e2.replace(/\[([^/\\{}])\]/gu, `$1`) : e2.replace(/\\.|\[([^/\\{}])\]/gu, (e3, t3) => t3 ?? e3).replace(/\\([^/{}])/g, `$1`);
-};
-var L = 1e5;
-var R = (e2) => Number.isFinite(e2) ? e2 : void 0;
-var ei = `allowWindowsEscape`;
-var z = (e2, t2, n2) => (F(t2), !n2?.nocomment && t2.charAt(0) === `#` ? false : di(t2, n2).match(e2));
-var B = /* @__PURE__ */ new Map();
-var ti = /* @__PURE__ */ new Map();
-var ni = 0;
-var ri = 0;
-var ii = 4096;
-var ai = (e2, t2) => {
-  let n2 = 0;
-  for (let t3 of e2.globSet) if ((n2 += t3.length + 1) > ii) return n2;
-  let r2 = 0;
-  for (let t3 of e2.globParts) {
-    for (let e3 of t3) r2 += e3.length + 1;
-    if (r2 > ii) return r2;
-  }
-  return t2.length + Math.max(n2, r2);
-};
-var oi = (e2) => e2 === void 0 ? 0 : e2 ? 2 : 1;
-var si = new Map(Object.keys({ nobrace: 0, nocomment: 0, nonegate: 0, noglobstar: 0, noext: 0, nonull: 0, partial: 0, dot: 0, nocase: 0, nocaseMagicOnly: 0, magicalBraces: 0, matchBase: 0, flipNegate: 0, preserveMultipleSlashes: 0, windowsNoMagicRoot: 0 }).map((e2, t2) => [e2, 24 * 3 ** t2]));
-var V = (e2) => JSON.stringify(li(e2), (e3, t2) => typeof t2 == `string` ? `s` + t2 : typeof t2 == `number` && !Number.isFinite(t2) ? `n` + t2 : t2);
-var ci = (e2) => {
-  let t2 = 0, n2 = false;
-  for (let r2 in e2) {
-    let i2 = e2[r2];
-    switch (r2) {
-      case `windowsPathsNoEscape`:
-        i2 && (n2 = true);
-        break;
-      case ei:
-        i2 === false && (n2 = true);
-        break;
-      case `platform`: {
-        let n3 = i2 || H;
-        if (n3 === H) break;
-        if (n3 === `darwin`) t2 += 3;
-        else if (n3 === `win32`) t2 += 6;
-        else if (n3 === `linux`) t2 += 9;
-        else return V(e2);
-        break;
-      }
-      case `optimizationLevel`:
-        if (i2 === void 0) break;
-        t2 += i2 >= 2 ? 1 : i2 >= 1 ? 0 : 2;
-        break;
-      case `braceExpandMax`:
-        if ((R(i2) ?? L) !== L) return V(e2);
-        break;
-      case `maxGlobstarRecursion`:
-        if ((R(i2) ?? 200) !== 200) return V(e2);
-        break;
-      case `normalize`:
-        if (i2 !== void 0) return V(e2);
-        break;
-      default:
-        t2 += (si.get(r2) ?? 0) * oi(i2);
-    }
-  }
-  return n2 ? t2 + 12 : t2;
-};
-var li = (e2) => {
-  let t2 = /* @__PURE__ */ Object.create(null);
-  for (let n2 in e2) t2[n2] = e2[n2];
-  return t2;
-};
-var ui = {};
-var di = (e2, t2) => {
-  t2 ||= ui;
-  let n2 = ci(t2), r2 = B.get(n2)?.get(e2);
-  if (r2) return r2;
-  r2 = ti.get(n2)?.get(e2) ?? new $(e2, li(t2));
-  let i2 = ai(r2, e2);
-  if (i2 > ii) return r2;
-  (ni >= 256 || ri + i2 > 32768) && (ti = B, B = /* @__PURE__ */ new Map(), ni = 0, ri = 0);
-  let a2 = B.get(n2);
-  return a2 || B.set(n2, a2 = /* @__PURE__ */ new Map()), a2.set(e2, r2), ni++, ri += i2, r2;
-};
-var H = typeof process == `object` && process ? process.env?.__MINIMATCH_TESTING_PLATFORM__ || process.platform : `posix`;
-var ea = { win32: { sep: `\\` }, posix: { sep: `/` } };
-var ta = H === `win32` ? ea.win32.sep : ea.posix.sep;
-z.sep = ta;
-var U = /* @__PURE__ */ Symbol(`globstar **`);
-z.GLOBSTAR = U;
-var na = (e2, t2) => {
-  let n2;
-  return (r2) => (n2 ??= di(e2, t2)).match(r2);
-};
-z.filter = na;
-var W = (e2, t2 = {}) => {
-  let n2 = {};
-  for (let r2 of [e2, t2]) for (let e3 in r2) {
-    let t3 = r2[e3];
-    e3 === `__proto__` ? Object.assign(n2, { [e3]: t3 }) : n2[e3] = t3;
-  }
-  return n2;
-};
-var ra = (e2) => {
-  let t2 = true;
-  if (e2 && typeof e2 == `object`) for (let n3 in e2) {
-    t2 = false;
-    break;
-  }
-  if (t2) return z;
-  let n2 = z;
-  return Object.assign((t3, r2, i2 = {}) => n2(t3, r2, W(e2, i2)), { Minimatch: class extends n2.Minimatch {
-    constructor(t3, n3 = {}) {
-      super(t3, W(e2, n3));
-    }
-    static defaults(t3) {
-      return n2.defaults(W(e2, t3)).Minimatch;
-    }
-  }, unescape: (t3, r2 = {}) => n2.unescape(t3, W(e2, r2)), escape: (t3, r2 = {}) => n2.escape(t3, W(e2, r2)), filter: (t3, r2 = {}) => n2.filter(t3, W(e2, r2)), defaults: (t3) => n2.defaults(W(e2, t3)), braceExpand: (t3, r2 = {}) => n2.braceExpand(t3, W(e2, r2)), match: (t3, r2, i2 = {}) => n2.match(t3, r2, W(e2, i2)), sep: n2.sep, GLOBSTAR: U });
-};
-z.defaults = ra;
-var G = (e2, t2 = {}) => (F(e2), t2.nobrace || !/\{(?:(?!\{).)*\}/s.test(e2) ? [e2] : ce(t2.windowsPathsNoEscape || t2[ei] === false ? e2.replace(/\\/g, `\\\\`).replace(/\[([{}])\]/g, `[\\$1]`) : e2.replace(/\\\\/g, `\\\\\\\\`), { max: R(t2.braceExpandMax) }));
-z.braceExpand = G;
-var ia = /(?<![\\$])\{(-?\d+)\.\.(-?\d+)\}/g;
-var aa = (e2, t2) => {
-  let n2 = [];
-  for (let r2 = 0; r2 < e2.length; r2++) {
-    let i2 = e2.charAt(r2);
-    if (i2 === `\\`) r2++;
-    else if (i2 === t2) {
-      if (n2.some((e3) => e3 !== `@` && e3 !== `?`)) return true;
-    } else e2.charAt(r2 + 1) === `(` && `!?+*@`.includes(i2) ? (n2.push(i2), r2++) : i2 === `)` && n2.pop();
-  }
-  return false;
-};
-var oa = (e2, t2, n2 = {}) => {
-  let r2 = new $(t2, n2);
-  return e2 = e2.filter((e3) => r2.match(e3)), r2.options.nonull && !e2.length && e2.push(t2), e2;
-};
-z.match = oa;
-var sa = (e2, t2) => {
-  let n2 = t2 + 1;
-  (e2.charAt(n2) === `!` || e2.charAt(n2) === `^`) && n2++;
-  let r2 = false;
-  for (; n2 < e2.length; n2++) {
-    let t3 = e2.charAt(n2);
-    if (t3 === `]` && r2) return n2;
-    r2 = true, t3 === `\\` && n2++;
-  }
-  return -1;
-};
-var ca = (e2, t2) => {
-  if (!t2 && /^[?*+@]\(\)$/.test(e2)) return e2;
-  let n2 = ``, r2 = false, i2 = false, a2 = false;
-  for (let o2 = 0; o2 < e2.length; o2++) {
-    let s2 = e2.charAt(o2);
-    if (s2 === `\\`) n2 += e2.charAt(++o2) || s2;
-    else if (s2 === `*` || s2 === `?`) return;
-    else if (s2 === `[`) {
-      let t3 = i2 ? -1 : sa(e2, o2);
-      if (t3 === -1) {
-        i2 = true, n2 += s2;
-        continue;
-      }
-      let a3 = e2.slice(o2 + 1, t3);
-      if (a3.startsWith(`\\`) && (a3 = a3.slice(1)), [...a3].length !== 1 || `!^`.includes(e2.charAt(o2 + 1))) return;
-      if (a3 === `.`) {
-        if (!n2) return;
-        r2 = true;
-      }
-      n2 += a3, o2 = t3;
-    } else if (!t2 && !a2 && `+@!`.includes(s2) && e2.charAt(o2 + 1) === `(`) {
-      if (e2.includes(`)`, o2 + 2)) return;
-      a2 = true, n2 += s2;
-    } else n2 += s2;
-  }
-  return r2 && K(n2) ? void 0 : n2;
-};
-var la = (e2) => {
-  let t2 = 0;
-  for (let n2 = 0; n2 < e2.length - 1; n2++) {
-    let r2 = e2.charAt(n2);
-    r2 === `\\` ? n2++ : `+@!?*`.includes(r2) && e2.charAt(n2 + 1) === `(` && (t2++, n2++);
-  }
-  return t2;
-};
-var ua = (e2) => {
-  if (la(e2) > 256) throw TypeError(`pattern has too many extglobs`);
-};
-var da = (e2) => {
-  if (/^[?*+@]\(\)$/.test(e2) || e2.includes(`[:`)) return false;
-  let t2 = 0;
-  for (let n2 = 0; n2 < e2.length; n2++) {
-    let r2 = e2.charAt(n2);
-    if (r2 === `\\`) {
-      if (++n2 === e2.length) return false;
-    } else if (r2 === `[`) {
-      let t3 = sa(e2, n2);
-      if (t3 === -1) return false;
-      n2 = t3;
-    } else if (`+@!?*`.includes(r2) && e2.charAt(n2 + 1) === `(`) t2++, n2++;
-    else if (r2 === `)`) {
-      if (!t2--) return false;
-    } else if (r2 === `|` && !t2) return false;
-  }
-  return !t2;
-};
-var eo;
-var to;
-var K = (e2) => e2 === `.` || e2 === `..`;
-var q = (e2, t2) => typeof e2 == `string` ? t2 === e2 : t2 !== `` && e2.testUnchecked(t2) && !K(t2);
-var no = (e2, t2, n2, r2, i2) => q(e2, t2) ? n2 : r2 !== void 0 && q(e2, r2) ? i2 : -1;
-var ro = /^(?:\\\.(?:\\?\.)?|\.\\\.)$/;
-var J = (e2) => typeof e2 == `string` && /^[a-z]:$/i.test(e2);
-var Y = (e2) => typeof e2 == `string` && /^unc$/i.test(e2);
-var io = (e2) => {
-  if (e2[0] !== `` || e2[1] !== ``) return -1;
-  let t2 = e2[2] === `?` ? Y(e2[3]) ? 4 : -1 : 2, n2 = e2[t2], r2 = e2[t2 + 1];
-  return t2 !== -1 && n2 !== void 0 && n2 !== `` && n2 !== U && r2 !== void 0 && r2 !== `` && r2 !== U ? t2 : -1;
-};
-var X = (e2, t2) => !K(e2) && (t2 || !e2.startsWith(`.`));
-var Z = (e2, t2, n2, r2, i2) => {
-  for (let a2 = t2; a2 < n2; ) {
-    if (e2.charCodeAt(a2) === 46) {
-      if (!r2) return true;
-      let t4 = e2.charCodeAt(a2 + 1) === 46 ? a2 + 2 : a2 + 1;
-      if (t4 >= n2 || Q(e2.charCodeAt(t4), i2)) return true;
-    }
-    let t3 = ao(e2, a2, i2);
-    if (t3 === -1) return false;
-    for (a2 = t3 + 1; a2 < n2 && Q(e2.charCodeAt(a2), i2); ) a2++;
-  }
-  return false;
-};
-var Q = (e2, t2) => t2 === `/` ? e2 === 47 : t2 === `\\` ? e2 === 92 : e2 === 47 || e2 === 92;
-var ao = (e2, t2, n2) => {
-  if (n2 !== `both`) return e2.indexOf(n2, t2);
-  let r2 = e2.indexOf(`/`, t2), i2 = e2.indexOf(`\\`, t2);
-  return r2 === -1 ? i2 : i2 === -1 ? r2 : Math.min(r2, i2);
-};
-var oo = (e2, t2, n2) => n2 === `both` ? Math.max(e2.lastIndexOf(`/`, t2), e2.lastIndexOf(`\\`, t2)) : e2.lastIndexOf(n2, t2);
-var so = {};
-var $ = class {
+minimatch.match = match2;
+var globUnescape = (s) => s.replace(/\\(.)/g, "$1");
+var charUnescape = (s) => s.replace(/\\([^-\]])/g, "$1");
+var regExpEscape = (s) => s.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, "\\$&");
+var braExpEscape = (s) => s.replace(/[[\]\\]/g, "\\$&");
+var Minimatch = class {
   options;
   set;
   pattern;
@@ -32159,513 +31712,672 @@ var $ = class {
   partial;
   globSet;
   globParts;
-  nocase;
-  isWindows;
-  platform;
-  windowsNoMagicRoot;
+  regexp;
   maxGlobstarRecursion;
-  #e;
-  #t;
-  #n;
-  #r;
-  #i = [];
-  #a = [];
-  #o = [];
-  #s = /* @__PURE__ */ new Map();
-  #c = false;
-  #l;
-  #u = /* @__PURE__ */ new WeakMap();
-  constructor(e2, t2 = {}) {
-    F(e2), t2 ||= {}, this.options = t2, this.maxGlobstarRecursion = R(t2.maxGlobstarRecursion) ?? 200, this.pattern = e2, this.platform = t2.platform || H, this.isWindows = this.platform === `win32`, this.windowsPathsNoEscape = !!t2.windowsPathsNoEscape || t2[ei] === false, this.windowsPathsNoEscape && (this.pattern = this.pattern.replace(/\\/g, `/`)), this.preserveMultipleSlashes = !!t2.preserveMultipleSlashes, this.negate = false, this.nonegate = !!t2.nonegate, this.comment = false, this.empty = false, this.partial = !!t2.partial, this.nocase = !!this.options.nocase, this.windowsNoMagicRoot = t2.windowsNoMagicRoot === void 0 ? !!(this.isWindows && this.nocase) : t2.windowsNoMagicRoot, this.globSet = [], this.globParts = [], this.set = [], this.#e = !this.preserveMultipleSlashes, this.#n = (t2.optimizationLevel ?? 1) >= 2;
-    let n2 = t2.normalize;
-    this.#r = n2 === true ? `NFC` : n2 || void 0, this.make();
-    let r2 = this.set.map((e3) => this.#f(e3));
-    this.#o = this.set.map((e3, t3) => this.#e && e3.length - 1 > r2[t3]), this.#i = this.set.map((e3, t3) => {
-      let n3 = this.#o[t3] ? e3.length - 1 : e3.length, i2 = e3.slice(r2[t3] + 1, n3).filter((e4) => typeof e4 == `string` && !!e4);
-      return [...new Set(i2)];
-    }), this.#t = this.#i.some((e3) => e3.length), this.#a = this.set.map((e3, n3) => {
-      let [i2, a2, o2] = e3;
-      if (this.#o[n3] && e3.length === 2 && i2 === U && a2 !== U) return `tail`;
-      if (this.#o[n3] && t2.matchBase && e3.length === 1 && i2 !== U && i2 !== ``) return `base`;
-      if (this.#e && r2[n3] === -1) {
-        if (e3.length === 3 && i2 === U && o2 === U && a2 !== U && a2 !== `` && this.maxGlobstarRecursion > 0) return `mid`;
-        if (e3.length === 2 && a2 === U && i2 !== U && i2 !== ``) return `head`;
-      }
-    });
+  constructor(pattern, options = {}) {
+    assertValidPattern(pattern);
+    options = options || {};
+    this.options = options;
+    this.pattern = pattern;
+    this.windowsPathsNoEscape = !!options.windowsPathsNoEscape || options.allowWindowsEscape === false;
+    if (this.windowsPathsNoEscape) {
+      this.pattern = this.pattern.replace(/\\/g, "/");
+    }
+    this.preserveMultipleSlashes = !!options.preserveMultipleSlashes;
+    this.regexp = null;
+    this.negate = false;
+    this.nonegate = !!options.nonegate;
+    this.comment = false;
+    this.empty = false;
+    this.partial = !!options.partial;
+    this.maxGlobstarRecursion = options.maxGlobstarRecursion !== void 0 ? options.maxGlobstarRecursion : 200;
+    this.globSet = [];
+    this.globParts = [];
+    this.set = [];
+    this.make();
   }
-  #d(e2) {
-    return this.#r ? e2.normalize(this.#r) : e2;
-  }
-  #f(e2) {
-    if (!this.isWindows) return -1;
-    if (J(e2[0])) return 0;
-    let t2 = e2[0] === `` && e2[1] === `` && e2[2] === `?`;
-    if (t2 && J(e2[3])) return 3;
-    let n2 = io(e2);
-    return n2 === -1 ? t2 ? 2 : -1 : n2 + 1;
-  }
-  hasMagic() {
-    if (this.options.magicalBraces && this.set.length > 1) return true;
-    for (let e2 of this.set) for (let t2 of e2) if (typeof t2 != `string`) return true;
-    return false;
+  debug(..._) {
   }
   make() {
-    let e2 = this.pattern, t2 = this.options;
-    if (!t2.nocomment && e2.charAt(0) === `#`) {
+    const pattern = this.pattern;
+    const options = this.options;
+    if (!options.nocomment && pattern.charAt(0) === "#") {
       this.comment = true;
       return;
     }
-    if (!e2) {
+    if (!pattern) {
       this.empty = true;
       return;
     }
-    this.parseNegate(), this.globSet = [...new Set(this.#D())];
-    let n2 = this.globSet.map((e3) => this.#k(e3));
-    this.globParts = this.preprocess(n2), this.#c = true;
-    let r2 = this.globParts.map((e3, t3, n3) => {
-      if (this.isWindows && this.windowsNoMagicRoot) {
-        let t4 = e3[2] === `?` && Y(e3[3]) ? 6 : 4, n4 = e3[0] === `` && e3[1] === `` ? e3.slice(0, t4).map((e4, t5) => t5 === 2 && e4 === `?` ? e4 : this.#O(e4)) : [];
-        if (n4.length && !n4.includes(void 0)) return [...n4.map((e4) => this.#d(e4)), ...e3.slice(t4).map((e4) => this.parse(e4))];
-        if (J(e3[0])) return [this.#d(e3[0]), ...e3.slice(1).map((e4) => this.parse(e4))];
-      }
-      return e3.map((e4) => this.parse(e4));
-    });
-    if (this.set = r2.filter((e3) => e3.indexOf(false) === -1), this.isWindows) for (let e3 = 0; e3 < this.set.length; e3++) {
-      let t3 = this.set[e3];
-      t3[0] === `` && t3[1] === `` && this.globParts[e3][2] === `?` && (J(t3[3]) || Y(this.globParts[e3][3])) && (Y(this.globParts[e3][3]) && (t3[3] = `UNC`), t3[2] = `?`);
+    this.parseNegate();
+    this.globSet = this.braceExpand();
+    if (options.debug) {
+      this.debug = (...args) => console.error(...args);
     }
-    t2.noext || this.mergeRows(), this.#c = false, this.set.forEach((e3, t3) => {
-      for (let n3 = 0; n3 < e3.length; n3++) e3[n3] === so && (e3[n3] = this.parse(this.globParts[t3][n3]));
-    });
-  }
-  mergeRows() {
-    let e2 = true, t2 = 4 * this.set.length;
-    for (; e2 && t2 > 0; ) {
-      if (e2 = false, this.set.length < 2) return;
-      t2 -= this.set.length;
-      let { keys: n2, rekey: r2 } = this.#p(), i2 = Math.max(0, ...this.set.map((e3) => e3.length)), a2 = this.set.length + 1;
-      for (let t3 = 0; t3 < i2; t3++) {
-        let i3 = /* @__PURE__ */ new Map();
-        this.set.forEach((e3, r3) => {
-          if (!(e3[t3] instanceof ur || e3[t3] === so) || !da(this.globParts[r3][t3])) return;
-          let { pre: o3, suf: s2 } = n2[r3], c2 = o3[t3] * a2 + s2[t3 + 1], l2 = i3.get(c2);
-          l2 ? l2.push(r3) : i3.set(c2, [r3]);
-        });
-        let o2 = /* @__PURE__ */ new Set();
-        for (let e3 of i3.values()) {
-          if (e3.length < 2) continue;
-          let [n3, ...i4] = e3, a3 = `@(${e3.map((e4) => this.globParts[e4][t3]).join(`|`)})`;
-          if (!(a3.length > 65536 || la(a3) > 256)) {
-            this.globParts[n3][t3] = a3, this.set[n3][t3] = this.parse(a3), r2(n3, t3);
-            for (let e4 of i4) o2.add(e4);
-          }
-        }
-        if (o2.size) {
-          if (e2 = true, this.set = this.set.filter((e3, t4) => !o2.has(t4)), this.globParts = this.globParts.filter((e3, t4) => !o2.has(t4)), this.set.length < 2) return;
-          n2 = n2.filter((e3, t4) => !o2.has(t4));
-        }
-      }
-    }
-  }
-  #p() {
-    let e2 = /* @__PURE__ */ new Map(), t2 = (t3) => {
-      let n3 = e2.get(t3);
-      return n3 === void 0 && e2.set(t3, n3 = e2.size), n3;
-    }, n2 = this.globParts.map((e3) => e3.map(t2)), r2 = e2.size + this.globParts.length, i2 = Math.max(0, ...n2.map((e3) => e3.length)), a2 = n2.map((e3) => ({ pre: [0], suf: Array(e3.length + 1).fill(0) })), o2 = [];
-    for (let e3 = 0; e3 < i2; e3++) {
-      let t3 = /* @__PURE__ */ new Map();
-      o2.push(t3), n2.forEach((n3, i3) => {
-        if (e3 >= n3.length) return;
-        let { pre: o3 } = a2[i3], s2 = o3[e3] * r2 + n3[e3], c2 = t3.get(s2);
-        c2 === void 0 && t3.set(s2, c2 = t3.size + 1), o3.push(c2);
-      });
-    }
-    for (let e3 = i2 - 1; e3 >= 0; e3--) {
-      let t3 = /* @__PURE__ */ new Map();
-      n2.forEach((n3, i3) => {
-        if (e3 >= n3.length) return;
-        let { suf: o3 } = a2[i3], s2 = o3[e3 + 1] * r2 + n3[e3], c2 = t3.get(s2);
-        c2 === void 0 && t3.set(s2, c2 = t3.size + 1), o3[e3] = c2;
-      });
-    }
-    return { keys: a2, rekey: (e3, n3) => {
-      let i3 = this.globParts[e3], { pre: s2 } = a2[e3];
-      for (let e4 = n3; e4 < i3.length; e4++) {
-        let n4 = o2[e4], a3 = s2[e4] * r2 + t2(i3[e4]), c2 = n4.get(a3);
-        c2 === void 0 && n4.set(a3, c2 = n4.size + 1), s2[e4 + 1] = c2;
-      }
-    } };
-  }
-  preprocess(e2) {
-    if (this.pattern.includes(`\\.`)) for (let t3 of e2) for (let e3 = 0; e3 < t3.length; e3++) ro.test(t3[e3]) && (t3[e3] = t3[e3].replaceAll(`\\`, ``));
-    if (this.options.noglobstar) for (let t3 of e2) for (let e3 = 0; e3 < t3.length; e3++) t3[e3] === `**` && (t3[e3] = `*`);
-    let { optimizationLevel: t2 = 1 } = this.options;
-    return t2 >= 2 ? (e2 = this.firstPhasePreProcess(e2), e2 = this.secondPhasePreProcess(e2)) : e2 = t2 >= 1 ? this.levelOneOptimize(e2) : this.adjascentGlobstarOptimize(e2), e2;
-  }
-  adjascentGlobstarOptimize(e2) {
-    return e2.map((e3) => {
-      let t2 = -1;
-      for (; (t2 = e3.indexOf(`**`, t2 + 1)) !== -1; ) {
-        let n2 = t2;
-        for (; e3[n2 + 1] === `**`; ) n2++;
-        n2 !== t2 && e3.splice(t2, n2 - t2);
-      }
-      return e3;
-    });
-  }
-  levelOneOptimize(e2) {
-    return e2.map((e3) => {
-      let t2 = e3.length > 1 && e3[0] === ``, n2 = this.#f(e3) + 1;
-      return (e3 = e3.reduce((e4, t3) => {
-        let r2 = e4[e4.length - 1];
-        return t3 === `**` && r2 === `**` ? e4 : t3 === `..` && e4.length > n2 && r2 && r2 !== `..` && r2 !== `.` && r2 !== `**` ? (e4.pop(), e4) : (e4.push(t3), e4);
-      }, [])).length === 0 ? [``] : t2 && e3.length === 1 && e3[0] === `` ? [``, ``] : e3;
-    });
-  }
-  #m(e2) {
-    let t2 = !this.isWindows || !e2.includes(`\\`) ? `/` : e2.includes(`/`) ? `both` : `\\`, n2 = this.#e ? 0 : -1, r2 = ``, i2 = 0, a2, o2 = 0, s2 = !!this.options.dot;
-    e: for (let c2 = 0; c2 < this.set.length; c2++) {
-      let l2 = this.set[c2], u2 = l2[l2.length - 1], d2 = n2 !== -1 && this.#o[c2] && u2 !== U;
-      if (d2 && n2 === 0) {
-        let s3 = oo(e2, e2.length, t2);
-        if (i2 = s3 + 1, (r2 = e2.slice(i2)) === `` && s3 >= 0) {
-          let n3 = s3;
-          for (; n3 > 0 && Q(e2.charCodeAt(n3 - 1), t2); ) n3--;
-          o2 = n3 === 0 ? 0 : oo(e2, n3 - 1, t2) + 1, a2 = e2.slice(o2, n3);
-        }
-        let c3 = this.#n && (K(r2) || r2 === `` && a2 !== void 0 && K(a2));
-        n2 = c3 ? -1 : 1, d2 = !c3;
-      }
-      let f2 = -1;
-      if (d2 && typeof u2 == `string` && (f2 = no(u2, r2, i2, a2, o2)) === -1) continue;
-      if (this.#t) {
-        for (let t3 of this.#i[c2]) if (!e2.includes(t3)) continue e;
-      }
-      if (d2 && typeof u2 == `object` && (f2 = no(u2, r2, i2, a2, o2)) === -1) continue;
-      let p2 = this.#a[c2];
-      if (p2 === `base` && d2) return `yes`;
-      if (p2 === `tail` && d2) {
-        if (this.#n && Z(e2, 0, f2, true, t2)) return `maybe`;
-        if (!Z(e2, 0, f2, s2, t2)) return `yes`;
-      } else if (p2 === `mid` || p2 === `head`) {
-        let n3 = this.#g(e2, l2, p2 === `head`, s2, t2);
-        if (n3 !== `no`) return n3;
-      } else return `maybe`;
-    }
-    return `no`;
-  }
-  #h(e2, t2, n2) {
-    let r2 = !!this.options.dot, i2 = e2.length;
-    if (n2 === `head`) {
-      if (i2 < 2 || !q(t2[0], e2[0])) return false;
-      for (let t3 = 1; t3 < i2; t3++) if (!X(e2[t3], r2)) return false;
-      return true;
-    }
-    let a2 = t2[1];
-    if (n2 === `tail`) {
-      let t3 = i2 - 1;
-      if (!q(a2, e2[t3]) && (e2[t3] !== `` || i2 === 1 || !q(a2, e2[--t3]))) return false;
-      for (let n3 = 0; n3 < t3; n3++) if (!X(e2[n3], r2)) return false;
-      return true;
-    }
-    for (let t3 = 0; t3 < i2; t3++) {
-      if (q(a2, e2[t3]) && t3 + 1 < i2) {
-        let n3 = t3 + 1;
-        for (; n3 < i2 && X(e2[n3], r2); ) n3++;
-        if (n3 === i2) return true;
-      }
-      if (!X(e2[t3], r2)) return false;
-    }
-    return false;
-  }
-  #g(e2, t2, n2, r2, i2) {
-    if (this.#n && Z(e2, 0, e2.length, true, i2)) return `maybe`;
-    let a2 = t2[+!n2], o2 = 0;
-    for (let t3 = ao(e2, o2, i2); t3 !== -1; t3 = ao(e2, o2, i2)) {
-      let s2 = t3 + 1;
-      for (; s2 < e2.length && Q(e2.charCodeAt(s2), i2); ) s2++;
-      if ((typeof a2 == `string` ? t3 - o2 === a2.length && e2.startsWith(a2, o2) : q(a2, e2.slice(o2, t3))) && !Z(e2, s2, e2.length, r2, i2)) return `yes`;
-      if (n2 || Z(e2, o2, s2, r2, i2)) return `no`;
-      o2 = s2;
-    }
-    return `no`;
-  }
-  #_(e2) {
-    let t2 = eo;
-    return t2?.f === e2 && t2.isWindows === this.isWindows && t2.preserveMultipleSlashes === this.preserveMultipleSlashes && t2.normalize === this.#r ? t2 : void 0;
-  }
-  #v(e2) {
-    let { isWindows: t2, preserveMultipleSlashes: n2 } = this, r2 = this.#k(t2 ? e2.split(`\\`).join(`/`) : e2), i2 = this.#r;
-    return i2 && (r2 = r2.map((e3) => e3.normalize(i2))), eo = { f: e2, isWindows: t2, preserveMultipleSlashes: n2, normalize: i2, parts: r2 };
-  }
-  #y(e2, t2) {
-    return this.isWindows && t2 === 2 && e2[t2] === `.` && e2[0] === `` && e2[1] === ``;
-  }
-  #b(e2) {
-    let t2 = [...e2], n2 = false;
-    do {
-      if (n2 = false, !this.preserveMultipleSlashes) {
-        for (let e4 = 1; e4 < t2.length - 1; e4++) {
-          let r3 = t2[e4];
-          e4 === 1 && r3 === `` && t2[0] === `` || this.#y(t2, e4) || (r3 === `.` || r3 === ``) && (n2 = true, t2.splice(e4, 1), e4--);
-        }
-        t2[0] === `.` && t2.length === 2 && (t2[1] === `.` || t2[1] === ``) && (n2 = true, t2.pop());
-      }
-      let e3 = this.#f(t2) + 1, r2 = e3;
-      for (; (r2 = t2.indexOf(`..`, r2 + 1)) !== -1; ) {
-        let i2 = t2[r2 - 1];
-        i2 && i2 !== `.` && i2 !== `..` && (n2 = true, t2.splice(r2 - 1, 2), r2 = Math.max(r2 - 2, e3));
-      }
-    } while (n2);
-    return t2.length === 0 ? [``] : e2.length > 1 && e2[0] === `` && t2.length === 1 && t2[0] === `` ? [``, ``] : t2;
-  }
-  firstPhasePreProcess(e2) {
-    let t2 = R(this.options.braceExpandMax) ?? L, n2 = 0, r2 = false;
-    do {
-      r2 = false;
-      for (let i2 of e2) {
-        let a2 = i2.length > 1 && i2[0] === ``, o2 = -1;
-        for (; (o2 = i2.indexOf(`**`, o2 + 1)) !== -1; ) {
-          let a3 = o2;
-          for (; i2[a3 + 1] === `**`; ) a3++;
-          a3 > o2 && i2.splice(o2 + 1, a3 - o2);
-          let s3 = i2[o2 + 1], c3 = i2[o2 + 2], l2 = i2[o2 + 3];
-          if (s3 !== `..` || !c3 || c3 === `.` || c3 === `..` || !l2 || l2 === `.` || l2 === `..`) continue;
-          let u2 = i2.length - 1;
-          if (e2.length >= t2 || n2 + u2 > 1e6) throw RangeError(`optimizationLevel 2: too many patterns from '**/..'`);
-          r2 = true, i2.splice(o2, 1);
-          let d2 = i2.slice(0);
-          d2[o2] = `**`, n2 += u2, e2.push(d2), o2--;
-        }
-        if (!this.preserveMultipleSlashes) {
-          for (let e3 = 1; e3 < i2.length - 1; e3++) {
-            let t3 = i2[e3];
-            e3 === 1 && t3 === `` && i2[0] === `` || this.#y(i2, e3) || (t3 === `.` || t3 === ``) && (r2 = true, i2.splice(e3, 1), e3--);
-          }
-          i2[0] === `.` && i2.length === 2 && (i2[1] === `.` || i2[1] === ``) && (r2 = true, i2.pop());
-        }
-        let s2 = this.#f(i2) + 1, c2 = s2;
-        for (; (c2 = i2.indexOf(`..`, c2 + 1)) !== -1; ) {
-          let e3 = i2[c2 - 1];
-          if (e3 && e3 !== `.` && e3 !== `..` && e3 !== `**`) {
-            r2 = true;
-            let e4 = c2 === 1 && i2[c2 + 1] === `**` ? [`.`] : [];
-            i2.splice(c2 - 1, 2, ...e4), i2.length === 0 && i2.push(``), c2 = Math.max(c2 - 2, s2);
-          }
-        }
-        a2 && i2.length === 1 && i2[0] === `` && i2.push(``);
-      }
-    } while (r2);
-    return e2;
-  }
-  secondPhasePreProcess(e2) {
-    let t2 = /* @__PURE__ */ new Set(), n2 = e2.filter((e3) => {
-      let n3 = e3.join(`/`);
-      return !t2.has(n3) && (t2.add(n3), true);
-    }), r2 = /* @__PURE__ */ new Map();
-    for (let e3 of n2) {
-      let t3 = [];
-      for (let n3 = 0; n3 < e3.length; n3++) e3[n3] === `*` && t3.push(n3);
-      t3.length && r2.set(t3.join(`,`), t3);
-    }
-    return !r2.size || n2.length * r2.size > 1e5 ? n2 : n2.filter((e3) => {
-      for (let n3 of r2.values()) {
-        if (n3[n3.length - 1] >= e3.length) continue;
-        let r3 = [...e3], i2 = true, a2 = false;
-        for (let t3 of n3) {
-          let n4 = e3[t3];
-          if (n4 !== `*`) {
-            if (!this.#x(n4)) {
-              i2 = false;
-              break;
+    this.debug(this.pattern, this.globSet);
+    const rawGlobParts = this.globSet.map((s) => this.slashSplit(s));
+    if (this.options.noglobstar) {
+      this.globParts = rawGlobParts;
+    } else {
+      for (const parts of rawGlobParts) {
+        let swapped;
+        do {
+          swapped = false;
+          for (let i = 0; i < parts.length - 1; i++) {
+            if (parts[i] === "*" && parts[i - 1] === "**") {
+              parts[i] = "**";
+              parts[i - 1] = "*";
+              swapped = true;
             }
-            r3[t3] = `*`, a2 = true;
           }
-        }
-        if (i2 && a2 && t2.has(r3.join(`/`))) return false;
+        } while (swapped);
       }
-      return true;
-    });
-  }
-  #x(e2) {
-    if (!e2 || e2 === `**`) return false;
-    if (!this.#r && !e2.includes(`.`)) return true;
-    if (this.#r || /[\\[(]/.test(e2)) {
-      let t2 = ca(e2, !!this.options.noext);
-      if (t2 === void 0) return false;
-      e2 = this.#d(t2);
+      this.globParts = rawGlobParts.map((parts) => {
+        parts = parts.reduce((set2, part) => {
+          const prev = set2[set2.length - 1];
+          if (part === "**" && prev === "**") {
+            return set2;
+          }
+          if (part === "..") {
+            if (prev && prev !== ".." && prev !== "." && prev !== "**") {
+              set2.pop();
+              return set2;
+            }
+          }
+          set2.push(part);
+          return set2;
+        }, []);
+        return parts.length === 0 ? [""] : parts;
+      });
     }
-    return X(e2, !!this.options.dot);
+    this.debug(this.pattern, this.globParts);
+    let set = this.globParts.map((s, _, __) => s.map((ss) => this.parse(ss)));
+    this.debug(this.pattern, set);
+    this.set = set.filter((s) => s.indexOf(false) === -1);
+    if (isWindows2) {
+      for (let i = 0; i < this.set.length; i++) {
+        const p = this.set[i];
+        if (p[0] === "" && p[1] === "" && this.globParts[i][2] === "?" && typeof p[3] === "string" && /^[a-z]:$/i.test(p[3])) {
+          p[2] = "?";
+        }
+      }
+    }
+    this.debug(this.pattern, this.set);
   }
   parseNegate() {
-    if (this.nonegate) return;
-    let e2 = this.pattern, t2 = false, n2 = 0;
-    for (let r2 = 0; r2 < e2.length && e2.charAt(r2) === `!`; r2++) t2 = !t2, n2++;
-    n2 && (this.pattern = e2.slice(n2)), this.negate = t2;
+    if (this.nonegate)
+      return;
+    const pattern = this.pattern;
+    let negate = false;
+    let negateOffset = 0;
+    for (let i = 0; i < pattern.length && pattern.charAt(i) === "!"; i++) {
+      negate = !negate;
+      negateOffset++;
+    }
+    if (negateOffset)
+      this.pattern = pattern.slice(negateOffset);
+    this.negate = negate;
   }
-  #S(e2, t2, n2, r2) {
-    let i2 = 0, a2 = 0, o2 = this.isWindows ? io(t2) : -1, s2 = o2 === -1 ? -1 : io(n2);
-    if (s2 !== -1) {
-      let e3 = n2[s2], r3 = n2[s2 + 1];
-      typeof e3 != `string` || typeof r3 != `string` ? (i2 = o2, a2 = s2) : t2[o2].toLowerCase() === e3.toLowerCase() && t2[o2 + 1].toLowerCase() === r3.toLowerCase() && (i2 = o2 + 2, a2 = s2 + 2);
-    } else if (this.isWindows) {
-      let t3 = typeof e2[0] == `string` && /^[a-z]:$/i.test(e2[0]), r3 = !t3 && e2[0] === `` && e2[1] === `` && e2[2] === `?` && /^[a-z]:$/i.test(e2[3]), o3 = typeof n2[0] == `string` && /^[a-z]:$/i.test(n2[0]), s3 = !o3 && n2[0] === `` && n2[1] === `` && n2[2] === `?` && typeof n2[3] == `string` && /^[a-z]:$/i.test(n2[3]), c2 = r3 ? 3 : t3 ? 0 : void 0, l2 = s3 ? 3 : o3 ? 0 : void 0;
-      if (typeof c2 == `number` && typeof l2 == `number`) {
-        let [t4, r4] = [e2[c2], n2[l2]];
-        t4.toLowerCase() === r4.toLowerCase() && (a2 = l2 + 1, i2 = c2 + 1);
+  // set partial to true to test if, for example,
+  // "/a/b" matches the start of "/*/b/*/d"
+  // Partial means, if you run out of file before you run
+  // out of pattern, then that's fine, as long as all
+  // the parts match.
+  matchOne(file, pattern, partial = false) {
+    if (isWindows2) {
+      const fileUNC = file[0] === "" && file[1] === "" && file[2] === "?" && typeof file[3] === "string" && /^[a-z]:$/i.test(file[3]);
+      const patternUNC = pattern[0] === "" && pattern[1] === "" && pattern[2] === "?" && typeof pattern[3] === "string" && /^[a-z]:$/i.test(pattern[3]);
+      if (fileUNC && patternUNC) {
+        const fd = file[3];
+        const pd = pattern[3];
+        if (fd.toLowerCase() === pd.toLowerCase()) {
+          file[3] = pd;
+        }
+      } else if (patternUNC && typeof file[0] === "string") {
+        const pd = pattern[3];
+        const fd = file[0];
+        if (pd.toLowerCase() === fd.toLowerCase()) {
+          pattern[3] = fd;
+          pattern = pattern.slice(3);
+        }
+      } else if (fileUNC && typeof pattern[0] === "string") {
+        const fd = file[3];
+        if (fd.toLowerCase() === pattern[0].toLowerCase()) {
+          pattern[0] = fd;
+          file = file.slice(3);
+        }
       }
     }
-    return e2 = t2, n2.includes(U) ? this.#C(e2, n2, r2, i2, a2) : this.#E(e2, n2, r2, i2, a2);
-  }
-  #C(e2, t2, n2, r2, i2) {
-    let { head: a2, body: o2, tail: s2, segments: c2 } = this.#w(t2, n2, i2);
-    if (a2.length) {
-      let t3 = r2 + a2.length;
-      if (!this.#E(e2, a2, n2, r2, 0, t3)) return false;
-      r2 += a2.length, i2 += a2.length;
+    if (pattern.indexOf(GLOBSTAR) !== -1) {
+      return this._matchGlobstar(file, pattern, partial, 0, 0);
     }
-    let l2 = 0;
-    if (s2.length) {
-      if (s2.length + r2 > e2.length) return false;
-      let t3 = e2.length - s2.length;
-      if (this.#E(e2, s2, n2, t3, 0)) l2 = s2.length;
-      else {
-        if (e2[e2.length - 1] !== `` || r2 + s2.length === e2.length || (t3--, !this.#E(e2, s2, n2, t3, 0))) return false;
-        l2 = s2.length + 1;
+    return this._matchOne(file, pattern, partial, 0, 0);
+  }
+  _matchGlobstar(file, pattern, partial, fileIndex, patternIndex) {
+    let firstgs = -1;
+    for (let i = patternIndex; i < pattern.length; i++) {
+      if (pattern[i] === GLOBSTAR) {
+        firstgs = i;
+        break;
       }
     }
-    if (!o2.length) {
-      let t3 = !!l2;
-      for (let n3 = r2; n3 < e2.length - l2; n3++) {
-        let r3 = String(e2[n3]);
-        if (t3 = true, r3 === `.` || r3 === `..` || !this.options.dot && r3.startsWith(`.`)) return false;
+    let lastgs = -1;
+    for (let i = pattern.length - 1; i >= 0; i--) {
+      if (pattern[i] === GLOBSTAR) {
+        lastgs = i;
+        break;
       }
-      return n2 || t3;
     }
-    return !!this.#T(e2, c2, e2.length - l2, r2, 0, n2, 0, !!l2, Array(c2.length).fill(-1));
-  }
-  #w(e2, t2, n2) {
-    let r2 = this.#u.get(e2);
-    r2 || (r2 = [], this.#u.set(e2, r2));
-    let i2 = n2 * 2 + +!!t2, a2 = r2[i2];
-    if (a2) return a2;
-    let o2 = e2.indexOf(U, n2), s2 = e2.lastIndexOf(U), c2 = e2.slice(n2, o2), l2 = e2.slice(o2 + 1, t2 ? void 0 : s2), u2 = t2 ? [] : e2.slice(s2 + 1), d2 = [[[], 0]], f2 = d2[0], p2 = 0, m2 = [0];
-    for (let e3 of l2) e3 === U ? (m2.push(p2), f2 = [[], 0], d2.push(f2)) : (f2[0].push(e3), p2++);
-    d2.forEach((e3, t3) => {
-      e3[1] = p2 - m2[t3];
-    });
-    let h2 = { head: c2, body: l2, tail: u2, segments: d2 };
-    return r2[i2] = h2, h2;
-  }
-  #T(e2, t2, n2, r2, i2, a2, o2, s2, c2) {
-    let l2 = t2[i2];
-    if (!l2) {
-      if (a2) return r2 >= n2 || r2 === n2 - 1 && e2[r2] === ``;
-      for (let t3 = r2; t3 < n2; t3++) {
-        s2 = true;
-        let n3 = e2[t3];
-        if (n3 === `.` || n3 === `..` || !this.options.dot && n3.startsWith(`.`)) return false;
+    const head = pattern.slice(patternIndex, firstgs);
+    const body2 = partial ? pattern.slice(firstgs + 1) : pattern.slice(firstgs + 1, lastgs);
+    const tail = partial ? [] : pattern.slice(lastgs + 1);
+    if (head.length) {
+      const fileHead = file.slice(fileIndex, fileIndex + head.length);
+      if (!this._matchOne(fileHead, head, partial, 0, 0)) {
+        return false;
       }
-      return s2;
+      fileIndex += head.length;
     }
-    let [u2, d2] = l2, f2 = a2 ? n2 : n2 - d2;
-    for (; r2 <= f2; ) {
-      if (r2 <= c2[i2]) return false;
-      if (c2[i2] = r2, this.#E(e2, u2, a2, r2, 0, r2 + u2.length) && o2 < this.maxGlobstarRecursion) {
-        let l4 = this.#T(e2, t2, n2, r2 + u2.length, i2 + 1, a2, o2 + 1, s2, c2);
-        if (l4 !== false) return l4;
+    let fileTailMatch = 0;
+    if (tail.length) {
+      if (tail.length + fileIndex > file.length)
+        return false;
+      const tailStart = file.length - tail.length;
+      if (this._matchOne(file, tail, partial, tailStart, 0)) {
+        fileTailMatch = tail.length;
+      } else {
+        if (file[file.length - 1] !== "" || fileIndex + tail.length === file.length) {
+          return false;
+        }
+        if (!this._matchOne(file, tail, partial, tailStart - 1, 0)) {
+          return false;
+        }
+        fileTailMatch = tail.length + 1;
       }
-      if (r2 === f2) break;
-      let l3 = e2[r2];
-      if (l3 === `.` || l3 === `..` || !this.options.dot && l3.startsWith(`.`)) return false;
-      r2++;
     }
-    return a2 || null;
+    if (!body2.length) {
+      let sawSome = !!fileTailMatch;
+      for (let i = fileIndex; i < file.length - fileTailMatch; i++) {
+        const f = String(file[i]);
+        sawSome = true;
+        if (f === "." || f === ".." || !this.options.dot && f.startsWith(".")) {
+          return false;
+        }
+      }
+      return partial || sawSome;
+    }
+    const bodySegments = [[[], 0]];
+    let currentBody = bodySegments[0];
+    let nonGsParts = 0;
+    const nonGsPartsSums = [0];
+    for (const b of body2) {
+      if (b === GLOBSTAR) {
+        nonGsPartsSums.push(nonGsParts);
+        currentBody = [[], 0];
+        bodySegments.push(currentBody);
+      } else {
+        currentBody[0].push(b);
+        nonGsParts++;
+      }
+    }
+    let idx = bodySegments.length - 1;
+    const fileLength = file.length - fileTailMatch;
+    for (const b of bodySegments) {
+      b[1] = fileLength - (nonGsPartsSums[idx--] + b[0].length);
+    }
+    return !!this._matchGlobStarBodySections(file, bodySegments, fileIndex, 0, partial, 0, !!fileTailMatch);
   }
-  #E(e2, t2, n2, r2, i2, a2 = e2.length) {
-    let o2, s2, c2, l2;
-    for (o2 = r2, s2 = i2, l2 = Math.min(a2, e2.length), c2 = t2.length; o2 < l2 && s2 < c2; o2++, s2++) {
-      let r3 = t2[s2], i3 = e2[o2];
-      if (r3 === false || r3 === U) return false;
-      if (!q(r3, i3)) return n2 && i3 === `` && o2 > 0 && o2 === e2.length - 1;
+  // return false for "nope, not matching"
+  // return null for "not matching, cannot keep trying"
+  _matchGlobStarBodySections(file, bodySegments, fileIndex, bodyIndex, partial, globStarDepth, sawTail) {
+    const bs = bodySegments[bodyIndex];
+    if (!bs) {
+      for (let i = fileIndex; i < file.length; i++) {
+        sawTail = true;
+        const f = file[i];
+        if (f === "." || f === ".." || !this.options.dot && f.startsWith(".")) {
+          return false;
+        }
+      }
+      return sawTail;
     }
-    if (o2 === l2 && s2 === c2) return true;
-    if (o2 === l2) return n2;
-    if (s2 === c2) return o2 === l2 - 1 && e2[o2] === ``;
-    throw Error(`wtf?`);
+    const [body2, after] = bs;
+    while (fileIndex <= after) {
+      const m = this._matchOne(file.slice(0, fileIndex + body2.length), body2, partial, fileIndex, 0);
+      if (m && globStarDepth < this.maxGlobstarRecursion) {
+        const sub = this._matchGlobStarBodySections(file, bodySegments, fileIndex + body2.length, bodyIndex + 1, partial, globStarDepth + 1, sawTail);
+        if (sub !== false) {
+          return sub;
+        }
+      }
+      const f = file[fileIndex];
+      if (f === "." || f === ".." || !this.options.dot && f.startsWith(".")) {
+        return false;
+      }
+      fileIndex++;
+    }
+    return partial || null;
+  }
+  _matchOne(file, pattern, partial, fileIndex, patternIndex) {
+    let fi;
+    let pi;
+    let fl;
+    let pl;
+    for (fi = fileIndex, pi = patternIndex, fl = file.length, pl = pattern.length; fi < fl && pi < pl; fi++, pi++) {
+      this.debug("matchOne loop");
+      const p = pattern[pi];
+      const f = file[fi];
+      this.debug(pattern, p, f);
+      if (p === false || p === GLOBSTAR) {
+        return false;
+      }
+      let hit;
+      if (typeof p === "string") {
+        hit = f === p;
+        this.debug("string match", p, f, hit);
+      } else {
+        hit = p.test(f);
+        this.debug("pattern match", p, f, hit);
+      }
+      if (!hit)
+        return false;
+    }
+    if (fi === fl && pi === pl) {
+      return true;
+    } else if (fi === fl) {
+      return partial;
+    } else if (pi === pl) {
+      return fi === fl - 1 && file[fi] === "";
+    } else {
+      throw new Error("wtf?");
+    }
   }
   braceExpand() {
-    return G(this.pattern, this.options);
+    return braceExpand(this.pattern, this.options);
   }
-  #D() {
-    let { pattern: e2 } = this;
-    if (this.options.nobrace) return this.braceExpand();
-    let t2 = 57344;
-    for (; e2.includes(String.fromCharCode(t2)); ) if (++t2 > 63743) return this.braceExpand();
-    let n2 = String.fromCharCode(t2), r2 = false, i2 = e2.replace(ia, (e3, t3, i3) => {
-      let a3 = Number(t3), o2 = Number(i3);
-      return !Number.isSafeInteger(a3) || !Number.isSafeInteger(o2) || Math.abs(a3 - o2) + 1 < 100 ? e3 : (r2 = true, `${n2}${t3}..${i3}${n2}`);
-    });
-    if (!r2) return this.braceExpand();
-    let a2 = G(i2, this.options);
-    for (let e3 of a2) for (let t3 of e3.split(`/`)) {
-      let e4 = t3.indexOf(`[`);
-      if (e4 !== -1 && e4 < t3.lastIndexOf(n2) || !this.options.noext && aa(t3, n2)) return this.braceExpand();
+  parse(pattern, isSub) {
+    assertValidPattern(pattern);
+    const options = this.options;
+    if (pattern === "**") {
+      if (!options.noglobstar)
+        return GLOBSTAR;
+      else
+        pattern = "*";
     }
-    return this.#l = n2, a2;
-  }
-  #O(e2) {
-    let t2 = this.#l;
-    return t2 && e2.includes(t2) ? void 0 : ca(e2, !!this.options.noext);
-  }
-  parse(e2) {
-    F(e2);
-    let t2 = this.options;
-    if (e2 === `**`) return U;
-    if (e2 === ``) return ``;
-    let { nocase: n2, nocaseMagicOnly: r2, noext: i2 = false, dot: a2, normalize: o2 } = t2, s2 = this.#O(e2);
-    if (s2 !== void 0) {
-      let e3 = this.#d(s2);
-      if (!n2 || r2 || e3.toUpperCase() === e3.toLowerCase()) return e3;
-    }
-    if (this.#c) return so;
-    let c2 = this.#s.get(e2);
-    return c2 || (i2 || ua(e2), c2 = new ur(e2, { nocase: n2, noext: i2, dot: a2, normalize: o2, ...this.#l && { rangeMark: this.#l } }), this.#s.set(e2, c2)), c2;
-  }
-  #k(e2) {
-    return this.preserveMultipleSlashes ? e2.split(`/`) : this.isWindows && /^\/\/[^/]+/.test(e2) ? [``, ...e2.split(/\/+/)] : e2.split(/\/+/);
-  }
-  match(e2, t2 = this.partial) {
-    if (this.comment) return false;
-    if (this.empty) return e2 === ``;
-    if (e2 === `/` && t2) return true;
-    let n2 = this.options, r2 = this.#_(e2);
-    if (!r2) {
-      if (!t2 && !this.#r && (this.#e || this.#t) && to !== e2) {
-        to = e2;
-        let t3 = this.#m(e2);
-        if (t3 === `no`) return !n2.flipNegate && this.negate;
-        if (t3 === `yes`) return n2.flipNegate ? true : !this.negate;
+    if (pattern === "")
+      return "";
+    let m;
+    let fastTest = null;
+    if (isSub !== SUBPARSE) {
+      if (m = pattern.match(starRE)) {
+        fastTest = options.dot ? starTestDot : starTest;
+      } else if (m = pattern.match(starDotExtRE)) {
+        fastTest = (options.nocase ? options.dot ? starDotExtTestNocaseDot : starDotExtTestNocase : options.dot ? starDotExtTestDot : starDotExtTest)(m[1]);
+      } else if (m = pattern.match(qmarksRE)) {
+        fastTest = (options.nocase ? options.dot ? qmarksTestNocaseDot : qmarksTestNocase : options.dot ? qmarksTestDot : qmarksTest)(m);
+      } else if (m = pattern.match(starDotStarRE)) {
+        fastTest = options.dot ? starDotStarTestDot : starDotStarTest;
+      } else if (m = pattern.match(dotStarRE)) {
+        fastTest = dotStarTest;
       }
-      r2 = this.#v(e2);
     }
-    let i2 = r2.parts, a2 = this.#n ? r2.resolved ??= this.#b(i2) : i2, o2 = this.set, s2 = i2[i2.length - 1];
-    if (!s2) for (let e3 = i2.length - 2; !s2 && e3 >= 0; e3--) s2 = i2[e3];
-    let c2 = t2 && n2.matchBase && (!this.negate || n2.flipNegate);
-    for (let e3 = 0; e3 < o2.length; e3++) {
-      let r3 = o2[e3], l2 = t2 ? void 0 : this.#a[e3], u2 = c2 && r3.length === 1 && r3[0] !== ``;
-      if (!t2 && r3.length === 1 && r3[0] === `` ? a2.length === 1 && a2[0] === `` : u2 || (l2 === `base` ? q(r3[0], s2) : l2 ? this.#h(a2, r3, l2) : n2.matchBase && r3.length === 1 ? this.#S([s2], [s2], r3, t2) : this.#S(i2, a2, r3, t2))) return n2.flipNegate ? true : !this.negate;
+    let re = "";
+    let hasMagic = false;
+    let escaping = false;
+    const patternListStack = [];
+    const negativeLists = [];
+    let stateChar = false;
+    let inClass = false;
+    let reClassStart = -1;
+    let classStart = -1;
+    let cs;
+    let pl;
+    let sp;
+    let dotTravAllowed = pattern.charAt(0) === ".";
+    let dotFileAllowed = options.dot || dotTravAllowed;
+    const patternStart = () => dotTravAllowed ? "" : dotFileAllowed ? "(?!(?:^|\\/)\\.{1,2}(?:$|\\/))" : "(?!\\.)";
+    const subPatternStart = (p) => p.charAt(0) === "." ? "" : options.dot ? "(?!(?:^|\\/)\\.{1,2}(?:$|\\/))" : "(?!\\.)";
+    const clearStateChar = () => {
+      if (stateChar) {
+        switch (stateChar) {
+          case "*":
+            re += star;
+            hasMagic = true;
+            break;
+          case "?":
+            re += qmark;
+            hasMagic = true;
+            break;
+          default:
+            re += "\\" + stateChar;
+            break;
+        }
+        this.debug("clearStateChar %j %j", stateChar, re);
+        stateChar = false;
+      }
+    };
+    for (let i = 0, c; i < pattern.length && (c = pattern.charAt(i)); i++) {
+      this.debug("%s	%s %s %j", pattern, i, re, c);
+      if (escaping) {
+        if (c === "/") {
+          return false;
+        }
+        if (reSpecials[c]) {
+          re += "\\";
+        }
+        re += c;
+        escaping = false;
+        continue;
+      }
+      switch (c) {
+        // Should already be path-split by now.
+        /* c8 ignore start */
+        case "/": {
+          return false;
+        }
+        /* c8 ignore stop */
+        case "\\":
+          if (inClass && pattern.charAt(i + 1) === "-") {
+            re += c;
+            continue;
+          }
+          clearStateChar();
+          escaping = true;
+          continue;
+        // the various stateChar values
+        // for the "extglob" stuff.
+        case "?":
+        case "*":
+        case "+":
+        case "@":
+        case "!":
+          this.debug("%s	%s %s %j <-- stateChar", pattern, i, re, c);
+          if (inClass) {
+            this.debug("  in class");
+            if (c === "!" && i === classStart + 1)
+              c = "^";
+            re += c;
+            continue;
+          }
+          if (c === "*" && stateChar === "*")
+            continue;
+          this.debug("call clearStateChar %j", stateChar);
+          clearStateChar();
+          stateChar = c;
+          if (options.noext)
+            clearStateChar();
+          continue;
+        case "(": {
+          if (inClass) {
+            re += "(";
+            continue;
+          }
+          if (!stateChar) {
+            re += "\\(";
+            continue;
+          }
+          const plEntry = {
+            type: stateChar,
+            start: i - 1,
+            reStart: re.length,
+            open: plTypes[stateChar].open,
+            close: plTypes[stateChar].close
+          };
+          this.debug(this.pattern, "	", plEntry);
+          patternListStack.push(plEntry);
+          re += plEntry.open;
+          if (plEntry.start === 0 && plEntry.type !== "!") {
+            dotTravAllowed = true;
+            re += subPatternStart(pattern.slice(i + 1));
+          }
+          this.debug("plType %j %j", stateChar, re);
+          stateChar = false;
+          continue;
+        }
+        case ")": {
+          const plEntry = patternListStack[patternListStack.length - 1];
+          if (inClass || !plEntry) {
+            re += "\\)";
+            continue;
+          }
+          patternListStack.pop();
+          clearStateChar();
+          hasMagic = true;
+          pl = plEntry;
+          re += pl.close;
+          if (pl.type === "!") {
+            negativeLists.push(Object.assign(pl, { reEnd: re.length }));
+          }
+          continue;
+        }
+        case "|": {
+          const plEntry = patternListStack[patternListStack.length - 1];
+          if (inClass || !plEntry) {
+            re += "\\|";
+            continue;
+          }
+          clearStateChar();
+          re += "|";
+          if (plEntry.start === 0 && plEntry.type !== "!") {
+            dotTravAllowed = true;
+            re += subPatternStart(pattern.slice(i + 1));
+          }
+          continue;
+        }
+        // these are mostly the same in regexp and glob
+        case "[":
+          clearStateChar();
+          if (inClass) {
+            re += "\\" + c;
+            continue;
+          }
+          inClass = true;
+          classStart = i;
+          reClassStart = re.length;
+          re += c;
+          continue;
+        case "]":
+          if (i === classStart + 1 || !inClass) {
+            re += "\\" + c;
+            continue;
+          }
+          cs = pattern.substring(classStart + 1, i);
+          try {
+            RegExp("[" + braExpEscape(charUnescape(cs)) + "]");
+            re += c;
+          } catch (er) {
+            re = re.substring(0, reClassStart) + "(?:$.)";
+          }
+          hasMagic = true;
+          inClass = false;
+          continue;
+        default:
+          clearStateChar();
+          if (reSpecials[c] && !(c === "^" && inClass)) {
+            re += "\\";
+          }
+          re += c;
+          break;
+      }
     }
-    return !n2.flipNegate && this.negate;
+    if (inClass) {
+      cs = pattern.slice(classStart + 1);
+      sp = this.parse(cs, SUBPARSE);
+      re = re.substring(0, reClassStart) + "\\[" + sp[0];
+      hasMagic = hasMagic || sp[1];
+    }
+    for (pl = patternListStack.pop(); pl; pl = patternListStack.pop()) {
+      let tail;
+      tail = re.slice(pl.reStart + pl.open.length);
+      this.debug(this.pattern, "setting tail", re, pl);
+      tail = tail.replace(/((?:\\{2}){0,64})(\\?)\|/g, (_, $1, $2) => {
+        if (!$2) {
+          $2 = "\\";
+        }
+        return $1 + $1 + $2 + "|";
+      });
+      this.debug("tail=%j\n   %s", tail, tail, pl, re);
+      const t = pl.type === "*" ? star : pl.type === "?" ? qmark : "\\" + pl.type;
+      hasMagic = true;
+      re = re.slice(0, pl.reStart) + t + "\\(" + tail;
+    }
+    clearStateChar();
+    if (escaping) {
+      re += "\\\\";
+    }
+    const addPatternStart = addPatternStartSet[re.charAt(0)];
+    for (let n = negativeLists.length - 1; n > -1; n--) {
+      const nl = negativeLists[n];
+      const nlBefore = re.slice(0, nl.reStart);
+      const nlFirst = re.slice(nl.reStart, nl.reEnd - 8);
+      let nlAfter = re.slice(nl.reEnd);
+      const nlLast = re.slice(nl.reEnd - 8, nl.reEnd) + nlAfter;
+      const closeParensBefore = nlBefore.split(")").length;
+      const openParensBefore = nlBefore.split("(").length - closeParensBefore;
+      let cleanAfter = nlAfter;
+      for (let i = 0; i < openParensBefore; i++) {
+        cleanAfter = cleanAfter.replace(/\)[+*?]?/, "");
+      }
+      nlAfter = cleanAfter;
+      const dollar = nlAfter === "" && isSub !== SUBPARSE ? "(?:$|\\/)" : "";
+      re = nlBefore + nlFirst + nlAfter + dollar + nlLast;
+    }
+    if (re !== "" && hasMagic) {
+      re = "(?=.)" + re;
+    }
+    if (addPatternStart) {
+      re = patternStart() + re;
+    }
+    if (isSub === SUBPARSE) {
+      return [re, hasMagic];
+    }
+    if (options.nocase && !hasMagic && !options.nocaseMagicOnly) {
+      hasMagic = pattern.toUpperCase() !== pattern.toLowerCase();
+    }
+    if (!hasMagic) {
+      return globUnescape(pattern);
+    }
+    const flags = options.nocase ? "i" : "";
+    try {
+      const ext2 = fastTest ? {
+        _glob: pattern,
+        _src: re,
+        test: fastTest
+      } : {
+        _glob: pattern,
+        _src: re
+      };
+      return Object.assign(new RegExp("^" + re + "$", flags), ext2);
+    } catch (er) {
+      this.debug("invalid regexp", er);
+      return new RegExp("$.");
+    }
   }
-  static defaults(e2) {
-    return z.defaults(e2).Minimatch;
+  makeRe() {
+    if (this.regexp || this.regexp === false)
+      return this.regexp;
+    const set = this.set;
+    if (!set.length) {
+      this.regexp = false;
+      return this.regexp;
+    }
+    const options = this.options;
+    const twoStar = options.noglobstar ? star : options.dot ? twoStarDot : twoStarNoDot;
+    const flags = options.nocase ? "i" : "";
+    let re = set.map((pattern) => {
+      const pp = pattern.map((p) => typeof p === "string" ? regExpEscape(p) : p === GLOBSTAR ? GLOBSTAR : p._src);
+      pp.forEach((p, i) => {
+        const next = pp[i + 1];
+        const prev = pp[i - 1];
+        if (p !== GLOBSTAR || prev === GLOBSTAR) {
+          return;
+        }
+        if (prev === void 0) {
+          if (next !== void 0 && next !== GLOBSTAR) {
+            pp[i + 1] = "(?:\\/|" + twoStar + "\\/)?" + next;
+          } else {
+            pp[i] = twoStar;
+          }
+        } else if (next === void 0) {
+          pp[i - 1] = prev + "(?:\\/|" + twoStar + ")?";
+        } else if (next !== GLOBSTAR) {
+          pp[i - 1] = prev + "(?:\\/|\\/" + twoStar + "\\/)" + next;
+          pp[i + 1] = GLOBSTAR;
+        }
+      });
+      return pp.filter((p) => p !== GLOBSTAR).join("/");
+    }).join("|");
+    re = "^(?:" + re + ")$";
+    if (this.negate)
+      re = "^(?!" + re + ").*$";
+    try {
+      this.regexp = new RegExp(re, flags);
+    } catch (ex) {
+      this.regexp = false;
+    }
+    return this.regexp;
+  }
+  slashSplit(p) {
+    if (this.preserveMultipleSlashes) {
+      return p.split("/");
+    } else if (isWindows2 && /^\/\/[^\/]+/.test(p)) {
+      return ["", ...p.split(/\/+/)];
+    } else {
+      return p.split(/\/+/);
+    }
+  }
+  match(f, partial = this.partial) {
+    this.debug("match", f, this.pattern);
+    if (this.comment) {
+      return false;
+    }
+    if (this.empty) {
+      return f === "";
+    }
+    if (f === "/" && partial) {
+      return true;
+    }
+    const options = this.options;
+    if (path8.sep !== "/") {
+      f = f.split(path8.sep).join("/");
+    }
+    const ff = this.slashSplit(f);
+    this.debug(this.pattern, "split", ff);
+    const set = this.set;
+    this.debug(this.pattern, "set", set);
+    let filename = ff[ff.length - 1];
+    if (!filename) {
+      for (let i = ff.length - 2; !filename && i >= 0; i--) {
+        filename = ff[i];
+      }
+    }
+    for (let i = 0; i < set.length; i++) {
+      const pattern = set[i];
+      let file = ff;
+      if (options.matchBase && pattern.length === 1) {
+        file = [filename];
+      }
+      const hit = this.matchOne(file, pattern, partial);
+      if (hit) {
+        if (options.flipNegate) {
+          return true;
+        }
+        return !this.negate;
+      }
+    }
+    if (options.flipNegate) {
+      return false;
+    }
+    return this.negate;
+  }
+  static defaults(def) {
+    return minimatch.defaults(def).Minimatch;
   }
 };
-z.Minimatch = $, z.escape = dr, z.unescape = I;
+minimatch.Minimatch = Minimatch;
 
 // node_modules/@actions/glob/lib/internal-path.js
-import * as path8 from "path";
+import * as path9 from "path";
 import assert2 from "assert";
 var IS_WINDOWS6 = process.platform === "win32";
 var Path = class {
@@ -32679,12 +32391,12 @@ var Path = class {
       assert2(itemPath, `Parameter 'itemPath' must not be empty`);
       itemPath = safeTrimTrailingSeparator(itemPath);
       if (!hasRoot(itemPath)) {
-        this.segments = itemPath.split(path8.sep);
+        this.segments = itemPath.split(path9.sep);
       } else {
         let remaining = itemPath;
         let dir = dirname5(remaining);
         while (dir !== remaining) {
-          const basename5 = path8.basename(remaining);
+          const basename5 = path9.basename(remaining);
           this.segments.unshift(basename5);
           remaining = dir;
           dir = dirname5(remaining);
@@ -32693,16 +32405,16 @@ var Path = class {
       }
     } else {
       assert2(itemPath.length > 0, `Parameter 'itemPath' must not be an empty array`);
-      for (let i2 = 0; i2 < itemPath.length; i2++) {
-        let segment = itemPath[i2];
+      for (let i = 0; i < itemPath.length; i++) {
+        let segment = itemPath[i];
         assert2(segment, `Parameter 'itemPath' must not contain any empty segments`);
-        segment = normalizeSeparators2(itemPath[i2]);
-        if (i2 === 0 && hasRoot(segment)) {
+        segment = normalizeSeparators2(itemPath[i]);
+        if (i === 0 && hasRoot(segment)) {
           segment = safeTrimTrailingSeparator(segment);
           assert2(segment === dirname5(segment), `Parameter 'itemPath' root segment contains information for multiple segments`);
           this.segments.push(segment);
         } else {
-          assert2(!segment.includes(path8.sep), `Parameter 'itemPath' contains unexpected path separators`);
+          assert2(!segment.includes(path9.sep), `Parameter 'itemPath' contains unexpected path separators`);
           this.segments.push(segment);
         }
       }
@@ -32713,14 +32425,14 @@ var Path = class {
    */
   toString() {
     let result = this.segments[0];
-    let skipSlash = result.endsWith(path8.sep) || IS_WINDOWS6 && /^[A-Z]:$/i.test(result);
-    for (let i2 = 1; i2 < this.segments.length; i2++) {
+    let skipSlash = result.endsWith(path9.sep) || IS_WINDOWS6 && /^[A-Z]:$/i.test(result);
+    for (let i = 1; i < this.segments.length; i++) {
       if (skipSlash) {
         skipSlash = false;
       } else {
-        result += path8.sep;
+        result += path9.sep;
       }
-      result += this.segments[i2];
+      result += this.segments[i];
     }
     return result;
   }
@@ -32750,10 +32462,10 @@ var Pattern = class _Pattern {
     }
     pattern = _Pattern.fixupPattern(pattern, homedir2);
     this.segments = new Path(pattern).segments;
-    this.trailingSeparator = normalizeSeparators2(pattern).endsWith(path9.sep);
+    this.trailingSeparator = normalizeSeparators2(pattern).endsWith(path10.sep);
     pattern = safeTrimTrailingSeparator(pattern);
     let foundGlob = false;
-    const searchSegments = this.segments.map((x2) => _Pattern.getLiteral(x2)).filter((x2) => !foundGlob && !(foundGlob = x2 === ""));
+    const searchSegments = this.segments.map((x) => _Pattern.getLiteral(x)).filter((x) => !foundGlob && !(foundGlob = x === ""));
     this.searchPath = new Path(searchSegments).toString();
     this.rootRegExp = new RegExp(_Pattern.regExpEscape(searchSegments[0]), IS_WINDOWS7 ? "i" : "");
     this.isImplicitPattern = isImplicitPattern;
@@ -32766,7 +32478,7 @@ var Pattern = class _Pattern {
       nonegate: true
     };
     pattern = IS_WINDOWS7 ? pattern.replace(/\\/g, "/") : pattern;
-    this.minimatch = new $(pattern, minimatchOptions);
+    this.minimatch = new Minimatch(pattern, minimatchOptions);
   }
   /**
    * Matches the pattern against the specified path
@@ -32774,8 +32486,8 @@ var Pattern = class _Pattern {
   match(itemPath) {
     if (this.segments[this.segments.length - 1] === "**") {
       itemPath = normalizeSeparators2(itemPath);
-      if (!itemPath.endsWith(path9.sep) && this.isImplicitPattern === false) {
-        itemPath = `${itemPath}${path9.sep}`;
+      if (!itemPath.endsWith(path10.sep) && this.isImplicitPattern === false) {
+        itemPath = `${itemPath}${path10.sep}`;
       }
     } else {
       itemPath = safeTrimTrailingSeparator(itemPath);
@@ -32798,21 +32510,21 @@ var Pattern = class _Pattern {
   /**
    * Escapes glob patterns within a path
    */
-  static globEscape(s2) {
-    return (IS_WINDOWS7 ? s2 : s2.replace(/\\/g, "\\\\")).replace(/(\[)(?=[^/]+\])/g, "[[]").replace(/\?/g, "[?]").replace(/\*/g, "[*]");
+  static globEscape(s) {
+    return (IS_WINDOWS7 ? s : s.replace(/\\/g, "\\\\")).replace(/(\[)(?=[^/]+\])/g, "[[]").replace(/\?/g, "[?]").replace(/\*/g, "[*]");
   }
   /**
    * Normalizes slashes and ensures absolute root
    */
   static fixupPattern(pattern, homedir2) {
     assert3(pattern, "pattern cannot be empty");
-    const literalSegments = new Path(pattern).segments.map((x2) => _Pattern.getLiteral(x2));
-    assert3(literalSegments.every((x2, i2) => (x2 !== "." || i2 === 0) && x2 !== ".."), `Invalid pattern '${pattern}'. Relative pathing '.' and '..' is not allowed.`);
+    const literalSegments = new Path(pattern).segments.map((x) => _Pattern.getLiteral(x));
+    assert3(literalSegments.every((x, i) => (x !== "." || i === 0) && x !== ".."), `Invalid pattern '${pattern}'. Relative pathing '.' and '..' is not allowed.`);
     assert3(!hasRoot(pattern) || literalSegments[0], `Invalid pattern '${pattern}'. Root segment must not contain globs.`);
     pattern = normalizeSeparators2(pattern);
-    if (pattern === "." || pattern.startsWith(`.${path9.sep}`)) {
+    if (pattern === "." || pattern.startsWith(`.${path10.sep}`)) {
       pattern = _Pattern.globEscape(process.cwd()) + pattern.substr(1);
-    } else if (pattern === "~" || pattern.startsWith(`~${path9.sep}`)) {
+    } else if (pattern === "~" || pattern.startsWith(`~${path10.sep}`)) {
       homedir2 = homedir2 || os8.homedir();
       assert3(homedir2, "Unable to determine HOME directory");
       assert3(hasAbsoluteRoot(homedir2), `Expected HOME directory to be a rooted path. Actual '${homedir2}'`);
@@ -32840,26 +32552,26 @@ var Pattern = class _Pattern {
    */
   static getLiteral(segment) {
     let literal = "";
-    for (let i2 = 0; i2 < segment.length; i2++) {
-      const c2 = segment[i2];
-      if (c2 === "\\" && !IS_WINDOWS7 && i2 + 1 < segment.length) {
-        literal += segment[++i2];
+    for (let i = 0; i < segment.length; i++) {
+      const c = segment[i];
+      if (c === "\\" && !IS_WINDOWS7 && i + 1 < segment.length) {
+        literal += segment[++i];
         continue;
-      } else if (c2 === "*" || c2 === "?") {
+      } else if (c === "*" || c === "?") {
         return "";
-      } else if (c2 === "[" && i2 + 1 < segment.length) {
+      } else if (c === "[" && i + 1 < segment.length) {
         let set = "";
         let closed = -1;
-        for (let i22 = i2 + 1; i22 < segment.length; i22++) {
-          const c22 = segment[i22];
-          if (c22 === "\\" && !IS_WINDOWS7 && i22 + 1 < segment.length) {
-            set += segment[++i22];
+        for (let i2 = i + 1; i2 < segment.length; i2++) {
+          const c2 = segment[i2];
+          if (c2 === "\\" && !IS_WINDOWS7 && i2 + 1 < segment.length) {
+            set += segment[++i2];
             continue;
-          } else if (c22 === "]") {
-            closed = i22;
+          } else if (c2 === "]") {
+            closed = i2;
             break;
           } else {
-            set += c22;
+            set += c2;
           }
         }
         if (closed >= 0) {
@@ -32868,12 +32580,12 @@ var Pattern = class _Pattern {
           }
           if (set) {
             literal += set;
-            i2 = closed;
+            i = closed;
             continue;
           }
         }
       }
-      literal += c2;
+      literal += c;
     }
     return literal;
   }
@@ -32881,39 +32593,39 @@ var Pattern = class _Pattern {
    * Escapes regexp special characters
    * https://javascript.info/regexp-escaping
    */
-  static regExpEscape(s2) {
-    return s2.replace(/[[\\^$.|?*+()]/g, "\\$&");
+  static regExpEscape(s) {
+    return s.replace(/[[\\^$.|?*+()]/g, "\\$&");
   }
 };
 
 // node_modules/@actions/glob/lib/internal-search-state.js
 var SearchState = class {
-  constructor(path15, level) {
-    this.path = path15;
+  constructor(path16, level) {
+    this.path = path16;
     this.level = level;
   }
 };
 
 // node_modules/@actions/glob/lib/internal-globber.js
-var __awaiter14 = function(thisArg, _arguments, P2, generator) {
+var __awaiter14 = function(thisArg, _arguments, P, generator) {
   function adopt(value) {
-    return value instanceof P2 ? value : new P2(function(resolve3) {
+    return value instanceof P ? value : new P(function(resolve3) {
       resolve3(value);
     });
   }
-  return new (P2 || (P2 = Promise))(function(resolve3, reject) {
+  return new (P || (P = Promise))(function(resolve3, reject) {
     function fulfilled(value) {
       try {
         step(generator.next(value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function rejected(value) {
       try {
         step(generator["throw"](value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function step(result) {
@@ -32922,58 +32634,58 @@ var __awaiter14 = function(thisArg, _arguments, P2, generator) {
     step((generator = generator.apply(thisArg, _arguments || [])).next());
   });
 };
-var __asyncValues = function(o2) {
+var __asyncValues = function(o) {
   if (!Symbol.asyncIterator) throw new TypeError("Symbol.asyncIterator is not defined.");
-  var m2 = o2[Symbol.asyncIterator], i2;
-  return m2 ? m2.call(o2) : (o2 = typeof __values === "function" ? __values(o2) : o2[Symbol.iterator](), i2 = {}, verb("next"), verb("throw"), verb("return"), i2[Symbol.asyncIterator] = function() {
+  var m = o[Symbol.asyncIterator], i;
+  return m ? m.call(o) : (o = typeof __values === "function" ? __values(o) : o[Symbol.iterator](), i = {}, verb("next"), verb("throw"), verb("return"), i[Symbol.asyncIterator] = function() {
     return this;
-  }, i2);
-  function verb(n2) {
-    i2[n2] = o2[n2] && function(v2) {
+  }, i);
+  function verb(n) {
+    i[n] = o[n] && function(v) {
       return new Promise(function(resolve3, reject) {
-        v2 = o2[n2](v2), settle(resolve3, reject, v2.done, v2.value);
+        v = o[n](v), settle(resolve3, reject, v.done, v.value);
       });
     };
   }
-  function settle(resolve3, reject, d2, v2) {
-    Promise.resolve(v2).then(function(v3) {
-      resolve3({ value: v3, done: d2 });
+  function settle(resolve3, reject, d, v) {
+    Promise.resolve(v).then(function(v2) {
+      resolve3({ value: v2, done: d });
     }, reject);
   }
 };
-var __await = function(v2) {
-  return this instanceof __await ? (this.v = v2, this) : new __await(v2);
+var __await = function(v) {
+  return this instanceof __await ? (this.v = v, this) : new __await(v);
 };
 var __asyncGenerator = function(thisArg, _arguments, generator) {
   if (!Symbol.asyncIterator) throw new TypeError("Symbol.asyncIterator is not defined.");
-  var g2 = generator.apply(thisArg, _arguments || []), i2, q2 = [];
-  return i2 = Object.create((typeof AsyncIterator === "function" ? AsyncIterator : Object).prototype), verb("next"), verb("throw"), verb("return", awaitReturn), i2[Symbol.asyncIterator] = function() {
+  var g = generator.apply(thisArg, _arguments || []), i, q = [];
+  return i = Object.create((typeof AsyncIterator === "function" ? AsyncIterator : Object).prototype), verb("next"), verb("throw"), verb("return", awaitReturn), i[Symbol.asyncIterator] = function() {
     return this;
-  }, i2;
-  function awaitReturn(f2) {
-    return function(v2) {
-      return Promise.resolve(v2).then(f2, reject);
+  }, i;
+  function awaitReturn(f) {
+    return function(v) {
+      return Promise.resolve(v).then(f, reject);
     };
   }
-  function verb(n2, f2) {
-    if (g2[n2]) {
-      i2[n2] = function(v2) {
-        return new Promise(function(a2, b2) {
-          q2.push([n2, v2, a2, b2]) > 1 || resume(n2, v2);
+  function verb(n, f) {
+    if (g[n]) {
+      i[n] = function(v) {
+        return new Promise(function(a, b) {
+          q.push([n, v, a, b]) > 1 || resume(n, v);
         });
       };
-      if (f2) i2[n2] = f2(i2[n2]);
+      if (f) i[n] = f(i[n]);
     }
   }
-  function resume(n2, v2) {
+  function resume(n, v) {
     try {
-      step(g2[n2](v2));
-    } catch (e2) {
-      settle(q2[0][3], e2);
+      step(g[n](v));
+    } catch (e) {
+      settle(q[0][3], e);
     }
   }
-  function step(r2) {
-    r2.value instanceof __await ? Promise.resolve(r2.value.v).then(fulfill, reject) : settle(q2[0][2], r2);
+  function step(r) {
+    r.value instanceof __await ? Promise.resolve(r.value.v).then(fulfill, reject) : settle(q[0][2], r);
   }
   function fulfill(value) {
     resume("next", value);
@@ -32981,8 +32693,8 @@ var __asyncGenerator = function(thisArg, _arguments, generator) {
   function reject(value) {
     resume("throw", value);
   }
-  function settle(f2, v2) {
-    if (f2(v2), q2.shift(), q2.length) resume(q2[0][0], q2[0][1]);
+  function settle(f, v) {
+    if (f(v), q.shift(), q.length) resume(q[0][0], q[0][1]);
   }
 };
 var IS_WINDOWS8 = process.platform === "win32";
@@ -33044,9 +32756,9 @@ var DefaultGlobber = class _DefaultGlobber {
       const traversalChain = [];
       while (stack.length) {
         const item = stack.pop();
-        const match2 = match(patterns, item.path);
-        const partialMatch2 = !!match2 || partialMatch(patterns, item.path);
-        if (!match2 && !partialMatch2) {
+        const match3 = match(patterns, item.path);
+        const partialMatch2 = !!match3 || partialMatch(patterns, item.path);
+        if (!match3 && !partialMatch2) {
           continue;
         }
         const stats = yield __await(
@@ -33056,19 +32768,19 @@ var DefaultGlobber = class _DefaultGlobber {
         if (!stats) {
           continue;
         }
-        if (options.excludeHiddenFiles && path10.basename(item.path).match(/^\./)) {
+        if (options.excludeHiddenFiles && path11.basename(item.path).match(/^\./)) {
           continue;
         }
         if (stats.isDirectory()) {
-          if (match2 & MatchKind.Directory && options.matchDirectories) {
+          if (match3 & MatchKind.Directory && options.matchDirectories) {
             yield yield __await(item.path);
           } else if (!partialMatch2) {
             continue;
           }
           const childLevel = item.level + 1;
-          const childItems = (yield __await(fs5.promises.readdir(item.path))).map((x2) => new SearchState(path10.join(item.path, x2), childLevel));
+          const childItems = (yield __await(fs5.promises.readdir(item.path))).map((x) => new SearchState(path11.join(item.path, x), childLevel));
           stack.push(...childItems.reverse());
-        } else if (match2 & MatchKind.File) {
+        } else if (match3 & MatchKind.File) {
           yield yield __await(item.path);
         }
       }
@@ -33084,7 +32796,7 @@ var DefaultGlobber = class _DefaultGlobber {
         patterns = patterns.replace(/\r\n/g, "\n");
         patterns = patterns.replace(/\r/g, "\n");
       }
-      const lines = patterns.split("\n").map((x2) => x2.trim());
+      const lines = patterns.split("\n").map((x) => x.trim());
       for (const line of lines) {
         if (!line || line.startsWith("#")) {
           continue;
@@ -33120,7 +32832,7 @@ var DefaultGlobber = class _DefaultGlobber {
         while (traversalChain.length >= item.level) {
           traversalChain.pop();
         }
-        if (traversalChain.some((x2) => x2 === realPath)) {
+        if (traversalChain.some((x) => x === realPath)) {
           debug(`Symlink cycle detected for path '${item.path}' and realpath '${realPath}'`);
           return void 0;
         }
@@ -33132,25 +32844,25 @@ var DefaultGlobber = class _DefaultGlobber {
 };
 
 // node_modules/@actions/glob/lib/glob.js
-var __awaiter15 = function(thisArg, _arguments, P2, generator) {
+var __awaiter15 = function(thisArg, _arguments, P, generator) {
   function adopt(value) {
-    return value instanceof P2 ? value : new P2(function(resolve3) {
+    return value instanceof P ? value : new P(function(resolve3) {
       resolve3(value);
     });
   }
-  return new (P2 || (P2 = Promise))(function(resolve3, reject) {
+  return new (P || (P = Promise))(function(resolve3, reject) {
     function fulfilled(value) {
       try {
         step(generator.next(value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function rejected(value) {
       try {
         step(generator["throw"](value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function step(result) {
@@ -33169,7 +32881,7 @@ function create(patterns, options) {
 var semver3 = __toESM(require_semver2(), 1);
 import * as crypto3 from "crypto";
 import * as fs6 from "fs";
-import * as path11 from "path";
+import * as path12 from "path";
 import * as util2 from "util";
 
 // node_modules/@actions/cache/lib/internal/constants.js
@@ -33200,25 +32912,25 @@ var CacheFileSizeLimit = 10 * Math.pow(1024, 3);
 var CacheReadDeniedMessagePrefix = "cache read denied:";
 
 // node_modules/@actions/cache/lib/internal/cacheUtils.js
-var __awaiter16 = function(thisArg, _arguments, P2, generator) {
+var __awaiter16 = function(thisArg, _arguments, P, generator) {
   function adopt(value) {
-    return value instanceof P2 ? value : new P2(function(resolve3) {
+    return value instanceof P ? value : new P(function(resolve3) {
       resolve3(value);
     });
   }
-  return new (P2 || (P2 = Promise))(function(resolve3, reject) {
+  return new (P || (P = Promise))(function(resolve3, reject) {
     function fulfilled(value) {
       try {
         step(generator.next(value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function rejected(value) {
       try {
         step(generator["throw"](value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function step(result) {
@@ -33227,22 +32939,22 @@ var __awaiter16 = function(thisArg, _arguments, P2, generator) {
     step((generator = generator.apply(thisArg, _arguments || [])).next());
   });
 };
-var __asyncValues2 = function(o2) {
+var __asyncValues2 = function(o) {
   if (!Symbol.asyncIterator) throw new TypeError("Symbol.asyncIterator is not defined.");
-  var m2 = o2[Symbol.asyncIterator], i2;
-  return m2 ? m2.call(o2) : (o2 = typeof __values === "function" ? __values(o2) : o2[Symbol.iterator](), i2 = {}, verb("next"), verb("throw"), verb("return"), i2[Symbol.asyncIterator] = function() {
+  var m = o[Symbol.asyncIterator], i;
+  return m ? m.call(o) : (o = typeof __values === "function" ? __values(o) : o[Symbol.iterator](), i = {}, verb("next"), verb("throw"), verb("return"), i[Symbol.asyncIterator] = function() {
     return this;
-  }, i2);
-  function verb(n2) {
-    i2[n2] = o2[n2] && function(v2) {
+  }, i);
+  function verb(n) {
+    i[n] = o[n] && function(v) {
       return new Promise(function(resolve3, reject) {
-        v2 = o2[n2](v2), settle(resolve3, reject, v2.done, v2.value);
+        v = o[n](v), settle(resolve3, reject, v.done, v.value);
       });
     };
   }
-  function settle(resolve3, reject, d2, v2) {
-    Promise.resolve(v2).then(function(v3) {
-      resolve3({ value: v3, done: d2 });
+  function settle(resolve3, reject, d, v) {
+    Promise.resolve(v).then(function(v2) {
+      resolve3({ value: v2, done: d });
     }, reject);
   }
 };
@@ -33262,9 +32974,9 @@ function createTempDirectory() {
           baseLocation = "/home";
         }
       }
-      tempDirectory = path11.join(baseLocation, "actions", "temp");
+      tempDirectory = path12.join(baseLocation, "actions", "temp");
     }
-    const dest = path11.join(tempDirectory, crypto3.randomUUID());
+    const dest = path12.join(tempDirectory, crypto3.randomUUID());
     yield mkdirP(dest);
     return dest;
   });
@@ -33286,7 +32998,7 @@ function resolvePaths(patterns) {
         _c = _g.value;
         _e = false;
         const file = _c;
-        const relativeFile = path11.relative(workspace, file).replace(new RegExp(`\\${path11.sep}`, "g"), "/");
+        const relativeFile = path12.relative(workspace, file).replace(new RegExp(`\\${path12.sep}`, "g"), "/");
         debug(`Matched: ${relativeFile}`);
         if (relativeFile === "") {
           paths.push(".");
@@ -33982,10 +33694,10 @@ function isObject(input) {
 }
 
 // node_modules/@typespec/ts-http-runtime/dist/esm/util/error.js
-function isError(e2) {
-  if (isObject(e2)) {
-    const hasName = typeof e2.name === "string";
-    const hasMessage = typeof e2.message === "string";
+function isError(e) {
+  if (isObject(e)) {
+    const hasName = typeof e.name === "string";
+    const hasMessage = typeof e.message === "string";
     return hasName && hasMessage;
   }
   return false;
@@ -34046,8 +33758,8 @@ var Sanitizer = class {
   constructor({ additionalAllowedHeaderNames: allowedHeaderNames = [], additionalAllowedQueryParameters: allowedQueryParameters = [] } = {}) {
     allowedHeaderNames = defaultAllowedHeaderNames.concat(allowedHeaderNames);
     allowedQueryParameters = defaultAllowedQueryParameters.concat(allowedQueryParameters);
-    this.allowedHeaderNames = new Set(allowedHeaderNames.map((n2) => n2.toLowerCase()));
-    this.allowedQueryParameters = new Set(allowedQueryParameters.map((p2) => p2.toLowerCase()));
+    this.allowedHeaderNames = new Set(allowedHeaderNames.map((n) => n.toLowerCase()));
+    this.allowedQueryParameters = new Set(allowedQueryParameters.map((p) => p.toLowerCase()));
   }
   /**
    * Sanitizes an object for logging.
@@ -34121,11 +33833,11 @@ var Sanitizer = class {
       return value;
     }
     const sanitized = {};
-    for (const k2 of Object.keys(value)) {
-      if (this.allowedQueryParameters.has(k2.toLowerCase())) {
-        sanitized[k2] = value[k2];
+    for (const k of Object.keys(value)) {
+      if (this.allowedQueryParameters.has(k.toLowerCase())) {
+        sanitized[k] = value[k];
       } else {
-        sanitized[k2] = RedactedString;
+        sanitized[k] = RedactedString;
       }
     }
     return sanitized;
@@ -34193,11 +33905,11 @@ var RestError = class _RestError extends Error {
     Object.setPrototypeOf(this, _RestError.prototype);
   }
 };
-function isRestError(e2) {
-  if (e2 instanceof RestError) {
+function isRestError(e) {
+  if (e instanceof RestError) {
     return true;
   }
-  return isError(e2) && e2.name === "RestError";
+  return isError(e) && e.name === "RestError";
 }
 
 // node_modules/@typespec/ts-http-runtime/dist/esm/util/bytesEncoding.js
@@ -34220,7 +33932,7 @@ var logger = createClientLogger("ts-http-runtime");
 
 // node_modules/@typespec/ts-http-runtime/dist/esm/util/requestBodyHeaders.js
 function getHeaderPairs(headers) {
-  return Array.isArray(headers[0]) ? headers : Array.from({ length: Math.ceil(headers.length / 2) }, (_2, index) => [
+  return Array.isArray(headers[0]) ? headers : Array.from({ length: Math.ceil(headers.length / 2) }, (_, index) => [
     headers[index * 2],
     headers[index * 2 + 1]
   ]);
@@ -34620,8 +34332,8 @@ var ReportTransform = class extends Transform {
     try {
       this.progressCallback({ loadedBytes: this.loadedBytes });
       callback();
-    } catch (e2) {
-      callback(e2);
+    } catch (e) {
+      callback(e);
     }
   }
   constructor(progressCallback) {
@@ -34713,8 +34425,8 @@ function prepareRequestBody(request2, useExpectContinue) {
     return body2;
   }
   const uploadReportStream = new ReportTransform(request2.onUploadProgress);
-  uploadReportStream.on("error", (e2) => {
-    logger.error("Error in upload progress", e2);
+  uploadReportStream.on("error", (e) => {
+    logger.error("Error in upload progress", e);
   });
   if (isReadableStream(body2)) {
     pipeUploadStream(body2, uploadReportStream, request2);
@@ -34798,8 +34510,8 @@ var NodeHttpClient = class {
       const onDownloadProgress = request2.onDownloadProgress;
       if (onDownloadProgress) {
         const downloadReportStream = new ReportTransform(onDownloadProgress);
-        downloadReportStream.on("error", (e2) => {
-          logger.error("Error in download progress", e2);
+        downloadReportStream.on("error", (e) => {
+          logger.error("Error in download progress", e);
         });
         responseStream = pipeResponseStream(responseStream, downloadReportStream, abortController.signal);
       }
@@ -34837,8 +34549,8 @@ var NodeHttpClient = class {
           if (abortListener) {
             requestAbortSignal.removeEventListener("abort", abortListener);
           }
-        }).catch((e2) => {
-          logger.warning("Error when cleaning up abortListener on httpRequest", e2);
+        }).catch((e) => {
+          logger.warning("Error when cleaning up abortListener on httpRequest", e);
         });
       }
     }
@@ -35234,13 +34946,13 @@ function retryPolicy(strategies, options = { maxRetries: DEFAULT_RETRY_POLICY_CO
           logger8.info(`Retry ${retryCount}: Attempting to send request`, request2.requestId);
           response = await next(request2);
           logger8.info(`Retry ${retryCount}: Received a response from request`, request2.requestId);
-        } catch (e2) {
+        } catch (e) {
           logger8.error(`Retry ${retryCount}: Received an error from request`, request2.requestId);
-          if (!isRestError(e2)) {
-            throw e2;
+          if (!isRestError(e)) {
+            throw e;
           }
-          responseError = e2;
-          response = e2.response;
+          responseError = e;
+          response = e.response;
         }
         if (request2.abortSignal?.aborted) {
           logger8.error(`Retry ${retryCount}: Request aborted.`);
@@ -35627,8 +35339,8 @@ async function handleRedirect(next, response, maxRetries, allowCrossOriginRedire
 }
 
 // node_modules/@typespec/ts-http-runtime/dist/esm/util/typeGuards.js
-function isBlob(x2) {
-  return x2 instanceof Blob;
+function isBlob(x) {
+  return x instanceof Blob;
 }
 
 // node_modules/@typespec/ts-http-runtime/dist/esm/util/concat.js
@@ -35674,7 +35386,7 @@ function toStream(source) {
 }
 async function concat(sources) {
   return function() {
-    const streams = sources.map((x2) => typeof x2 === "function" ? x2() : x2).map(toStream);
+    const streams = sources.map((x) => typeof x === "function" ? x() : x).map(toStream);
     return Readable.from((async function* () {
       for (const stream3 of streams) {
         for await (const chunk of stream3) {
@@ -35744,7 +35456,7 @@ function assertValidBoundary(boundary) {
   if (boundary.length > maxBoundaryLength) {
     throw new Error(`Multipart boundary "${boundary}" exceeds maximum length of 70 characters`);
   }
-  if (Array.from(boundary).some((x2) => !validBoundaryCharacters.has(x2))) {
+  if (Array.from(boundary).some((x) => !validBoundaryCharacters.has(x))) {
     throw new Error(`Multipart boundary "${boundary}" contains invalid characters`);
   }
 }
@@ -35901,12 +35613,12 @@ function createAbortablePromise(buildPromise, options) {
       return rejectOnAbort();
     }
     try {
-      buildPromise((x2) => {
+      buildPromise((x) => {
         removeListeners();
-        resolve3(x2);
-      }, (x2) => {
+        resolve3(x);
+      }, (x) => {
         removeListeners();
-        reject(x2);
+        reject(x);
       });
     } catch (err) {
       reject(err);
@@ -35930,16 +35642,16 @@ function delay2(timeInMs, options) {
 }
 
 // node_modules/@azure/core-util/dist/esm/error.js
-function getErrorMessage(e2) {
-  if (isError(e2)) {
-    return e2.message;
+function getErrorMessage(e) {
+  if (isError(e)) {
+    return e.message;
   } else {
     let stringified;
     try {
-      if (typeof e2 === "object" && e2) {
-        stringified = JSON.stringify(e2);
+      if (typeof e === "object" && e) {
+        stringified = JSON.stringify(e);
       } else {
-        stringified = String(e2);
+        stringified = String(e);
       }
     } catch (err) {
       stringified = "[unable to stringify input]";
@@ -35949,8 +35661,8 @@ function getErrorMessage(e2) {
 }
 
 // node_modules/@azure/core-util/dist/esm/index.js
-function isError2(e2) {
-  return isError(e2);
+function isError2(e) {
+  return isError(e);
 }
 function randomUUID5() {
   return randomUUID4();
@@ -35965,8 +35677,8 @@ function stringToUint8Array2(value, format) {
 
 // node_modules/@azure/core-rest-pipeline/dist/esm/util/file.js
 var rawContent = /* @__PURE__ */ Symbol("rawContent");
-function hasRawContent(x2) {
-  return typeof x2[rawContent] === "function";
+function hasRawContent(x) {
+  return typeof x[rawContent] === "function";
 }
 function getRawContent(blob) {
   if (hasRawContent(blob)) {
@@ -36181,8 +35893,8 @@ function createTracingClient(options) {
 
 // node_modules/@azure/core-rest-pipeline/dist/esm/restError.js
 var RestError2 = RestError;
-function isRestError2(e2) {
-  return isRestError(e2);
+function isRestError2(e) {
+  return isRestError(e);
 }
 
 // node_modules/@azure/core-rest-pipeline/dist/esm/policies/tracingPolicy.js
@@ -36231,8 +35943,8 @@ function tryCreateTracingClient() {
       packageName: "@azure/core-rest-pipeline",
       packageVersion: SDK_VERSION2
     });
-  } catch (e2) {
-    logger2.warning(`Error when creating the TracingClient: ${getErrorMessage(e2)}`);
+  } catch (e) {
+    logger2.warning(`Error when creating the TracingClient: ${getErrorMessage(e)}`);
     return void 0;
   }
 }
@@ -36251,8 +35963,8 @@ function tryCreateSpan(tracingClient2, request2, spanAttributes) {
       request2.headers.set(key, value);
     }
     return { span, tracingContext: updatedOptions.tracingOptions.tracingContext };
-  } catch (e2) {
-    logger2.warning(`Skipping creating a tracing span due to an error: ${getErrorMessage(e2)}`);
+  } catch (e) {
+    logger2.warning(`Skipping creating a tracing span due to an error: ${getErrorMessage(e)}`);
     return void 0;
   }
 }
@@ -36266,8 +35978,8 @@ function tryProcessError(span, error2) {
       span.setAttribute("http.status_code", error2.statusCode);
     }
     span.end();
-  } catch (e2) {
-    logger2.warning(`Skipping tracing span processing due to an error: ${getErrorMessage(e2)}`);
+  } catch (e) {
+    logger2.warning(`Skipping tracing span processing due to an error: ${getErrorMessage(e)}`);
   }
 }
 function tryProcessResponse(span, response) {
@@ -36283,8 +35995,8 @@ function tryProcessResponse(span, response) {
       });
     }
     span.end();
-  } catch (e2) {
-    logger2.warning(`Skipping tracing span processing due to an error: ${getErrorMessage(e2)}`);
+  } catch (e) {
+    logger2.warning(`Skipping tracing span processing due to an error: ${getErrorMessage(e)}`);
   }
 }
 
@@ -36502,11 +36214,11 @@ var bearerTokenAuthenticationPolicyName = "bearerTokenAuthenticationPolicy";
 async function trySendRequest(request2, next) {
   try {
     return [await next(request2), void 0];
-  } catch (e2) {
-    if (isRestError2(e2) && e2.response) {
-      return [e2.response, e2];
+  } catch (e) {
+    if (isRestError2(e) && e.response) {
+      return [e.response, e];
     } else {
-      throw e2;
+      throw e;
     }
   }
 }
@@ -36583,7 +36295,7 @@ function bearerTokenAuthenticationPolicy(options) {
           let parsedClaim;
           try {
             parsedClaim = atob(claims);
-          } catch (e2) {
+          } catch (e) {
             logger8.warning(`The WWW-Authenticate header contains "claims" that cannot be parsed. Unable to perform the Continuous Access Evaluation authentication flow. Unparsable claims: ${claims}`);
             return response;
           }
@@ -36614,7 +36326,7 @@ function bearerTokenAuthenticationPolicy(options) {
               let parsedClaim;
               try {
                 parsedClaim = atob(claims);
-              } catch (e2) {
+              } catch (e) {
                 logger8.warning(`The WWW-Authenticate header contains "claims" that cannot be parsed. Unable to perform the Continuous Access Evaluation authentication flow. Unparsable claims: ${claims}`);
                 return response;
               }
@@ -36644,10 +36356,10 @@ function parseChallenges(challenges) {
   const challengeRegex = /(\w+)\s+((?:\w+=(?:"[^"]*"|[^,]*),?\s*)+)/g;
   const paramRegex = /(\w+)="([^"]*)"/g;
   const parsedChallenges = [];
-  let match2;
-  while ((match2 = challengeRegex.exec(challenges)) !== null) {
-    const scheme = match2[1];
-    const paramsString = match2[2];
+  let match3;
+  while ((match3 = challengeRegex.exec(challenges)) !== null) {
+    const scheme = match3[1];
+    const paramsString = match3[2];
     const params = {};
     let paramMatch;
     while ((paramMatch = paramRegex.exec(paramsString)) !== null) {
@@ -36662,7 +36374,7 @@ function getCaeChallengeClaims(challenges) {
     return;
   }
   const parsedChallenges = parseChallenges(challenges);
-  return parsedChallenges.find((x2) => x2.scheme === "Bearer" && x2.params.claims && x2.params.error === "insufficient_claims")?.params.claims;
+  return parsedChallenges.find((x) => x.scheme === "Bearer" && x.params.claims && x.params.error === "insufficient_claims")?.params.claims;
 }
 
 // node_modules/@azure/core-auth/dist/esm/tokenCredential.js
@@ -36743,7 +36455,7 @@ function flattenResponse(fullResponse, responseSpec) {
     };
   }
   const modelProperties = expectedBodyTypeName === "Composite" && bodyMapper.type.modelProperties || {};
-  const isPageableResponse = Object.keys(modelProperties).some((k2) => modelProperties[k2].serializedName === "");
+  const isPageableResponse = Object.keys(modelProperties).some((k) => modelProperties[k].serializedName === "");
   if (expectedBodyTypeName === "Sequence" || isPageableResponse) {
     const arrayResponse = fullResponse.parsedBody ?? [];
     for (const key of Object.keys(modelProperties)) {
@@ -36816,7 +36528,7 @@ var SerializerImpl = class {
           failValidation("Pattern", Pattern2);
         }
       }
-      if (UniqueItems && value.some((item, i2, ar2) => ar2.indexOf(item) !== i2)) {
+      if (UniqueItems && value.some((item, i, ar) => ar.indexOf(item) !== i)) {
         failValidation("UniqueItems", UniqueItems);
       }
     }
@@ -37016,20 +36728,20 @@ function splitSerializeName(prop) {
   }
   return classes;
 }
-function dateToUnixTime(d2) {
-  if (!d2) {
+function dateToUnixTime(d) {
+  if (!d) {
     return void 0;
   }
-  if (typeof d2.valueOf() === "string") {
-    d2 = new Date(d2);
+  if (typeof d.valueOf() === "string") {
+    d = new Date(d);
   }
-  return Math.floor(d2.getTime() / 1e3);
+  return Math.floor(d.getTime() / 1e3);
 }
-function unixTimeToDate(n2) {
-  if (!n2) {
+function unixTimeToDate(n) {
+  if (!n) {
     return void 0;
   }
-  return new Date(n2 * 1e3);
+  return new Date(n * 1e3);
 }
 function serializeBasicTypes(typeName, objectName, value) {
   if (value !== null && value !== void 0) {
@@ -37136,20 +36848,20 @@ function serializeSequenceType(serializer, mapper, object, objectName, isXml, op
     elementType = serializer.modelMappers[elementType.type.className] ?? elementType;
   }
   const tempArray = [];
-  for (let i2 = 0; i2 < object.length; i2++) {
-    const serializedValue = serializer.serialize(elementType, object[i2], objectName, options);
+  for (let i = 0; i < object.length; i++) {
+    const serializedValue = serializer.serialize(elementType, object[i], objectName, options);
     if (isXml && elementType.xmlNamespace) {
       const xmlnsKey = elementType.xmlNamespacePrefix ? `xmlns:${elementType.xmlNamespacePrefix}` : "xmlns";
       if (elementType.type.name === "Composite") {
-        tempArray[i2] = { ...serializedValue };
-        tempArray[i2][XML_ATTRKEY] = { [xmlnsKey]: elementType.xmlNamespace };
+        tempArray[i] = { ...serializedValue };
+        tempArray[i][XML_ATTRKEY] = { [xmlnsKey]: elementType.xmlNamespace };
       } else {
-        tempArray[i2] = {};
-        tempArray[i2][options.xml.xmlCharKey] = serializedValue;
-        tempArray[i2][XML_ATTRKEY] = { [xmlnsKey]: elementType.xmlNamespace };
+        tempArray[i] = {};
+        tempArray[i][options.xml.xmlCharKey] = serializedValue;
+        tempArray[i][XML_ATTRKEY] = { [xmlnsKey]: elementType.xmlNamespace };
       }
     } else {
-      tempArray[i2] = serializedValue;
+      tempArray[i] = serializedValue;
     }
   }
   return tempArray;
@@ -37391,9 +37103,9 @@ function deserializeCompositeType(serializer, mapper, responseBody, objectName, 
       if (Array.isArray(responseBody[key]) && modelProps[key].serializedName === "") {
         propertyInstance = responseBody[key];
         const arrayInstance = serializer.deserialize(propertyMapper, propertyInstance, propertyObjectName, options);
-        for (const [k2, v2] of Object.entries(instance)) {
-          if (!Object.prototype.hasOwnProperty.call(arrayInstance, k2)) {
-            arrayInstance[k2] = v2;
+        for (const [k, v] of Object.entries(instance)) {
+          if (!Object.prototype.hasOwnProperty.call(arrayInstance, k)) {
+            arrayInstance[k] = v;
           }
         }
         instance = arrayInstance;
@@ -37471,8 +37183,8 @@ function deserializeSequenceType(serializer, mapper, responseBody, objectName, o
       element = serializer.modelMappers[element.type.className] ?? element;
     }
     const tempArray = [];
-    for (let i2 = 0; i2 < responseBody.length; i2++) {
-      tempArray[i2] = serializer.deserialize(element, responseBody[i2], `${objectName}[${i2}]`, options);
+    for (let i = 0; i < responseBody.length; i++) {
+      tempArray[i] = serializer.deserialize(element, responseBody[i], `${objectName}[${i}]`, options);
     }
     return tempArray;
   }
@@ -37595,16 +37307,16 @@ function getOperationArgumentValueFromParameter(operationArguments, parameter, f
 }
 function getPropertyFromParameterPath(parent, parameterPath) {
   const result = { propertyFound: false };
-  let i2 = 0;
-  for (; i2 < parameterPath.length; ++i2) {
-    const parameterPathPart = parameterPath[i2];
+  let i = 0;
+  for (; i < parameterPath.length; ++i) {
+    const parameterPathPart = parameterPath[i];
     if (parent && parameterPathPart in parent) {
       parent = parent[parameterPathPart];
     } else {
       break;
     }
   }
-  if (i2 === parameterPath.length) {
+  if (i === parameterPath.length) {
     result.propertyValue = parent;
     result.propertyFound = true;
   }
@@ -37800,13 +37512,13 @@ async function parse(jsonContentTypes, xmlContentTypes, operationResponse, opts,
     } catch (err) {
       const msg = `Error "${err}" occurred while parsing the response body - ${operationResponse.bodyAsText}.`;
       const errCode = err.code || RestError2.PARSE_ERROR;
-      const e2 = new RestError2(msg, {
+      const e = new RestError2(msg, {
         code: errCode,
         statusCode: operationResponse.status,
         request: operationResponse.request,
         response: operationResponse
       });
-      throw e2;
+      throw e;
     }
   }
   return operationResponse;
@@ -37989,15 +37701,15 @@ function getRequestUrl(baseUri, operationSpec, operationArguments, fallbackObjec
   let isAbsolutePath = false;
   let requestUrl = replaceAll(baseUri, urlReplacements);
   if (operationSpec.path) {
-    let path15 = replaceAll(operationSpec.path, urlReplacements);
-    if (operationSpec.path === "/{nextLink}" && path15.startsWith("/")) {
-      path15 = path15.substring(1);
+    let path16 = replaceAll(operationSpec.path, urlReplacements);
+    if (operationSpec.path === "/{nextLink}" && path16.startsWith("/")) {
+      path16 = path16.substring(1);
     }
-    if (isAbsoluteUrl(path15)) {
-      requestUrl = path15;
+    if (isAbsoluteUrl(path16)) {
+      requestUrl = path16;
       isAbsolutePath = true;
     } else {
-      requestUrl = appendPath(requestUrl, path15);
+      requestUrl = appendPath(requestUrl, path16);
     }
   }
   const { queryParams, sequenceParams } = calculateQueryParameters(operationSpec, operationArguments, fallbackObject);
@@ -38043,9 +37755,9 @@ function appendPath(url2, pathToAppend) {
   }
   const searchStart = pathToAppend.indexOf("?");
   if (searchStart !== -1) {
-    const path15 = pathToAppend.substring(0, searchStart);
+    const path16 = pathToAppend.substring(0, searchStart);
     const search = pathToAppend.substring(searchStart + 1);
-    newPath = newPath + path15;
+    newPath = newPath + path16;
     if (search) {
       parsedUrl.search = parsedUrl.search ? `${parsedUrl.search}&${search}` : search;
     }
@@ -38390,9 +38102,9 @@ function getChallenge(response) {
 }
 function parseChallenge(challenge) {
   const bearerChallenge = challenge.slice("Bearer ".length);
-  const challengeParts = `${bearerChallenge.trim()} `.split(" ").filter((x2) => x2);
+  const challengeParts = `${bearerChallenge.trim()} `.split(" ").filter((x) => x);
   const keyValuePairs = challengeParts.map((keyValue) => (([key, value]) => ({ [key]: value }))(keyValue.trim().split("=")));
-  return keyValuePairs.reduce((a2, b2) => ({ ...a2, ...b2 }), {});
+  return keyValuePairs.reduce((a, b) => ({ ...a, ...b }), {});
 }
 function requestToOptions(request2) {
   return {
@@ -38587,8 +38299,8 @@ var HttpHeaders = class _HttpHeaders {
   headerNames() {
     const headerNames = [];
     const headers = this.headersArray();
-    for (let i2 = 0; i2 < headers.length; ++i2) {
-      headerNames.push(headers[i2].name);
+    for (let i = 0; i < headers.length; ++i) {
+      headerNames.push(headers[i].name);
     }
     return headerNames;
   }
@@ -38598,8 +38310,8 @@ var HttpHeaders = class _HttpHeaders {
   headerValues() {
     const headerValues = [];
     const headers = this.headersArray();
-    for (let i2 = 0; i2 < headers.length; ++i2) {
-      headerValues.push(headers[i2].value);
+    for (let i = 0; i < headers.length; ++i) {
+      headerValues.push(headers[i].value);
     }
     return headerValues;
   }
@@ -38787,25 +38499,25 @@ var nameRegexp = "[" + nameStartChar + "][" + nameChar + "]*";
 var regexName = new RegExp("^" + nameRegexp + "$");
 function getAllMatches(string, regex) {
   const matches = [];
-  let match2 = regex.exec(string);
-  while (match2) {
+  let match3 = regex.exec(string);
+  while (match3) {
     const allmatches = [];
-    allmatches.startIndex = regex.lastIndex - match2[0].length;
-    const len = match2.length;
+    allmatches.startIndex = regex.lastIndex - match3[0].length;
+    const len = match3.length;
     for (let index = 0; index < len; index++) {
-      allmatches.push(match2[index]);
+      allmatches.push(match3[index]);
     }
     matches.push(allmatches);
-    match2 = regex.exec(string);
+    match3 = regex.exec(string);
   }
   return matches;
 }
 var isName = function(string) {
-  const match2 = regexName.exec(string);
-  return !(match2 === null || typeof match2 === "undefined");
+  const match3 = regexName.exec(string);
+  return !(match3 === null || typeof match3 === "undefined");
 };
-function isExist(v2) {
-  return typeof v2 !== "undefined";
+function isExist(v) {
+  return typeof v !== "undefined";
 }
 var DANGEROUS_PROPERTY_NAMES = [
   // '__proto__',
@@ -38835,31 +38547,31 @@ function validate(xmlData, options) {
   if (xmlData[0] === "\uFEFF") {
     xmlData = xmlData.substr(1);
   }
-  for (let i2 = 0; i2 < xmlData.length; i2++) {
-    if (xmlData[i2] === "<" && xmlData[i2 + 1] === "?") {
-      i2 += 2;
-      i2 = readPI(xmlData, i2);
-      if (i2.err) return i2;
-    } else if (xmlData[i2] === "<") {
-      let tagStartPos = i2;
-      i2++;
-      if (xmlData[i2] === "!") {
-        i2 = readCommentAndCDATA(xmlData, i2);
+  for (let i = 0; i < xmlData.length; i++) {
+    if (xmlData[i] === "<" && xmlData[i + 1] === "?") {
+      i += 2;
+      i = readPI(xmlData, i);
+      if (i.err) return i;
+    } else if (xmlData[i] === "<") {
+      let tagStartPos = i;
+      i++;
+      if (xmlData[i] === "!") {
+        i = readCommentAndCDATA(xmlData, i);
         continue;
       } else {
         let closingTag = false;
-        if (xmlData[i2] === "/") {
+        if (xmlData[i] === "/") {
           closingTag = true;
-          i2++;
+          i++;
         }
         let tagName = "";
-        for (; i2 < xmlData.length && xmlData[i2] !== ">" && xmlData[i2] !== " " && xmlData[i2] !== "	" && xmlData[i2] !== "\n" && xmlData[i2] !== "\r"; i2++) {
-          tagName += xmlData[i2];
+        for (; i < xmlData.length && xmlData[i] !== ">" && xmlData[i] !== " " && xmlData[i] !== "	" && xmlData[i] !== "\n" && xmlData[i] !== "\r"; i++) {
+          tagName += xmlData[i];
         }
         tagName = tagName.trim();
         if (tagName[tagName.length - 1] === "/") {
           tagName = tagName.substring(0, tagName.length - 1);
-          i2--;
+          i--;
         }
         if (!validateTagName(tagName)) {
           let msg;
@@ -38868,16 +38580,16 @@ function validate(xmlData, options) {
           } else {
             msg = "Tag '" + tagName + "' is an invalid name.";
           }
-          return getErrorObject("InvalidTag", msg, getLineNumberForPosition(xmlData, i2));
+          return getErrorObject("InvalidTag", msg, getLineNumberForPosition(xmlData, i));
         }
-        const result = readAttributeStr(xmlData, i2);
+        const result = readAttributeStr(xmlData, i);
         if (result === false) {
-          return getErrorObject("InvalidAttr", "Attributes for '" + tagName + "' have open quote.", getLineNumberForPosition(xmlData, i2));
+          return getErrorObject("InvalidAttr", "Attributes for '" + tagName + "' have open quote.", getLineNumberForPosition(xmlData, i));
         }
         let attrStr = result.value;
-        i2 = result.index;
+        i = result.index;
         if (attrStr[attrStr.length - 1] === "/") {
-          const attrStrStart = i2 - attrStr.length;
+          const attrStrStart = i - attrStr.length;
           attrStr = attrStr.substring(0, attrStr.length - 1);
           const isValid = validateAttributeString(attrStr, options);
           if (isValid === true) {
@@ -38887,7 +38599,7 @@ function validate(xmlData, options) {
           }
         } else if (closingTag) {
           if (!result.tagClosed) {
-            return getErrorObject("InvalidTag", "Closing tag '" + tagName + "' doesn't have proper closing.", getLineNumberForPosition(xmlData, i2));
+            return getErrorObject("InvalidTag", "Closing tag '" + tagName + "' doesn't have proper closing.", getLineNumberForPosition(xmlData, i));
           } else if (attrStr.trim().length > 0) {
             return getErrorObject("InvalidTag", "Closing tag '" + tagName + "' can't have attributes or invalid starting.", getLineNumberForPosition(xmlData, tagStartPos));
           } else if (tags2.length === 0) {
@@ -38909,48 +38621,48 @@ function validate(xmlData, options) {
         } else {
           const isValid = validateAttributeString(attrStr, options);
           if (isValid !== true) {
-            return getErrorObject(isValid.err.code, isValid.err.msg, getLineNumberForPosition(xmlData, i2 - attrStr.length + isValid.err.line));
+            return getErrorObject(isValid.err.code, isValid.err.msg, getLineNumberForPosition(xmlData, i - attrStr.length + isValid.err.line));
           }
           if (reachedRoot === true) {
-            return getErrorObject("InvalidXml", "Multiple possible root nodes found.", getLineNumberForPosition(xmlData, i2));
+            return getErrorObject("InvalidXml", "Multiple possible root nodes found.", getLineNumberForPosition(xmlData, i));
           } else if (options.unpairedTags.indexOf(tagName) !== -1) {
           } else {
             tags2.push({ tagName, tagStartPos });
           }
           tagFound = true;
         }
-        for (i2++; i2 < xmlData.length; i2++) {
-          if (xmlData[i2] === "<") {
-            if (xmlData[i2 + 1] === "!") {
-              i2++;
-              i2 = readCommentAndCDATA(xmlData, i2);
+        for (i++; i < xmlData.length; i++) {
+          if (xmlData[i] === "<") {
+            if (xmlData[i + 1] === "!") {
+              i++;
+              i = readCommentAndCDATA(xmlData, i);
               continue;
-            } else if (xmlData[i2 + 1] === "?") {
-              i2 = readPI(xmlData, ++i2);
-              if (i2.err) return i2;
+            } else if (xmlData[i + 1] === "?") {
+              i = readPI(xmlData, ++i);
+              if (i.err) return i;
             } else {
               break;
             }
-          } else if (xmlData[i2] === "&") {
-            const afterAmp = validateAmpersand(xmlData, i2);
+          } else if (xmlData[i] === "&") {
+            const afterAmp = validateAmpersand(xmlData, i);
             if (afterAmp == -1)
-              return getErrorObject("InvalidChar", "char '&' is not expected.", getLineNumberForPosition(xmlData, i2));
-            i2 = afterAmp;
+              return getErrorObject("InvalidChar", "char '&' is not expected.", getLineNumberForPosition(xmlData, i));
+            i = afterAmp;
           } else {
-            if (reachedRoot === true && !isWhiteSpace(xmlData[i2])) {
-              return getErrorObject("InvalidXml", "Extra text at the end", getLineNumberForPosition(xmlData, i2));
+            if (reachedRoot === true && !isWhiteSpace(xmlData[i])) {
+              return getErrorObject("InvalidXml", "Extra text at the end", getLineNumberForPosition(xmlData, i));
             }
           }
         }
-        if (xmlData[i2] === "<") {
-          i2--;
+        if (xmlData[i] === "<") {
+          i--;
         }
       }
     } else {
-      if (isWhiteSpace(xmlData[i2])) {
+      if (isWhiteSpace(xmlData[i])) {
         continue;
       }
-      return getErrorObject("InvalidChar", "char '" + xmlData[i2] + "' is not expected.", getLineNumberForPosition(xmlData, i2));
+      return getErrorObject("InvalidChar", "char '" + xmlData[i] + "' is not expected.", getLineNumberForPosition(xmlData, i));
     }
   }
   if (!tagFound) {
@@ -38958,125 +38670,125 @@ function validate(xmlData, options) {
   } else if (tags2.length == 1) {
     return getErrorObject("InvalidTag", "Unclosed tag '" + tags2[0].tagName + "'.", getLineNumberForPosition(xmlData, tags2[0].tagStartPos));
   } else if (tags2.length > 0) {
-    return getErrorObject("InvalidXml", "Invalid '" + JSON.stringify(tags2.map((t2) => t2.tagName), null, 4).replace(/\r?\n/g, "") + "' found.", { line: 1, col: 1 });
+    return getErrorObject("InvalidXml", "Invalid '" + JSON.stringify(tags2.map((t) => t.tagName), null, 4).replace(/\r?\n/g, "") + "' found.", { line: 1, col: 1 });
   }
   return true;
 }
 function isWhiteSpace(char) {
   return char === " " || char === "	" || char === "\n" || char === "\r";
 }
-function readPI(xmlData, i2) {
-  const start = i2;
-  for (; i2 < xmlData.length; i2++) {
-    if (xmlData[i2] == "?" || xmlData[i2] == " ") {
-      const tagname = xmlData.substr(start, i2 - start);
-      if (i2 > 5 && tagname === "xml") {
-        return getErrorObject("InvalidXml", "XML declaration allowed only at the start of the document.", getLineNumberForPosition(xmlData, i2));
-      } else if (xmlData[i2] == "?" && xmlData[i2 + 1] == ">") {
-        i2++;
+function readPI(xmlData, i) {
+  const start = i;
+  for (; i < xmlData.length; i++) {
+    if (xmlData[i] == "?" || xmlData[i] == " ") {
+      const tagname = xmlData.substr(start, i - start);
+      if (i > 5 && tagname === "xml") {
+        return getErrorObject("InvalidXml", "XML declaration allowed only at the start of the document.", getLineNumberForPosition(xmlData, i));
+      } else if (xmlData[i] == "?" && xmlData[i + 1] == ">") {
+        i++;
         break;
       } else {
         continue;
       }
     }
   }
-  return i2;
+  return i;
 }
-function readCommentAndCDATA(xmlData, i2) {
-  if (xmlData.length > i2 + 5 && xmlData[i2 + 1] === "-" && xmlData[i2 + 2] === "-") {
-    for (i2 += 3; i2 < xmlData.length; i2++) {
-      if (xmlData[i2] === "-" && xmlData[i2 + 1] === "-" && xmlData[i2 + 2] === ">") {
-        i2 += 2;
+function readCommentAndCDATA(xmlData, i) {
+  if (xmlData.length > i + 5 && xmlData[i + 1] === "-" && xmlData[i + 2] === "-") {
+    for (i += 3; i < xmlData.length; i++) {
+      if (xmlData[i] === "-" && xmlData[i + 1] === "-" && xmlData[i + 2] === ">") {
+        i += 2;
         break;
       }
     }
-  } else if (xmlData.length > i2 + 8 && xmlData[i2 + 1] === "D" && xmlData[i2 + 2] === "O" && xmlData[i2 + 3] === "C" && xmlData[i2 + 4] === "T" && xmlData[i2 + 5] === "Y" && xmlData[i2 + 6] === "P" && xmlData[i2 + 7] === "E") {
+  } else if (xmlData.length > i + 8 && xmlData[i + 1] === "D" && xmlData[i + 2] === "O" && xmlData[i + 3] === "C" && xmlData[i + 4] === "T" && xmlData[i + 5] === "Y" && xmlData[i + 6] === "P" && xmlData[i + 7] === "E") {
     let angleBracketsCount = 1;
-    for (i2 += 8; i2 < xmlData.length; i2++) {
-      if (xmlData[i2] === "<") {
+    for (i += 8; i < xmlData.length; i++) {
+      if (xmlData[i] === "<") {
         angleBracketsCount++;
-      } else if (xmlData[i2] === ">") {
+      } else if (xmlData[i] === ">") {
         angleBracketsCount--;
         if (angleBracketsCount === 0) {
           break;
         }
       }
     }
-  } else if (xmlData.length > i2 + 9 && xmlData[i2 + 1] === "[" && xmlData[i2 + 2] === "C" && xmlData[i2 + 3] === "D" && xmlData[i2 + 4] === "A" && xmlData[i2 + 5] === "T" && xmlData[i2 + 6] === "A" && xmlData[i2 + 7] === "[") {
-    for (i2 += 8; i2 < xmlData.length; i2++) {
-      if (xmlData[i2] === "]" && xmlData[i2 + 1] === "]" && xmlData[i2 + 2] === ">") {
-        i2 += 2;
+  } else if (xmlData.length > i + 9 && xmlData[i + 1] === "[" && xmlData[i + 2] === "C" && xmlData[i + 3] === "D" && xmlData[i + 4] === "A" && xmlData[i + 5] === "T" && xmlData[i + 6] === "A" && xmlData[i + 7] === "[") {
+    for (i += 8; i < xmlData.length; i++) {
+      if (xmlData[i] === "]" && xmlData[i + 1] === "]" && xmlData[i + 2] === ">") {
+        i += 2;
         break;
       }
     }
   }
-  return i2;
+  return i;
 }
 var doubleQuote = '"';
 var singleQuote = "'";
-function readAttributeStr(xmlData, i2) {
+function readAttributeStr(xmlData, i) {
   let attrStr = "";
   let startChar = "";
   let tagClosed = false;
-  for (; i2 < xmlData.length; i2++) {
-    if (xmlData[i2] === doubleQuote || xmlData[i2] === singleQuote) {
+  for (; i < xmlData.length; i++) {
+    if (xmlData[i] === doubleQuote || xmlData[i] === singleQuote) {
       if (startChar === "") {
-        startChar = xmlData[i2];
-      } else if (startChar !== xmlData[i2]) {
+        startChar = xmlData[i];
+      } else if (startChar !== xmlData[i]) {
       } else {
         startChar = "";
       }
-    } else if (xmlData[i2] === ">") {
+    } else if (xmlData[i] === ">") {
       if (startChar === "") {
         tagClosed = true;
         break;
       }
     }
-    attrStr += xmlData[i2];
+    attrStr += xmlData[i];
   }
   if (startChar !== "") {
     return false;
   }
   return {
     value: attrStr,
-    index: i2,
+    index: i,
     tagClosed
   };
 }
 function scanAttributeTokens(attrStr) {
   const tokens = [];
   const len = attrStr.length;
-  let i2 = 0;
-  while (i2 < len) {
-    const tokenStart = i2;
-    while (i2 < len && isWhiteSpace(attrStr[i2])) i2++;
-    if (i2 >= len) break;
-    if (attrStr[i2] === "=") {
-      i2++;
+  let i = 0;
+  while (i < len) {
+    const tokenStart = i;
+    while (i < len && isWhiteSpace(attrStr[i])) i++;
+    if (i >= len) break;
+    if (attrStr[i] === "=") {
+      i++;
       continue;
     }
-    const leadingWs = attrStr.slice(tokenStart, i2);
-    const nameStart = i2;
-    while (i2 < len && !isWhiteSpace(attrStr[i2]) && attrStr[i2] !== "=") i2++;
-    const name = attrStr.slice(nameStart, i2);
+    const leadingWs = attrStr.slice(tokenStart, i);
+    const nameStart = i;
+    while (i < len && !isWhiteSpace(attrStr[i]) && attrStr[i] !== "=") i++;
+    const name = attrStr.slice(nameStart, i);
     let equalsGroup;
-    let j2 = i2;
-    while (j2 < len && isWhiteSpace(attrStr[j2])) j2++;
-    if (j2 < len && attrStr[j2] === "=") {
-      equalsGroup = attrStr.slice(i2, j2 + 1);
-      i2 = j2 + 1;
+    let j = i;
+    while (j < len && isWhiteSpace(attrStr[j])) j++;
+    if (j < len && attrStr[j] === "=") {
+      equalsGroup = attrStr.slice(i, j + 1);
+      i = j + 1;
     }
     let quoteChar;
     let value;
-    let k2 = i2;
-    while (k2 < len && isWhiteSpace(attrStr[k2])) k2++;
-    if (k2 < len && (attrStr[k2] === '"' || attrStr[k2] === "'")) {
-      const valueStart = k2 + 1;
-      const closeIdx = attrStr.indexOf(attrStr[k2], valueStart);
+    let k = i;
+    while (k < len && isWhiteSpace(attrStr[k])) k++;
+    if (k < len && (attrStr[k] === '"' || attrStr[k] === "'")) {
+      const valueStart = k + 1;
+      const closeIdx = attrStr.indexOf(attrStr[k], valueStart);
       if (closeIdx !== -1) {
-        quoteChar = attrStr[k2];
+        quoteChar = attrStr[k];
         value = attrStr.slice(valueStart, closeIdx);
-        i2 = closeIdx + 1;
+        i = closeIdx + 1;
       }
     }
     const token = { startIndex: tokenStart };
@@ -39093,57 +38805,57 @@ function scanAttributeTokens(attrStr) {
 function validateAttributeString(attrStr, options) {
   const matches = scanAttributeTokens(attrStr);
   const attrNames = {};
-  for (let i2 = 0; i2 < matches.length; i2++) {
-    if (matches[i2][1].length === 0) {
-      return getErrorObject("InvalidAttr", "Attribute '" + matches[i2][2] + "' has no space in starting.", getPositionFromMatch(matches[i2]));
-    } else if (matches[i2][3] !== void 0 && matches[i2][4] === void 0) {
-      return getErrorObject("InvalidAttr", "Attribute '" + matches[i2][2] + "' is without value.", getPositionFromMatch(matches[i2]));
-    } else if (matches[i2][3] === void 0 && !options.allowBooleanAttributes) {
-      return getErrorObject("InvalidAttr", "boolean attribute '" + matches[i2][2] + "' is not allowed.", getPositionFromMatch(matches[i2]));
+  for (let i = 0; i < matches.length; i++) {
+    if (matches[i][1].length === 0) {
+      return getErrorObject("InvalidAttr", "Attribute '" + matches[i][2] + "' has no space in starting.", getPositionFromMatch(matches[i]));
+    } else if (matches[i][3] !== void 0 && matches[i][4] === void 0) {
+      return getErrorObject("InvalidAttr", "Attribute '" + matches[i][2] + "' is without value.", getPositionFromMatch(matches[i]));
+    } else if (matches[i][3] === void 0 && !options.allowBooleanAttributes) {
+      return getErrorObject("InvalidAttr", "boolean attribute '" + matches[i][2] + "' is not allowed.", getPositionFromMatch(matches[i]));
     }
-    const attrName = matches[i2][2];
+    const attrName = matches[i][2];
     if (!validateAttrName(attrName)) {
-      return getErrorObject("InvalidAttr", "Attribute '" + attrName + "' is an invalid name.", getPositionFromMatch(matches[i2]));
+      return getErrorObject("InvalidAttr", "Attribute '" + attrName + "' is an invalid name.", getPositionFromMatch(matches[i]));
     }
     if (!Object.prototype.hasOwnProperty.call(attrNames, attrName)) {
       attrNames[attrName] = 1;
     } else {
-      return getErrorObject("InvalidAttr", "Attribute '" + attrName + "' is repeated.", getPositionFromMatch(matches[i2]));
+      return getErrorObject("InvalidAttr", "Attribute '" + attrName + "' is repeated.", getPositionFromMatch(matches[i]));
     }
   }
   return true;
 }
-function validateNumberAmpersand(xmlData, i2) {
-  let re2 = /\d/;
-  if (xmlData[i2] === "x") {
-    i2++;
-    re2 = /[\da-fA-F]/;
+function validateNumberAmpersand(xmlData, i) {
+  let re = /\d/;
+  if (xmlData[i] === "x") {
+    i++;
+    re = /[\da-fA-F]/;
   }
-  for (; i2 < xmlData.length; i2++) {
-    if (xmlData[i2] === ";")
-      return i2;
-    if (!xmlData[i2].match(re2))
+  for (; i < xmlData.length; i++) {
+    if (xmlData[i] === ";")
+      return i;
+    if (!xmlData[i].match(re))
       break;
   }
   return -1;
 }
-function validateAmpersand(xmlData, i2) {
-  i2++;
-  if (xmlData[i2] === ";")
+function validateAmpersand(xmlData, i) {
+  i++;
+  if (xmlData[i] === ";")
     return -1;
-  if (xmlData[i2] === "#") {
-    i2++;
-    return validateNumberAmpersand(xmlData, i2);
+  if (xmlData[i] === "#") {
+    i++;
+    return validateNumberAmpersand(xmlData, i);
   }
   let count = 0;
-  for (; i2 < xmlData.length; i2++, count++) {
-    if (xmlData[i2].match(/\w/) && count < 20)
+  for (; i < xmlData.length; i++, count++) {
+    if (xmlData[i].match(/\w/) && count < 20)
       continue;
-    if (xmlData[i2] === ";")
+    if (xmlData[i] === ";")
       break;
     return -1;
   }
-  return i2;
+  return i;
 }
 function getErrorObject(code, message, lineNumber) {
   return {
@@ -39169,8 +38881,8 @@ function getLineNumberForPosition(xmlData, index) {
     col: lines[lines.length - 1].length + 1
   };
 }
-function getPositionFromMatch(match2) {
-  return match2.startIndex + match2[1].length;
+function getPositionFromMatch(match3) {
+  return match3.startIndex + match3[1].length;
 }
 
 // node_modules/@nodable/entities/src/entities.js
@@ -39322,7 +39034,7 @@ var EntityDecoder = class {
     this._limit = options.limit || {};
     this._maxTotalExpansions = this._limit.maxTotalExpansions || 0;
     this._maxExpandedLength = this._limit.maxExpandedLength || 0;
-    this._postCheck = typeof options.postCheck === "function" ? options.postCheck : (r2) => r2;
+    this._postCheck = typeof options.postCheck === "function" ? options.postCheck : (r) => r;
     this._limitTiers = parseLimitTiers(this._limit.applyLimitsTo ?? LIMIT_TIER_EXTERNAL);
     this._numericAllowed = options.numericAllowed ?? true;
     this._baseMap = mergeEntityMaps(XML, options.namedEntities || null);
@@ -39476,24 +39188,24 @@ var EntityDecoder = class {
     const chunks = [];
     const len = str.length;
     let last = 0;
-    let i2 = 0;
+    let i = 0;
     const limitExpansions = this._maxTotalExpansions > 0;
     const limitLength = this._maxExpandedLength > 0;
     const checkLimits = limitExpansions || limitLength;
-    while (i2 < len) {
-      if (str.charCodeAt(i2) !== 38) {
-        i2++;
+    while (i < len) {
+      if (str.charCodeAt(i) !== 38) {
+        i++;
         continue;
       }
-      let j2 = i2 + 1;
-      while (j2 < len && str.charCodeAt(j2) !== 59 && j2 - i2 <= 32) j2++;
-      if (j2 >= len || str.charCodeAt(j2) !== 59) {
-        i2++;
+      let j = i + 1;
+      while (j < len && str.charCodeAt(j) !== 59 && j - i <= 32) j++;
+      if (j >= len || str.charCodeAt(j) !== 59) {
+        i++;
         continue;
       }
-      const token = str.slice(i2 + 1, j2);
+      const token = str.slice(i + 1, j);
       if (token.length === 0) {
-        i2++;
+        i++;
         continue;
       }
       let replacement;
@@ -39504,12 +39216,12 @@ var EntityDecoder = class {
           tier2 = LIMIT_TIER_EXTERNAL;
         }
       } else if (this._leaveSet.has(token)) {
-        i2++;
+        i++;
         continue;
       } else if (token.charCodeAt(0) === 35) {
         const ncrResult = this._resolveNCR(token);
         if (ncrResult === void 0) {
-          i2++;
+          i++;
           continue;
         }
         replacement = ncrResult;
@@ -39520,13 +39232,13 @@ var EntityDecoder = class {
         tier2 = resolved?.tier;
       }
       if (replacement === void 0) {
-        i2++;
+        i++;
         continue;
       }
-      if (i2 > last) chunks.push(str.slice(last, i2));
+      if (i > last) chunks.push(str.slice(last, i));
       chunks.push(replacement);
-      last = j2 + 1;
-      i2 = last;
+      last = j + 1;
+      i = last;
       if (checkLimits && this._tierCounts(tier2)) {
         if (limitExpansions) {
           this._totalExpansions++;
@@ -39905,31 +39617,31 @@ var DocTypeReader = class {
   setXmlVersion(xmlVersion = 1) {
     this.xmlVersion = xmlVersion;
   }
-  readDocType(xmlData, i2) {
+  readDocType(xmlData, i) {
     const entities = /* @__PURE__ */ Object.create(null);
     let entityCount = 0;
-    if (xmlData[i2 + 3] === "O" && xmlData[i2 + 4] === "C" && xmlData[i2 + 5] === "T" && xmlData[i2 + 6] === "Y" && xmlData[i2 + 7] === "P" && xmlData[i2 + 8] === "E") {
-      i2 = i2 + 9;
+    if (xmlData[i + 3] === "O" && xmlData[i + 4] === "C" && xmlData[i + 5] === "T" && xmlData[i + 6] === "Y" && xmlData[i + 7] === "P" && xmlData[i + 8] === "E") {
+      i = i + 9;
       let angleBracketsCount = 1;
       let hasBody = false, comment = false;
       let quoteChar = null;
       let exp = "";
-      for (; i2 < xmlData.length; i2++) {
+      for (; i < xmlData.length; i++) {
         if (quoteChar !== null) {
-          if (xmlData[i2] === quoteChar) quoteChar = null;
-          exp += xmlData[i2];
+          if (xmlData[i] === quoteChar) quoteChar = null;
+          exp += xmlData[i];
           continue;
         }
-        if (!hasBody && !comment && (xmlData[i2] === '"' || xmlData[i2] === "'")) {
-          quoteChar = xmlData[i2];
-          exp += xmlData[i2];
+        if (!hasBody && !comment && (xmlData[i] === '"' || xmlData[i] === "'")) {
+          quoteChar = xmlData[i];
+          exp += xmlData[i];
           continue;
         }
-        if (xmlData[i2] === "<" && !comment) {
-          if (hasBody && hasSeq(xmlData, "!ENTITY", i2)) {
-            i2 += 7;
+        if (xmlData[i] === "<" && !comment) {
+          if (hasBody && hasSeq(xmlData, "!ENTITY", i)) {
+            i += 7;
             let entityName, val;
-            [entityName, val, i2] = this.readEntityExp(xmlData, i2 + 1, this.suppressValidationErr);
+            [entityName, val, i] = this.readEntityExp(xmlData, i + 1, this.suppressValidationErr);
             if (val.indexOf("&") === -1) {
               if (this.options.enabled !== false && this.options.maxEntityCount != null && entityCount >= this.options.maxEntityCount) {
                 throw new Error(
@@ -39939,23 +39651,23 @@ var DocTypeReader = class {
               entities[entityName] = val;
               entityCount++;
             }
-          } else if (hasBody && hasSeq(xmlData, "!ELEMENT", i2)) {
-            i2 += 8;
-            const { index } = this.readElementExp(xmlData, i2 + 1);
-            i2 = index;
-          } else if (hasBody && hasSeq(xmlData, "!ATTLIST", i2)) {
-            i2 += 8;
-          } else if (hasBody && hasSeq(xmlData, "!NOTATION", i2)) {
-            i2 += 9;
-            const { index } = this.readNotationExp(xmlData, i2 + 1, this.suppressValidationErr);
-            i2 = index;
-          } else if (hasSeq(xmlData, "!--", i2)) comment = true;
+          } else if (hasBody && hasSeq(xmlData, "!ELEMENT", i)) {
+            i += 8;
+            const { index } = this.readElementExp(xmlData, i + 1);
+            i = index;
+          } else if (hasBody && hasSeq(xmlData, "!ATTLIST", i)) {
+            i += 8;
+          } else if (hasBody && hasSeq(xmlData, "!NOTATION", i)) {
+            i += 9;
+            const { index } = this.readNotationExp(xmlData, i + 1, this.suppressValidationErr);
+            i = index;
+          } else if (hasSeq(xmlData, "!--", i)) comment = true;
           else throw new Error(`Invalid DOCTYPE`);
           angleBracketsCount++;
           exp = "";
-        } else if (xmlData[i2] === ">") {
+        } else if (xmlData[i] === ">") {
           if (comment) {
-            if (xmlData[i2 - 1] === "-" && xmlData[i2 - 2] === "-") {
+            if (xmlData[i - 1] === "-" && xmlData[i - 2] === "-") {
               comment = false;
               angleBracketsCount--;
             }
@@ -39965,10 +39677,10 @@ var DocTypeReader = class {
           if (angleBracketsCount === 0) {
             break;
           }
-        } else if (xmlData[i2] === "[") {
+        } else if (xmlData[i] === "[") {
           hasBody = true;
         } else {
-          exp += xmlData[i2];
+          exp += xmlData[i];
         }
       }
       if (quoteChar !== null || angleBracketsCount !== 0) {
@@ -39977,193 +39689,193 @@ var DocTypeReader = class {
     } else {
       throw new Error(`Invalid Tag instead of DOCTYPE`);
     }
-    return { entities, i: i2 };
+    return { entities, i };
   }
-  readEntityExp(xmlData, i2) {
-    i2 = skipWhitespace(xmlData, i2);
-    const startIndex = i2;
-    while (i2 < xmlData.length && !/\s/.test(xmlData[i2]) && xmlData[i2] !== '"' && xmlData[i2] !== "'") {
-      i2++;
+  readEntityExp(xmlData, i) {
+    i = skipWhitespace(xmlData, i);
+    const startIndex = i;
+    while (i < xmlData.length && !/\s/.test(xmlData[i]) && xmlData[i] !== '"' && xmlData[i] !== "'") {
+      i++;
     }
-    let entityName = xmlData.substring(startIndex, i2);
+    let entityName = xmlData.substring(startIndex, i);
     validateEntityName2(entityName, { xmlVersion: this.xmlVersion });
-    i2 = skipWhitespace(xmlData, i2);
+    i = skipWhitespace(xmlData, i);
     if (!this.suppressValidationErr) {
-      if (xmlData.substring(i2, i2 + 6).toUpperCase() === "SYSTEM") {
+      if (xmlData.substring(i, i + 6).toUpperCase() === "SYSTEM") {
         throw new Error("External entities are not supported");
-      } else if (xmlData[i2] === "%") {
+      } else if (xmlData[i] === "%") {
         throw new Error("Parameter entities are not supported");
       }
     }
     let entityValue = "";
-    [i2, entityValue] = this.readIdentifierVal(xmlData, i2, "entity");
+    [i, entityValue] = this.readIdentifierVal(xmlData, i, "entity");
     if (this.options.enabled !== false && this.options.maxEntitySize != null && entityValue.length > this.options.maxEntitySize) {
       throw new Error(
         `Entity "${entityName}" size (${entityValue.length}) exceeds maximum allowed size (${this.options.maxEntitySize})`
       );
     }
-    i2--;
-    return [entityName, entityValue, i2];
+    i--;
+    return [entityName, entityValue, i];
   }
-  readNotationExp(xmlData, i2) {
-    i2 = skipWhitespace(xmlData, i2);
-    const startIndex = i2;
-    while (i2 < xmlData.length && !/\s/.test(xmlData[i2])) {
-      i2++;
+  readNotationExp(xmlData, i) {
+    i = skipWhitespace(xmlData, i);
+    const startIndex = i;
+    while (i < xmlData.length && !/\s/.test(xmlData[i])) {
+      i++;
     }
-    let notationName = xmlData.substring(startIndex, i2);
+    let notationName = xmlData.substring(startIndex, i);
     !this.suppressValidationErr && validateEntityName2(notationName, { xmlVersion: this.xmlVersion });
-    i2 = skipWhitespace(xmlData, i2);
-    const identifierType = xmlData.substring(i2, i2 + 6).toUpperCase();
+    i = skipWhitespace(xmlData, i);
+    const identifierType = xmlData.substring(i, i + 6).toUpperCase();
     if (!this.suppressValidationErr && identifierType !== "SYSTEM" && identifierType !== "PUBLIC") {
       throw new Error(`Expected SYSTEM or PUBLIC, found "${identifierType}"`);
     }
-    i2 += identifierType.length;
-    i2 = skipWhitespace(xmlData, i2);
+    i += identifierType.length;
+    i = skipWhitespace(xmlData, i);
     let publicIdentifier = null;
     let systemIdentifier = null;
     if (identifierType === "PUBLIC") {
-      [i2, publicIdentifier] = this.readIdentifierVal(xmlData, i2, "publicIdentifier");
-      i2 = skipWhitespace(xmlData, i2);
-      if (xmlData[i2] === '"' || xmlData[i2] === "'") {
-        [i2, systemIdentifier] = this.readIdentifierVal(xmlData, i2, "systemIdentifier");
+      [i, publicIdentifier] = this.readIdentifierVal(xmlData, i, "publicIdentifier");
+      i = skipWhitespace(xmlData, i);
+      if (xmlData[i] === '"' || xmlData[i] === "'") {
+        [i, systemIdentifier] = this.readIdentifierVal(xmlData, i, "systemIdentifier");
       }
     } else if (identifierType === "SYSTEM") {
-      [i2, systemIdentifier] = this.readIdentifierVal(xmlData, i2, "systemIdentifier");
+      [i, systemIdentifier] = this.readIdentifierVal(xmlData, i, "systemIdentifier");
       if (!this.suppressValidationErr && !systemIdentifier) {
         throw new Error("Missing mandatory system identifier for SYSTEM notation");
       }
     }
-    return { notationName, publicIdentifier, systemIdentifier, index: --i2 };
+    return { notationName, publicIdentifier, systemIdentifier, index: --i };
   }
-  readIdentifierVal(xmlData, i2, type) {
+  readIdentifierVal(xmlData, i, type) {
     let identifierVal = "";
-    const startChar = xmlData[i2];
+    const startChar = xmlData[i];
     if (startChar !== '"' && startChar !== "'") {
       throw new Error(`Expected quoted string, found "${startChar}"`);
     }
-    i2++;
-    const startIndex = i2;
-    while (i2 < xmlData.length && xmlData[i2] !== startChar) {
-      i2++;
+    i++;
+    const startIndex = i;
+    while (i < xmlData.length && xmlData[i] !== startChar) {
+      i++;
     }
-    identifierVal = xmlData.substring(startIndex, i2);
-    if (xmlData[i2] !== startChar) {
+    identifierVal = xmlData.substring(startIndex, i);
+    if (xmlData[i] !== startChar) {
       throw new Error(`Unterminated ${type} value`);
     }
-    i2++;
-    return [i2, identifierVal];
+    i++;
+    return [i, identifierVal];
   }
-  readElementExp(xmlData, i2) {
-    i2 = skipWhitespace(xmlData, i2);
-    const startIndex = i2;
-    while (i2 < xmlData.length && !/\s/.test(xmlData[i2])) {
-      i2++;
+  readElementExp(xmlData, i) {
+    i = skipWhitespace(xmlData, i);
+    const startIndex = i;
+    while (i < xmlData.length && !/\s/.test(xmlData[i])) {
+      i++;
     }
-    let elementName = xmlData.substring(startIndex, i2);
+    let elementName = xmlData.substring(startIndex, i);
     if (!this.suppressValidationErr && !qName(elementName, { xmlVersion: this.xmlVersion })) {
       throw new Error(`Invalid element name: "${elementName}"`);
     }
-    i2 = skipWhitespace(xmlData, i2);
+    i = skipWhitespace(xmlData, i);
     let contentModel = "";
-    if (xmlData[i2] === "E" && hasSeq(xmlData, "MPTY", i2)) i2 += 4;
-    else if (xmlData[i2] === "A" && hasSeq(xmlData, "NY", i2)) i2 += 2;
-    else if (xmlData[i2] === "(") {
-      i2++;
-      const startIndex2 = i2;
-      while (i2 < xmlData.length && xmlData[i2] !== ")") {
-        i2++;
+    if (xmlData[i] === "E" && hasSeq(xmlData, "MPTY", i)) i += 4;
+    else if (xmlData[i] === "A" && hasSeq(xmlData, "NY", i)) i += 2;
+    else if (xmlData[i] === "(") {
+      i++;
+      const startIndex2 = i;
+      while (i < xmlData.length && xmlData[i] !== ")") {
+        i++;
       }
-      contentModel = xmlData.substring(startIndex2, i2);
-      if (xmlData[i2] !== ")") {
+      contentModel = xmlData.substring(startIndex2, i);
+      if (xmlData[i] !== ")") {
         throw new Error("Unterminated content model");
       }
     } else if (!this.suppressValidationErr) {
-      throw new Error(`Invalid Element Expression, found "${xmlData[i2]}"`);
+      throw new Error(`Invalid Element Expression, found "${xmlData[i]}"`);
     }
     return {
       elementName,
       contentModel: contentModel.trim(),
-      index: i2
+      index: i
     };
   }
-  readAttlistExp(xmlData, i2) {
-    i2 = skipWhitespace(xmlData, i2);
-    let startIndex = i2;
-    while (i2 < xmlData.length && !/\s/.test(xmlData[i2])) {
-      i2++;
+  readAttlistExp(xmlData, i) {
+    i = skipWhitespace(xmlData, i);
+    let startIndex = i;
+    while (i < xmlData.length && !/\s/.test(xmlData[i])) {
+      i++;
     }
-    let elementName = xmlData.substring(startIndex, i2);
+    let elementName = xmlData.substring(startIndex, i);
     validateEntityName2(elementName, { xmlVersion: this.xmlVersion });
-    i2 = skipWhitespace(xmlData, i2);
-    startIndex = i2;
-    while (i2 < xmlData.length && !/\s/.test(xmlData[i2])) {
-      i2++;
+    i = skipWhitespace(xmlData, i);
+    startIndex = i;
+    while (i < xmlData.length && !/\s/.test(xmlData[i])) {
+      i++;
     }
-    let attributeName = xmlData.substring(startIndex, i2);
+    let attributeName = xmlData.substring(startIndex, i);
     if (!validateEntityName2(attributeName, { xmlVersion: this.xmlVersion })) {
       throw new Error(`Invalid attribute name: "${attributeName}"`);
     }
-    i2 = skipWhitespace(xmlData, i2);
+    i = skipWhitespace(xmlData, i);
     let attributeType = "";
-    if (xmlData.substring(i2, i2 + 8).toUpperCase() === "NOTATION") {
+    if (xmlData.substring(i, i + 8).toUpperCase() === "NOTATION") {
       attributeType = "NOTATION";
-      i2 += 8;
-      i2 = skipWhitespace(xmlData, i2);
-      if (xmlData[i2] !== "(") {
-        throw new Error(`Expected '(', found "${xmlData[i2]}"`);
+      i += 8;
+      i = skipWhitespace(xmlData, i);
+      if (xmlData[i] !== "(") {
+        throw new Error(`Expected '(', found "${xmlData[i]}"`);
       }
-      i2++;
+      i++;
       let allowedNotations = [];
-      while (i2 < xmlData.length && xmlData[i2] !== ")") {
-        const startIndex2 = i2;
-        while (i2 < xmlData.length && xmlData[i2] !== "|" && xmlData[i2] !== ")") {
-          i2++;
+      while (i < xmlData.length && xmlData[i] !== ")") {
+        const startIndex2 = i;
+        while (i < xmlData.length && xmlData[i] !== "|" && xmlData[i] !== ")") {
+          i++;
         }
-        let notation = xmlData.substring(startIndex2, i2);
+        let notation = xmlData.substring(startIndex2, i);
         notation = notation.trim();
         if (!validateEntityName2(notation, { xmlVersion: this.xmlVersion })) {
           throw new Error(`Invalid notation name: "${notation}"`);
         }
         allowedNotations.push(notation);
-        if (xmlData[i2] === "|") {
-          i2++;
-          i2 = skipWhitespace(xmlData, i2);
+        if (xmlData[i] === "|") {
+          i++;
+          i = skipWhitespace(xmlData, i);
         }
       }
-      if (xmlData[i2] !== ")") {
+      if (xmlData[i] !== ")") {
         throw new Error("Unterminated list of notations");
       }
-      i2++;
+      i++;
       attributeType += " (" + allowedNotations.join("|") + ")";
     } else {
-      const startIndex2 = i2;
-      while (i2 < xmlData.length && !/\s/.test(xmlData[i2])) {
-        i2++;
+      const startIndex2 = i;
+      while (i < xmlData.length && !/\s/.test(xmlData[i])) {
+        i++;
       }
-      attributeType += xmlData.substring(startIndex2, i2);
+      attributeType += xmlData.substring(startIndex2, i);
       const validTypes = ["CDATA", "ID", "IDREF", "IDREFS", "ENTITY", "ENTITIES", "NMTOKEN", "NMTOKENS"];
       if (!this.suppressValidationErr && !validTypes.includes(attributeType.toUpperCase())) {
         throw new Error(`Invalid attribute type: "${attributeType}"`);
       }
     }
-    i2 = skipWhitespace(xmlData, i2);
+    i = skipWhitespace(xmlData, i);
     let defaultValue = "";
-    if (xmlData.substring(i2, i2 + 8).toUpperCase() === "#REQUIRED") {
+    if (xmlData.substring(i, i + 8).toUpperCase() === "#REQUIRED") {
       defaultValue = "#REQUIRED";
-      i2 += 8;
-    } else if (xmlData.substring(i2, i2 + 7).toUpperCase() === "#IMPLIED") {
+      i += 8;
+    } else if (xmlData.substring(i, i + 7).toUpperCase() === "#IMPLIED") {
       defaultValue = "#IMPLIED";
-      i2 += 7;
+      i += 7;
     } else {
-      [i2, defaultValue] = this.readIdentifierVal(xmlData, i2, "ATTLIST");
+      [i, defaultValue] = this.readIdentifierVal(xmlData, i, "ATTLIST");
     }
     return {
       elementName,
       attributeName,
       attributeType,
       defaultValue,
-      index: i2
+      index: i
     };
   }
 };
@@ -40173,9 +39885,9 @@ var skipWhitespace = (data, index) => {
   }
   return index;
 };
-function hasSeq(data, seq, i2) {
-  for (let j2 = 0; j2 < seq.length; j2++) {
-    if (seq[j2] !== data[i2 + j2 + 1]) return false;
+function hasSeq(data, seq, i) {
+  for (let j = 0; j < seq.length; j++) {
+    if (seq[j] !== data[i + j + 1]) return false;
   }
   return true;
 }
@@ -40326,12 +40038,12 @@ var TABLE_OFFSET = LOW_MIN;
 var TABLE_SIZE = LOW_MAX - LOW_MIN + 1;
 var TABLE = new Uint8Array(TABLE_SIZE).fill(NOT_DIGIT);
 for (const zero of SCRIPT_ZEROS) {
-  for (let d2 = 0; d2 < 10; d2++) {
-    const cp3 = zero + d2;
+  for (let d = 0; d < 10; d++) {
+    const cp3 = zero + d;
     if (cp3 <= LOW_MAX) {
-      TABLE[cp3 - TABLE_OFFSET] = d2;
+      TABLE[cp3 - TABLE_OFFSET] = d;
     } else {
-      HIGH_MAP.set(cp3, d2);
+      HIGH_MAP.set(cp3, d);
     }
   }
 }
@@ -40346,23 +40058,23 @@ function anynum(str) {
   const len = str.length;
   if (len === 0) return str;
   let firstHit = -1;
-  for (let i2 = 0; i2 < len; i2++) {
-    const cc = str.charCodeAt(i2);
+  for (let i = 0; i < len; i++) {
+    const cc = str.charCodeAt(i);
     if (cc >= CHAR_0 && cc <= CHAR_9 || cc === CHAR_MINUS) continue;
     if (cc < TABLE_OFFSET) {
       if (MINUS_SET.has(cc)) {
-        firstHit = i2;
+        firstHit = i;
         break;
       }
       continue;
     }
     if (cc >= 55296 && cc <= 56319) {
-      if (i2 + 1 < len) {
-        const low = str.charCodeAt(i2 + 1);
+      if (i + 1 < len) {
+        const low = str.charCodeAt(i + 1);
         if (low >= 56320 && low <= 57343) {
           const cp3 = 65536 + (cc - 55296 << 10) + (low - 56320);
           if (HIGH_MAP.has(cp3)) {
-            firstHit = i2;
+            firstHit = i;
             break;
           }
         }
@@ -40370,45 +40082,45 @@ function anynum(str) {
       continue;
     }
     if (TABLE[cc - TABLE_OFFSET] !== NOT_DIGIT || MINUS_SET.has(cc)) {
-      firstHit = i2;
+      firstHit = i;
       break;
     }
   }
   if (firstHit === -1) return str;
   const chars = [];
   if (firstHit > 0) chars.push(str.slice(0, firstHit));
-  for (let i2 = firstHit; i2 < len; i2++) {
-    const cc = str.charCodeAt(i2);
+  for (let i = firstHit; i < len; i++) {
+    const cc = str.charCodeAt(i);
     if (cc >= CHAR_0 && cc <= CHAR_9 || cc === CHAR_MINUS) {
-      chars.push(str[i2]);
+      chars.push(str[i]);
       continue;
     }
     if (cc < TABLE_OFFSET) {
-      chars.push(MINUS_SET.has(cc) ? "-" : str[i2]);
+      chars.push(MINUS_SET.has(cc) ? "-" : str[i]);
       continue;
     }
     if (cc >= 55296 && cc <= 56319) {
-      if (i2 + 1 < len) {
-        const low = str.charCodeAt(i2 + 1);
+      if (i + 1 < len) {
+        const low = str.charCodeAt(i + 1);
         if (low >= 56320 && low <= 57343) {
           const cp3 = 65536 + (cc - 55296 << 10) + (low - 56320);
-          const d3 = HIGH_MAP.get(cp3);
-          if (d3 !== void 0) {
-            chars.push(String.fromCharCode(d3 + 48));
-            i2++;
+          const d2 = HIGH_MAP.get(cp3);
+          if (d2 !== void 0) {
+            chars.push(String.fromCharCode(d2 + 48));
+            i++;
             continue;
           }
         }
       }
-      chars.push(str[i2]);
+      chars.push(str[i]);
       continue;
     }
     if (MINUS_SET.has(cc)) {
       chars.push("-");
       continue;
     }
-    const d2 = TABLE[cc - TABLE_OFFSET];
-    chars.push(d2 !== NOT_DIGIT ? String.fromCharCode(d2 + 48) : str[i2]);
+    const d = TABLE[cc - TABLE_OFFSET];
+    chars.push(d !== NOT_DIGIT ? String.fromCharCode(d + 48) : str[i]);
   }
   return chars.join("");
 }
@@ -40455,11 +40167,11 @@ function toNumber(str, options = {}) {
   } else if (trimmedStr.includes("e") || trimmedStr.includes("E")) {
     return resolveEnotation(str, trimmedStr, options);
   } else {
-    const match2 = numRegex.exec(trimmedStr);
-    if (match2) {
-      const sign = match2[1] || "";
-      const leadingZeros = match2[2];
-      let numTrimmedByZeros = trimZeros(match2[3]);
+    const match3 = numRegex.exec(trimmedStr);
+    if (match3) {
+      const sign = match3[1] || "";
+      const leadingZeros = match3[2];
+      let numTrimmedByZeros = trimZeros(match3[3]);
       const decimalAdjacentToLeadingZeros = sign ? (
         // 0., -00., 000.
         trimmedStr[leadingZeros.length + 1] === "."
@@ -40479,11 +40191,11 @@ function toNumber(str, options = {}) {
           else if (parsedStr === `${sign}${numTrimmedByZeros}`) return num;
           else return str;
         }
-        let n2 = leadingZeros ? numTrimmedByZeros : trimmedStr;
+        let n = leadingZeros ? numTrimmedByZeros : trimmedStr;
         if (leadingZeros) {
-          return n2 === parsedStr || sign + n2 === parsedStr ? num : str;
+          return n === parsedStr || sign + n === parsedStr ? num : str;
         } else {
-          return n2 === parsedStr || n2 === sign + parsedStr ? num : str;
+          return n === parsedStr || n === sign + parsedStr ? num : str;
         }
       }
     } else {
@@ -40598,27 +40310,27 @@ var Expression = class {
    */
   _parse(pattern) {
     const segments = [];
-    let i2 = 0;
+    let i = 0;
     let currentPart = "";
-    while (i2 < pattern.length) {
-      if (pattern[i2] === this.separator) {
-        if (i2 + 1 < pattern.length && pattern[i2 + 1] === this.separator) {
+    while (i < pattern.length) {
+      if (pattern[i] === this.separator) {
+        if (i + 1 < pattern.length && pattern[i + 1] === this.separator) {
           if (currentPart.trim()) {
             segments.push(this._parseSegment(currentPart.trim()));
             currentPart = "";
           }
           segments.push({ type: "deep-wildcard" });
-          i2 += 2;
+          i += 2;
         } else {
           if (currentPart.trim()) {
             segments.push(this._parseSegment(currentPart.trim()));
           }
           currentPart = "";
-          i2++;
+          i++;
         }
       } else {
-        currentPart += pattern[i2];
-        i2++;
+        currentPart += pattern[i];
+        i++;
       }
     }
     if (currentPart.trim()) {
@@ -40882,24 +40594,24 @@ var ExpressionSet = class {
     const exactKey = `${depth}:${tag}`;
     const exactBucket = this._byDepthAndTag.get(exactKey);
     if (exactBucket) {
-      for (let i2 = 0; i2 < exactBucket.length; i2++) {
-        if (matcher.matches(exactBucket[i2])) return exactBucket[i2];
+      for (let i = 0; i < exactBucket.length; i++) {
+        if (matcher.matches(exactBucket[i])) return exactBucket[i];
       }
     }
     const wildcardBucket = this._wildcardByDepth.get(depth);
     if (wildcardBucket) {
-      for (let i2 = 0; i2 < wildcardBucket.length; i2++) {
-        if (matcher.matches(wildcardBucket[i2])) return wildcardBucket[i2];
+      for (let i = 0; i < wildcardBucket.length; i++) {
+        if (matcher.matches(wildcardBucket[i])) return wildcardBucket[i];
       }
     }
     const deepBucket = this._deepByTerminalTag.get(tag);
     if (deepBucket) {
-      for (let i2 = 0; i2 < deepBucket.length; i2++) {
-        if (matcher.matches(deepBucket[i2])) return deepBucket[i2];
+      for (let i = 0; i < deepBucket.length; i++) {
+        if (matcher.matches(deepBucket[i])) return deepBucket[i];
       }
     }
-    for (let i2 = 0; i2 < this._deepWildcards.length; i2++) {
-      if (matcher.matches(this._deepWildcards[i2])) return this._deepWildcards[i2];
+    for (let i = 0; i < this._deepWildcards.length; i++) {
+      if (matcher.matches(this._deepWildcards[i])) return this._deepWildcards[i];
     }
     return null;
   }
@@ -40925,16 +40637,16 @@ var MatcherView = class {
    * @returns {string|undefined}
    */
   getCurrentTag() {
-    const path15 = this._matcher.path;
-    return path15.length > 0 ? path15[path15.length - 1].tag : void 0;
+    const path16 = this._matcher.path;
+    return path16.length > 0 ? path16[path16.length - 1].tag : void 0;
   }
   /**
    * Get current namespace.
    * @returns {string|undefined}
    */
   getCurrentNamespace() {
-    const path15 = this._matcher.path;
-    return path15.length > 0 ? path15[path15.length - 1].namespace : void 0;
+    const path16 = this._matcher.path;
+    return path16.length > 0 ? path16[path16.length - 1].namespace : void 0;
   }
   /**
    * Get current node's attribute value.
@@ -40942,9 +40654,9 @@ var MatcherView = class {
    * @returns {*}
    */
   getAttrValue(attrName) {
-    const path15 = this._matcher.path;
-    if (path15.length === 0) return void 0;
-    return path15[path15.length - 1].values?.[attrName];
+    const path16 = this._matcher.path;
+    if (path16.length === 0) return void 0;
+    return path16[path16.length - 1].values?.[attrName];
   }
   /**
    * Check if current node has an attribute.
@@ -40952,9 +40664,9 @@ var MatcherView = class {
    * @returns {boolean}
    */
   hasAttr(attrName) {
-    const path15 = this._matcher.path;
-    if (path15.length === 0) return false;
-    const current = path15[path15.length - 1];
+    const path16 = this._matcher.path;
+    if (path16.length === 0) return false;
+    const current = path16[path16.length - 1];
     return current.values !== void 0 && attrName in current.values;
   }
   /**
@@ -40980,18 +40692,18 @@ var MatcherView = class {
    * @returns {number}
    */
   getPosition() {
-    const path15 = this._matcher.path;
-    if (path15.length === 0) return -1;
-    return path15[path15.length - 1].position ?? 0;
+    const path16 = this._matcher.path;
+    if (path16.length === 0) return -1;
+    return path16[path16.length - 1].position ?? 0;
   }
   /**
    * Get current node's repeat counter (occurrence count of this tag name).
    * @returns {number}
    */
   getCounter() {
-    const path15 = this._matcher.path;
-    if (path15.length === 0) return -1;
-    return path15[path15.length - 1].counter ?? 0;
+    const path16 = this._matcher.path;
+    if (path16.length === 0) return -1;
+    return path16[path16.length - 1].counter ?? 0;
   }
   /**
    * Get current node's sibling index (alias for getPosition).
@@ -41022,7 +40734,7 @@ var MatcherView = class {
    * @returns {string[]}
    */
   toArray() {
-    return this._matcher.path.map((n2) => n2.tag);
+    return this._matcher.path.map((n) => n.tag);
   }
   /**
    * Match current path against an Expression.
@@ -41094,8 +40806,8 @@ var Matcher = class {
     const depth = this.path.length;
     const keep = options !== null ? options.keep : null;
     if (keep !== null && keep !== void 0 && keep.length > 0 && attrValues) {
-      for (let i2 = 0; i2 < keep.length; i2++) {
-        const name = keep[i2];
+      for (let i = 0; i < keep.length; i++) {
+        const name = keep[i];
         if (attrValues[name] !== void 0) {
           this._keptAttrs.push({ depth, name, value: attrValues[name] });
         }
@@ -41177,8 +40889,8 @@ var Matcher = class {
    */
   getAnyParentAttr(attrName) {
     const kept = this._keptAttrs;
-    for (let i2 = kept.length - 1; i2 >= 0; i2--) {
-      if (kept[i2].name === attrName) return kept[i2].value;
+    for (let i = kept.length - 1; i >= 0; i--) {
+      if (kept[i].name === attrName) return kept[i].value;
     }
     return void 0;
   }
@@ -41190,8 +40902,8 @@ var Matcher = class {
    */
   hasAnyParentAttr(attrName) {
     const kept = this._keptAttrs;
-    for (let i2 = kept.length - 1; i2 >= 0; i2--) {
-      if (kept[i2].name === attrName) return true;
+    for (let i = kept.length - 1; i >= 0; i--) {
+      if (kept[i].name === attrName) return true;
     }
     return false;
   }
@@ -41233,28 +40945,28 @@ var Matcher = class {
    * @returns {string}
    */
   toString(separator, includeNamespace = true) {
-    const sep10 = separator || this.separator;
-    const isDefault = sep10 === this.separator && includeNamespace === true;
+    const sep11 = separator || this.separator;
+    const isDefault = sep11 === this.separator && includeNamespace === true;
     if (isDefault) {
       if (this._pathStringCache !== null) {
         return this._pathStringCache;
       }
       const result = this.path.map(
-        (n2) => n2.namespace ? `${n2.namespace}:${n2.tag}` : n2.tag
-      ).join(sep10);
+        (n) => n.namespace ? `${n.namespace}:${n.tag}` : n.tag
+      ).join(sep11);
       this._pathStringCache = result;
       return result;
     }
     return this.path.map(
-      (n2) => includeNamespace && n2.namespace ? `${n2.namespace}:${n2.tag}` : n2.tag
-    ).join(sep10);
+      (n) => includeNamespace && n.namespace ? `${n.namespace}:${n.tag}` : n.tag
+    ).join(sep11);
   }
   /**
    * Get path as array of tag names.
    * @returns {string[]}
    */
   toArray() {
-    return this.path.map((n2) => n2.tag);
+    return this.path.map((n) => n.tag);
   }
   /**
    * Reset the path to empty.
@@ -41287,8 +40999,8 @@ var Matcher = class {
     if (this.path.length !== segments.length) {
       return false;
     }
-    for (let i2 = 0; i2 < segments.length; i2++) {
-      if (!this._matchSegment(segments[i2], this.path[i2], i2 === this.path.length - 1)) {
+    for (let i = 0; i < segments.length; i++) {
+      if (!this._matchSegment(segments[i], this.path[i], i === this.path.length - 1)) {
         return false;
       }
     }
@@ -41309,9 +41021,9 @@ var Matcher = class {
         }
         const nextSeg = segments[segIdx];
         let found = false;
-        for (let i2 = pathIdx; i2 >= 0; i2--) {
-          if (this._matchSegment(nextSeg, this.path[i2], i2 === this.path.length - 1)) {
-            pathIdx = i2 - 1;
+        for (let i = pathIdx; i >= 0; i--) {
+          if (this._matchSegment(nextSeg, this.path[i], i === this.path.length - 1)) {
+            pathIdx = i - 1;
             segIdx--;
             found = true;
             break;
@@ -41887,73 +41599,73 @@ var REDOS_PATTERNS = [
 var redos_default = REDOS_PATTERNS;
 
 // node_modules/is-unsafe/src/contexts/nosql.js
-var sep7 = `["'\\s]*:`;
+var sep8 = `["'\\s]*:`;
 var NOSQL_PATTERNS = [
   // ─── MongoDB $ operator injection ────────────────────────────────────────
   {
     id: "nosql-where-operator",
     description: "$where \u2014 executes arbitrary JavaScript server-side in MongoDB",
-    pattern: new RegExp(`\\$where${sep7}`, "i")
+    pattern: new RegExp(`\\$where${sep8}`, "i")
   },
   {
     id: "nosql-ne-operator",
     description: '$ne \u2014 "not equal" operator used to bypass equality checks',
-    pattern: new RegExp(`\\$ne${sep7}`, "i")
+    pattern: new RegExp(`\\$ne${sep8}`, "i")
   },
   {
     id: "nosql-gt-operator",
     description: '$gt \u2014 "greater than" used to bypass password/value checks',
-    pattern: new RegExp(`\\$gte?${sep7}`, "i")
+    pattern: new RegExp(`\\$gte?${sep8}`, "i")
   },
   {
     id: "nosql-lt-operator",
     description: '$lt / $lte \u2014 "less than" bypass variants',
-    pattern: new RegExp(`\\$lte?${sep7}`, "i")
+    pattern: new RegExp(`\\$lte?${sep8}`, "i")
   },
   {
     id: "nosql-regex-operator",
     description: "$regex \u2014 can be used to extract data character by character (blind injection)",
-    pattern: new RegExp(`\\$regex${sep7}`, "i")
+    pattern: new RegExp(`\\$regex${sep8}`, "i")
   },
   {
     id: "nosql-or-operator",
     description: "$or \u2014 logical OR; used to create always-true conditions",
-    pattern: new RegExp(`\\$or${sep7}\\s*\\[`, "i")
+    pattern: new RegExp(`\\$or${sep8}\\s*\\[`, "i")
   },
   {
     id: "nosql-and-operator",
     description: "$and \u2014 logical AND operator injection",
-    pattern: new RegExp(`\\$and${sep7}\\s*\\[`, "i")
+    pattern: new RegExp(`\\$and${sep8}\\s*\\[`, "i")
   },
   {
     id: "nosql-nor-operator",
     description: "$nor \u2014 logical NOR operator injection",
-    pattern: new RegExp(`\\$nor${sep7}\\s*\\[`, "i")
+    pattern: new RegExp(`\\$nor${sep8}\\s*\\[`, "i")
   },
   {
     id: "nosql-exists-operator",
     description: "$exists \u2014 can enumerate fields to determine schema",
-    pattern: new RegExp(`\\$exists${sep7}`, "i")
+    pattern: new RegExp(`\\$exists${sep8}`, "i")
   },
   {
     id: "nosql-in-operator",
     description: "$in \u2014 matches any value in a list; can enumerate values",
-    pattern: new RegExp(`\\$in${sep7}\\s*\\[`, "i")
+    pattern: new RegExp(`\\$in${sep8}\\s*\\[`, "i")
   },
   {
     id: "nosql-expr-operator",
     description: "$expr \u2014 allows aggregation expressions in queries (MongoDB 3.6+)",
-    pattern: new RegExp(`\\$expr${sep7}`, "i")
+    pattern: new RegExp(`\\$expr${sep8}`, "i")
   },
   {
     id: "nosql-function-operator",
     description: "$function \u2014 executes arbitrary JavaScript in MongoDB 4.4+",
-    pattern: new RegExp(`\\$function${sep7}`, "i")
+    pattern: new RegExp(`\\$function${sep8}`, "i")
   },
   {
     id: "nosql-accumulator-operator",
     description: "$accumulator \u2014 custom aggregation with arbitrary JS execution",
-    pattern: new RegExp(`\\$accumulator${sep7}`, "i")
+    pattern: new RegExp(`\\$accumulator${sep8}`, "i")
   },
   // ─── Prototype pollution ─────────────────────────────────────────────────
   {
@@ -42080,12 +41792,12 @@ var NAMED = Object.freeze({
 var ENTITY_RE = /&(?:#[xX]0*([0-9a-fA-F]{1,6});?|#0*([0-9]{1,7});?|([a-zA-Z][a-zA-Z0-9]{1,15});)/g;
 function decodeEntities(input) {
   if (input.indexOf("&") === -1) return input;
-  return input.replace(ENTITY_RE, (match2, hex, dec, name) => {
+  return input.replace(ENTITY_RE, (match3, hex, dec, name) => {
     if (name !== void 0) {
-      return Object.prototype.hasOwnProperty.call(NAMED, name) ? NAMED[name] : match2;
+      return Object.prototype.hasOwnProperty.call(NAMED, name) ? NAMED[name] : match3;
     }
     const cp3 = hex !== void 0 ? parseInt(hex, 16) : parseInt(dec, 10);
-    if (!Number.isFinite(cp3) || cp3 > 1114111) return match2;
+    if (!Number.isFinite(cp3) || cp3 > 1114111) return match3;
     return String.fromCodePoint(cp3);
   });
 }
@@ -42246,8 +41958,8 @@ var OrderedObjParser = class {
     this.stopNodeExpressionsSet = new ExpressionSet();
     const stopNodesOpts = this.options.stopNodes;
     if (stopNodesOpts && stopNodesOpts.length > 0) {
-      for (let i2 = 0; i2 < stopNodesOpts.length; i2++) {
-        const stopNodeExp = stopNodesOpts[i2];
+      for (let i = 0; i < stopNodesOpts.length; i++) {
+        const stopNodeExp = stopNodesOpts[i];
         if (typeof stopNodeExp === "string") {
           this.stopNodeExpressionsSet.add(new Expression(stopNodeExp));
         } else if (stopNodeExp instanceof Expression) {
@@ -42299,8 +42011,8 @@ function resolveNameSpace(tagname) {
   return tagname;
 }
 var attrsRegx = /([^\s=]+)\s*(=\s*(?:"([^"]*)"|'([^']*)'))?/gm;
-function attrValue(match2) {
-  return match2[3] !== void 0 ? match2[3] : match2[4];
+function attrValue(match3) {
+  return match3[3] !== void 0 ? match3[3] : match3[4];
 }
 function buildAttributesMap(attrStr, jPath, tagName, force = false) {
   const options = this.options;
@@ -42311,14 +42023,14 @@ function buildAttributesMap(attrStr, jPath, tagName, force = false) {
     const processedVals = new Array(len);
     let hasRawAttrs = false;
     const rawAttrsForMatcher = {};
-    for (let i2 = 0; i2 < len; i2++) {
-      const attrName = this.resolveNameSpace(matches[i2][1]);
-      const oldVal = attrValue(matches[i2]);
+    for (let i = 0; i < len; i++) {
+      const attrName = this.resolveNameSpace(matches[i][1]);
+      const oldVal = attrValue(matches[i]);
       if (attrName.length && oldVal !== void 0) {
         let val = oldVal;
         if (options.trimValues) val = val.trim();
         val = this.replaceEntitiesValue(val, tagName, this.readonlyMatcher);
-        processedVals[i2] = val;
+        processedVals[i] = val;
         rawAttrsForMatcher[attrName] = val;
         hasRawAttrs = true;
       }
@@ -42328,8 +42040,8 @@ function buildAttributesMap(attrStr, jPath, tagName, force = false) {
     }
     const jPathStr = options.jPath ? jPath.toString() : this.readonlyMatcher;
     let hasAttrs = false;
-    for (let i2 = 0; i2 < len; i2++) {
-      const attrName = this.resolveNameSpace(matches[i2][1]);
+    for (let i = 0; i < len; i++) {
+      const attrName = this.resolveNameSpace(matches[i][1]);
       if (this.ignoreAttributesFn(attrName, jPathStr)) continue;
       let aName = options.attributeNamePrefix + attrName;
       if (attrName.length) {
@@ -42337,8 +42049,8 @@ function buildAttributesMap(attrStr, jPath, tagName, force = false) {
           aName = options.transformAttributeName(aName);
         }
         aName = sanitizeName(aName, options);
-        if (attrValue(matches[i2]) !== void 0) {
-          const oldVal = processedVals[i2];
+        if (attrValue(matches[i]) !== void 0) {
+          const oldVal = processedVals[i];
           const newVal = options.attributeValueProcessor(attrName, oldVal, jPathStr);
           if (newVal === null || newVal === void 0) {
             attrs[aName] = oldVal;
@@ -42382,13 +42094,13 @@ var parseXml = function(xmlData) {
   this.doctypefound = false;
   const docTypeReader = new DocTypeReader(options.processEntities);
   const xmlLen = xmlData.length;
-  for (let i2 = 0; i2 < xmlLen; i2++) {
-    const ch = xmlData[i2];
+  for (let i = 0; i < xmlLen; i++) {
+    const ch = xmlData[i];
     if (ch === "<") {
-      const c1 = xmlData.charCodeAt(i2 + 1);
+      const c1 = xmlData.charCodeAt(i + 1);
       if (c1 === 47) {
-        const closeIndex = findClosingIndex(xmlData, ">", i2, "Closing Tag is not closed.");
-        let tagName = xmlData.substring(i2 + 2, closeIndex).trim();
+        const closeIndex = findClosingIndex(xmlData, ">", i, "Closing Tag is not closed.");
+        let tagName = xmlData.substring(i + 2, closeIndex).trim();
         if (options.removeNSPrefix) {
           const colonIndex = tagName.indexOf(":");
           if (colonIndex !== -1) {
@@ -42414,9 +42126,9 @@ var parseXml = function(xmlData) {
           currentNode.addEndIndex(getOriginalIndex(closeIndex + 1, crlfPositions));
         }
         textData = "";
-        i2 = closeIndex;
+        i = closeIndex;
       } else if (c1 === 63) {
-        let tagData = readTagExp(xmlData, i2, false, "?>");
+        let tagData = readTagExp(xmlData, i, false, "?>");
         if (!tagData) throw new Error("Pi Tag is not closed.");
         textData = this.saveTextToParentTag(textData, currentNode, this.readonlyMatcher);
         const attsMap = this.buildAttributesMap(tagData.tagExp, this.matcher, tagData.tagName, true);
@@ -42432,30 +42144,30 @@ var parseXml = function(xmlData) {
           if (tagData.tagName !== tagData.tagExp && tagData.attrExpPresent && options.ignoreAttributes !== true) {
             childNode[":@"] = attsMap;
           }
-          const startIndex = options.captureMetaData ? getOriginalIndex(i2, crlfPositions) : i2;
+          const startIndex = options.captureMetaData ? getOriginalIndex(i, crlfPositions) : i;
           this.addChild(currentNode, childNode, this.readonlyMatcher, startIndex);
           if (options.captureMetaData) {
             currentNode.addEndIndex(getOriginalIndex(tagData.closeIndex + 2, crlfPositions));
           }
         }
-        i2 = tagData.closeIndex + 1;
-      } else if (c1 === 33 && xmlData.charCodeAt(i2 + 2) === 45 && xmlData.charCodeAt(i2 + 3) === 45) {
-        const endIndex = findClosingIndex(xmlData, "-->", i2 + 4, "Comment is not closed.");
+        i = tagData.closeIndex + 1;
+      } else if (c1 === 33 && xmlData.charCodeAt(i + 2) === 45 && xmlData.charCodeAt(i + 3) === 45) {
+        const endIndex = findClosingIndex(xmlData, "-->", i + 4, "Comment is not closed.");
         if (options.commentPropName) {
-          const comment = xmlData.substring(i2 + 4, endIndex - 2);
+          const comment = xmlData.substring(i + 4, endIndex - 2);
           textData = this.saveTextToParentTag(textData, currentNode, this.readonlyMatcher);
           currentNode.add(options.commentPropName, [{ [options.textNodeName]: comment }]);
         }
-        i2 = endIndex;
-      } else if (c1 === 33 && xmlData.charCodeAt(i2 + 2) === 68) {
+        i = endIndex;
+      } else if (c1 === 33 && xmlData.charCodeAt(i + 2) === 68) {
         if (this.doctypefound) throw new Error("Multiple DOCTYPE declarations found.");
         this.doctypefound = true;
-        const result = docTypeReader.readDocType(xmlData, i2);
+        const result = docTypeReader.readDocType(xmlData, i);
         this.entityDecoder.addInputEntities(result.entities);
-        i2 = result.i;
-      } else if (c1 === 33 && xmlData.charCodeAt(i2 + 2) === 91) {
-        const closeIndex = findClosingIndex(xmlData, "]]>", i2, "CDATA is not closed.") - 2;
-        const tagExp = xmlData.substring(i2 + 9, closeIndex);
+        i = result.i;
+      } else if (c1 === 33 && xmlData.charCodeAt(i + 2) === 91) {
+        const closeIndex = findClosingIndex(xmlData, "]]>", i, "CDATA is not closed.") - 2;
+        const tagExp = xmlData.substring(i + 9, closeIndex);
         textData = this.saveTextToParentTag(textData, currentNode, this.readonlyMatcher);
         let val = this.parseTextData(tagExp, currentNode.tagname, this.readonlyMatcher, true, false, true, true);
         if (val == void 0) val = "";
@@ -42464,12 +42176,12 @@ var parseXml = function(xmlData) {
         } else {
           currentNode.add(options.textNodeName, val);
         }
-        i2 = closeIndex + 2;
+        i = closeIndex + 2;
       } else {
-        let result = readTagExp(xmlData, i2, options.removeNSPrefix);
+        let result = readTagExp(xmlData, i, options.removeNSPrefix);
         if (!result) {
-          const context5 = xmlData.substring(Math.max(0, i2 - 50), Math.min(xmlLen, i2 + 50));
-          throw new Error(`readTagExp returned undefined at position ${i2}. Context: "${context5}"`);
+          const context5 = xmlData.substring(Math.max(0, i - 50), Math.min(xmlLen, i + 50));
+          throw new Error(`readTagExp returned undefined at position ${i}. Context: "${context5}"`);
         }
         let tagName = result.tagName;
         const rawTagName = result.rawTagName;
@@ -42517,17 +42229,17 @@ var parseXml = function(xmlData) {
         if (tagName !== xmlObj.tagname) {
           this.isCurrentNodeStopNode = this.isItStopNode();
         }
-        const startIndex = options.captureMetaData ? getOriginalIndex(i2, crlfPositions) : i2;
+        const startIndex = options.captureMetaData ? getOriginalIndex(i, crlfPositions) : i;
         if (this.isCurrentNodeStopNode) {
           let tagContent = "";
           if (isSelfClosing) {
-            i2 = result.closeIndex;
+            i = result.closeIndex;
           } else if (options.unpairedTagsSet.has(tagName)) {
-            i2 = result.closeIndex;
+            i = result.closeIndex;
           } else {
             const result2 = this.readStopNodeData(xmlData, rawTagName, closeIndex + 1);
             if (!result2) throw new Error(`Unexpected end of ${rawTagName}`);
-            i2 = result2.i;
+            i = result2.i;
             tagContent = result2.tagContent;
           }
           const childNode = new XmlNode(tagName);
@@ -42539,7 +42251,7 @@ var parseXml = function(xmlData) {
           this.isCurrentNodeStopNode = false;
           this.addChild(currentNode, childNode, this.readonlyMatcher, startIndex);
           if (options.captureMetaData) {
-            currentNode.addEndIndex(getOriginalIndex(i2 + 1, crlfPositions));
+            currentNode.addEndIndex(getOriginalIndex(i + 1, crlfPositions));
           }
         } else {
           if (isSelfClosing) {
@@ -42565,7 +42277,7 @@ var parseXml = function(xmlData) {
             }
             this.matcher.pop();
             this.isCurrentNodeStopNode = false;
-            i2 = result.closeIndex;
+            i = result.closeIndex;
             continue;
           } else {
             const childNode = new XmlNode(tagName);
@@ -42580,11 +42292,11 @@ var parseXml = function(xmlData) {
             currentNode = childNode;
           }
           textData = "";
-          i2 = closeIndex;
+          i = closeIndex;
         }
       }
     } else {
-      textData += xmlData[i2];
+      textData += xmlData[i];
     }
   }
   return xmlObj.child;
@@ -42652,13 +42364,13 @@ function isItStopNode() {
   if (this.stopNodeExpressionsSet.size === 0) return false;
   return this.matcher.matchesAny(this.stopNodeExpressionsSet);
 }
-function tagExpWithClosingIndex(xmlData, i2, closingChar = ">") {
+function tagExpWithClosingIndex(xmlData, i, closingChar = ">") {
   const len = xmlData.length;
   const closeCode0 = closingChar.charCodeAt(0);
   const closeCode1 = closingChar.length > 1 ? closingChar.charCodeAt(1) : -1;
   let result = "";
-  let segmentStart = i2;
-  for (let index = i2; index < len; index++) {
+  let segmentStart = i;
+  for (let index = i; index < len; index++) {
     const code = xmlData.charCodeAt(index);
     if (code === 34 || code === 39) {
       index = xmlData.indexOf(xmlData[index], index + 1);
@@ -42679,21 +42391,21 @@ function tagExpWithClosingIndex(xmlData, i2, closingChar = ">") {
     }
   }
 }
-function findClosingIndex(xmlData, str, i2, errMsg) {
-  const closingIndex = xmlData.indexOf(str, i2);
+function findClosingIndex(xmlData, str, i, errMsg) {
+  const closingIndex = xmlData.indexOf(str, i);
   if (closingIndex === -1) {
     throw new Error(errMsg);
   } else {
     return closingIndex + str.length - 1;
   }
 }
-function findClosingChar(xmlData, char, i2, errMsg) {
-  const closingIndex = xmlData.indexOf(char, i2);
+function findClosingChar(xmlData, char, i, errMsg) {
+  const closingIndex = xmlData.indexOf(char, i);
   if (closingIndex === -1) throw new Error(errMsg);
   return closingIndex;
 }
-function readTagExp(xmlData, i2, removeNSPrefix, closingChar = ">") {
-  const result = tagExpWithClosingIndex(xmlData, i2 + 1, closingChar);
+function readTagExp(xmlData, i, removeNSPrefix, closingChar = ">") {
+  const result = tagExpWithClosingIndex(xmlData, i + 1, closingChar);
   if (!result) return;
   let tagExp = result.data;
   const closeIndex = result.index;
@@ -42720,58 +42432,58 @@ function readTagExp(xmlData, i2, removeNSPrefix, closingChar = ">") {
     rawTagName
   };
 }
-function readStopNodeData(xmlData, tagName, i2) {
-  const startIndex = i2;
+function readStopNodeData(xmlData, tagName, i) {
+  const startIndex = i;
   let openTagCount = 1;
   let lenient = false;
   let nextGt = -1;
   const xmllen = xmlData.length;
-  for (; i2 < xmllen; i2++) {
-    if (xmlData[i2] === "<") {
-      const c1 = xmlData.charCodeAt(i2 + 1);
+  for (; i < xmllen; i++) {
+    if (xmlData[i] === "<") {
+      const c1 = xmlData.charCodeAt(i + 1);
       if (c1 === 47) {
-        const closeIndex = findClosingChar(xmlData, ">", i2, `${tagName} is not closed`);
-        let closeTagName = xmlData.substring(i2 + 2, closeIndex).trim();
+        const closeIndex = findClosingChar(xmlData, ">", i, `${tagName} is not closed`);
+        let closeTagName = xmlData.substring(i + 2, closeIndex).trim();
         if (closeTagName === tagName) {
           openTagCount--;
           if (openTagCount === 0) {
             return {
-              tagContent: xmlData.substring(startIndex, i2),
+              tagContent: xmlData.substring(startIndex, i),
               i: closeIndex
             };
           }
         }
-        i2 = closeIndex;
+        i = closeIndex;
       } else if (c1 === 63) {
-        const closeIndex = findClosingIndex(xmlData, "?>", i2 + 1, "StopNode is not closed.");
-        i2 = closeIndex;
-      } else if (c1 === 33 && xmlData.charCodeAt(i2 + 2) === 45 && xmlData.charCodeAt(i2 + 3) === 45) {
-        const closeIndex = findClosingIndex(xmlData, "-->", i2 + 3, "StopNode is not closed.");
-        i2 = closeIndex;
-      } else if (c1 === 33 && xmlData.charCodeAt(i2 + 2) === 91) {
-        const closeIndex = findClosingIndex(xmlData, "]]>", i2, "StopNode is not closed.") - 2;
-        i2 = closeIndex;
+        const closeIndex = findClosingIndex(xmlData, "?>", i + 1, "StopNode is not closed.");
+        i = closeIndex;
+      } else if (c1 === 33 && xmlData.charCodeAt(i + 2) === 45 && xmlData.charCodeAt(i + 3) === 45) {
+        const closeIndex = findClosingIndex(xmlData, "-->", i + 3, "StopNode is not closed.");
+        i = closeIndex;
+      } else if (c1 === 33 && xmlData.charCodeAt(i + 2) === 91) {
+        const closeIndex = findClosingIndex(xmlData, "]]>", i, "StopNode is not closed.") - 2;
+        i = closeIndex;
       } else {
-        const tagData = lenient ? void 0 : readTagExp(xmlData, i2, false);
+        const tagData = lenient ? void 0 : readTagExp(xmlData, i, false);
         if (tagData) {
           const openTagName = tagData.tagName;
           if (openTagName === tagName && tagData.tagExp[tagData.tagExp.length - 1] !== "/") {
             openTagCount++;
           }
-          i2 = tagData.closeIndex;
+          i = tagData.closeIndex;
         } else {
           lenient = true;
-          if (nextGt < i2) {
-            nextGt = xmlData.indexOf(">", i2);
+          if (nextGt < i) {
+            nextGt = xmlData.indexOf(">", i);
             if (nextGt === -1) return;
           }
-          const nextLt = xmlData.indexOf("<", i2 + 1);
+          const nextLt = xmlData.indexOf("<", i + 1);
           if (nextLt === -1 || nextLt > nextGt) {
-            const exp = xmlData.substring(i2 + 1, nextGt);
-            const sep10 = exp.search(/\s/);
-            const name = sep10 === -1 ? exp : exp.substring(0, sep10);
+            const exp = xmlData.substring(i + 1, nextGt);
+            const sep11 = exp.search(/\s/);
+            const name = sep11 === -1 ? exp : exp.substring(0, sep11);
             if (name === tagName && exp[exp.length - 1] !== "/") openTagCount++;
-            i2 = nextGt;
+            i = nextGt;
           }
         }
       }
@@ -42834,8 +42546,8 @@ function prettify(node, options, matcher, readonlyMatcher) {
 function compress(arr, options, matcher, readonlyMatcher) {
   let text2;
   const compressedObj = {};
-  for (let i2 = 0; i2 < arr.length; i2++) {
-    const tagObj = arr[i2];
+  for (let i = 0; i < arr.length; i++) {
+    const tagObj = arr[i];
     const property = propName(tagObj);
     if (property !== void 0 && property !== options.textNodeName) {
       const rawAttrs = stripAttributePrefix(
@@ -42891,8 +42603,8 @@ function compress(arr, options, matcher, readonlyMatcher) {
 }
 function propName(obj) {
   const keys = Object.keys(obj);
-  for (let i2 = 0; i2 < keys.length; i2++) {
-    const key = keys[i2];
+  for (let i = 0; i < keys.length; i++) {
+    const key = keys[i];
     if (key !== ":@") return key;
   }
 }
@@ -42900,8 +42612,8 @@ function assignAttributes(obj, attrMap, readonlyMatcher, options) {
   if (attrMap) {
     const keys = Object.keys(attrMap);
     const len = keys.length;
-    for (let i2 = 0; i2 < len; i2++) {
-      const atrrName = keys[i2];
+    for (let i = 0; i < len; i++) {
+      const atrrName = keys[i];
       const rawAttrName = atrrName.startsWith(options.attributeNamePrefix) ? atrrName.substring(options.attributeNamePrefix.length) : atrrName;
       const jPathOrMatcher = options.jPath ? readonlyMatcher.toString() + "." + rawAttrName : readonlyMatcher;
       if (options.isArray(atrrName, jPathOrMatcher, true, true)) {
@@ -43035,8 +42747,8 @@ function toXml(jArray, options) {
   }
   const stopNodeExpressions = [];
   if (options.stopNodes && Array.isArray(options.stopNodes)) {
-    for (let i2 = 0; i2 < options.stopNodes.length; i2++) {
-      const node = options.stopNodes[i2];
+    for (let i = 0; i < options.stopNodes.length; i++) {
+      const node = options.stopNodes[i];
       if (typeof node === "string") {
         stopNodeExpressions.push(new Expression(node));
       } else if (node instanceof Expression) {
@@ -43063,8 +42775,8 @@ function arrToStr(arr, options, indentation, matcher, stopNodeExpressions, qName
     }
     return "";
   }
-  for (let i2 = 0; i2 < arr.length; i2++) {
-    const tagObj = arr[i2];
+  for (let i = 0; i < arr.length; i++) {
+    const tagObj = arr[i];
     const rawTagName = propName2(tagObj);
     if (rawTagName === void 0) continue;
     const isSpecialName = rawTagName === options.textNodeName || rawTagName === options.cdataPropName || rawTagName === options.commentPropName;
@@ -43167,8 +42879,8 @@ function getRawContent2(arr, options, depth = 0) {
     return "";
   }
   let content = "";
-  for (let i2 = 0; i2 < arr.length; i2++) {
-    const item = arr[i2];
+  for (let i = 0; i < arr.length; i++) {
+    const item = arr[i];
     const tagName = propName2(item);
     if (tagName === options.textNodeName) {
       if (item[tagName] === void 0 || item[tagName] === null) continue;
@@ -43208,8 +42920,8 @@ function attr_to_str_raw(attrMap, options) {
 }
 function propName2(obj) {
   const keys = Object.keys(obj);
-  for (let i2 = 0; i2 < keys.length; i2++) {
-    const key = keys[i2];
+  for (let i = 0; i < keys.length; i++) {
+    const key = keys[i];
     if (!Object.prototype.hasOwnProperty.call(obj, key)) continue;
     if (key !== ":@") return key;
   }
@@ -43239,8 +42951,8 @@ function attr_to_str(attrMap, options, isStopNode, matcher, qNameValidator) {
 }
 function checkStopNode(matcher, stopNodeExpressions) {
   if (!stopNodeExpressions || stopNodeExpressions.length === 0) return false;
-  for (let i2 = 0; i2 < stopNodeExpressions.length; i2++) {
-    if (matcher.matches(stopNodeExpressions[i2])) {
+  for (let i = 0; i < stopNodeExpressions.length; i++) {
+    if (matcher.matches(stopNodeExpressions[i])) {
       return true;
     }
   }
@@ -43248,8 +42960,8 @@ function checkStopNode(matcher, stopNodeExpressions) {
 }
 function replaceEntitiesValue2(textValue, options) {
   if (textValue && textValue.length > 0 && options.processEntities) {
-    for (let i2 = 0; i2 < options.entities.length; i2++) {
-      const entity = options.entities[i2];
+    for (let i = 0; i < options.entities.length; i++) {
+      const entity = options.entities[i];
       textValue = textValue.replace(entity.regex, entity.val);
     }
   }
@@ -43288,11 +43000,11 @@ var defaultOptions3 = {
   suppressEmptyNode: false,
   suppressUnpairedNode: true,
   suppressBooleanAttributes: true,
-  tagValueProcessor: function(key, a2) {
-    return a2;
+  tagValueProcessor: function(key, a) {
+    return a;
   },
-  attributeValueProcessor: function(attrName, a2) {
-    return a2;
+  attributeValueProcessor: function(attrName, a) {
+    return a;
   },
   preserveOrder: false,
   commentPropName: false,
@@ -43331,8 +43043,8 @@ function Builder(options) {
   }
   this.stopNodeExpressions = [];
   if (this.options.stopNodes && Array.isArray(this.options.stopNodes)) {
-    for (let i2 = 0; i2 < this.options.stopNodes.length; i2++) {
-      const node = this.options.stopNodes[i2];
+    for (let i = 0; i < this.options.stopNodes.length; i++) {
+      const node = this.options.stopNodes[i];
       if (typeof node === "string") {
         this.stopNodeExpressions.push(new Expression(node));
       } else if (node instanceof Expression) {
@@ -43366,11 +43078,11 @@ function detectXmlVersionFromObj(jObj, options) {
   const decl = jObj && jObj["?xml"];
   if (decl && typeof decl === "object") {
     if (options.attributesGroupName && decl[options.attributesGroupName]) {
-      const v3 = decl[options.attributesGroupName][options.attributeNamePrefix + "version"];
-      if (v3) return v3;
+      const v2 = decl[options.attributesGroupName][options.attributeNamePrefix + "version"];
+      if (v2) return v2;
     }
-    const v2 = decl[options.attributeNamePrefix + "version"];
-    if (v2) return v2;
+    const v = decl[options.attributeNamePrefix + "version"];
+    if (v) return v;
   }
   return "1.0";
 }
@@ -43448,8 +43160,8 @@ Builder.prototype.j2x = function(jObj, level, matcher, qNameValidator) {
       const arrLen = jObj[key].length;
       let listTagVal = "";
       let listTagAttr = "";
-      for (let j2 = 0; j2 < arrLen; j2++) {
-        const item = jObj[key][j2];
+      for (let j = 0; j < arrLen; j++) {
+        const item = jObj[key][j];
         if (typeof item === "undefined") {
         } else if (item === null) {
           const nullTag = this.indentate(level) + "<" + resolvedKey + (resolvedKey[0] === "?" ? "?" : "/") + this.tagEndChar;
@@ -43497,11 +43209,11 @@ Builder.prototype.j2x = function(jObj, level, matcher, qNameValidator) {
     } else {
       if (this.options.attributesGroupName && key === this.options.attributesGroupName) {
         const Ks = Object.keys(jObj[key]);
-        const L2 = Ks.length;
-        for (let j2 = 0; j2 < L2; j2++) {
-          const attrValue2 = jObj[key][Ks[j2]];
+        const L = Ks.length;
+        for (let j = 0; j < L; j++) {
+          const attrValue2 = jObj[key][Ks[j]];
           if (attrValue2 == null) continue;
-          const resolvedAttr = resolveName(Ks[j2], true, this.options, matcher, qNameValidator);
+          const resolvedAttr = resolveName(Ks[j], true, this.options, matcher, qNameValidator);
           attrStr += this.buildAttrPairStr(resolvedAttr, valToStr(attrValue2), isCurrentStopNode);
         }
       } else {
@@ -43687,8 +43399,8 @@ Builder.prototype.closeTag = function(key) {
 };
 Builder.prototype.checkStopNode = function(matcher) {
   if (!this.stopNodeExpressions || this.stopNodeExpressions.length === 0) return false;
-  for (let i2 = 0; i2 < this.stopNodeExpressions.length; i2++) {
-    if (matcher.matches(this.stopNodeExpressions[i2])) {
+  for (let i = 0; i < this.stopNodeExpressions.length; i++) {
+    if (matcher.matches(this.stopNodeExpressions[i])) {
       return true;
     }
   }
@@ -43716,8 +43428,8 @@ Builder.prototype.buildTextValNode = function(val, key, attrStr, level, matcher)
 };
 Builder.prototype.replaceEntitiesValue = function(textValue) {
   if (textValue && textValue.length > 0 && this.options.processEntities) {
-    for (let i2 = 0; i2 < this.options.entities.length; i2++) {
-      const entity = this.options.entities[i2];
+    for (let i = 0; i < this.options.entities.length; i++) {
+      const entity = this.options.entities[i];
       textValue = textValue.replace(entity.regex, entity.val);
     }
   }
@@ -43865,17 +43577,17 @@ var BuffersStream = class extends Readable2 {
       size = this.readableHighWaterMark;
     }
     const outBuffers = [];
-    let i2 = 0;
-    while (i2 < size && this.pushedBytesLength < this.byteLength) {
+    let i = 0;
+    while (i < size && this.pushedBytesLength < this.byteLength) {
       const remainingDataInAllBuffers = this.byteLength - this.pushedBytesLength;
       const remainingCapacityInThisBuffer = this.buffers[this.bufferIndex].byteLength - this.byteOffsetInCurrentBuffer;
       const remaining = Math.min(remainingCapacityInThisBuffer, remainingDataInAllBuffers);
-      if (remaining > size - i2) {
-        const end = this.byteOffsetInCurrentBuffer + size - i2;
+      if (remaining > size - i) {
+        const end = this.byteOffsetInCurrentBuffer + size - i;
         outBuffers.push(this.buffers[this.bufferIndex].slice(this.byteOffsetInCurrentBuffer, end));
-        this.pushedBytesLength += size - i2;
+        this.pushedBytesLength += size - i;
         this.byteOffsetInCurrentBuffer = end;
-        i2 = size;
+        i = size;
         break;
       } else {
         const end = this.byteOffsetInCurrentBuffer + remaining;
@@ -43887,7 +43599,7 @@ var BuffersStream = class extends Readable2 {
           this.byteOffsetInCurrentBuffer = end;
         }
         this.pushedBytesLength += remaining;
-        i2 += remaining;
+        i += remaining;
       }
     }
     if (outBuffers.length > 1) {
@@ -43925,8 +43637,8 @@ var PooledBuffer = class {
     this.capacity = capacity;
     this._size = 0;
     const bufferNum = Math.ceil(capacity / maxBufferLength);
-    for (let i2 = 0; i2 < bufferNum; i2++) {
-      let len = i2 === bufferNum - 1 ? capacity % maxBufferLength : maxBufferLength;
+    for (let i = 0; i < bufferNum; i++) {
+      let len = i === bufferNum - 1 ? capacity % maxBufferLength : maxBufferLength;
       if (len === 0) {
         len = maxBufferLength;
       }
@@ -43947,24 +43659,24 @@ var PooledBuffer = class {
    */
   fill(buffers, totalLength) {
     this._size = Math.min(this.capacity, totalLength);
-    let i2 = 0, j2 = 0, targetOffset = 0, sourceOffset = 0, totalCopiedNum = 0;
+    let i = 0, j = 0, targetOffset = 0, sourceOffset = 0, totalCopiedNum = 0;
     while (totalCopiedNum < this._size) {
-      const source = buffers[i2];
-      const target = this.buffers[j2];
+      const source = buffers[i];
+      const target = this.buffers[j];
       const copiedNum = source.copy(target, targetOffset, sourceOffset);
       totalCopiedNum += copiedNum;
       sourceOffset += copiedNum;
       targetOffset += copiedNum;
       if (sourceOffset === source.length) {
-        i2++;
+        i++;
         sourceOffset = 0;
       }
       if (targetOffset === target.length) {
-        j2++;
+        j++;
         targetOffset = 0;
       }
     }
-    buffers.splice(0, i2);
+    buffers.splice(0, i);
     if (buffers.length > 0) {
       buffers[0] = buffers[0].slice(sourceOffset);
     }
@@ -44255,18 +43967,18 @@ var NativeCRC64 = (() => {
       throw new Error("Module.ENVIRONMENT has been deprecated. To force the environment, use the ENVIRONMENT compile-time option (for example, -sENVIRONMENT=web or -sENVIRONMENT=node)");
     }
     var scriptDirectory = "";
-    function locateFile(path15) {
+    function locateFile(path16) {
       if (Module["locateFile"]) {
-        return Module["locateFile"](path15, scriptDirectory);
+        return Module["locateFile"](path16, scriptDirectory);
       }
-      return scriptDirectory + path15;
+      return scriptDirectory + path16;
     }
     var read_, readAsync, readBinary, setWindowTitle;
-    function logExceptionOnExit(e2) {
-      if (e2 instanceof ExitStatus) return;
-      let toLog = e2;
-      if (e2 && typeof e2 == "object" && e2.stack) {
-        toLog = [e2, e2.stack];
+    function logExceptionOnExit(e) {
+      if (e instanceof ExitStatus) return;
+      let toLog = e;
+      if (e && typeof e == "object" && e.stack) {
+        toLog = [e, e.stack];
       }
       err("exiting due to exception: " + toLog);
     }
@@ -44497,31 +44209,31 @@ var NativeCRC64 = (() => {
         return 0;
       var startIdx = outIdx;
       var endIdx = outIdx + maxBytesToWrite - 1;
-      for (var i2 = 0; i2 < str.length; ++i2) {
-        var u2 = str.charCodeAt(i2);
-        if (u2 >= 55296 && u2 <= 57343) {
-          var u1 = str.charCodeAt(++i2);
-          u2 = 65536 + ((u2 & 1023) << 10) | u1 & 1023;
+      for (var i = 0; i < str.length; ++i) {
+        var u = str.charCodeAt(i);
+        if (u >= 55296 && u <= 57343) {
+          var u1 = str.charCodeAt(++i);
+          u = 65536 + ((u & 1023) << 10) | u1 & 1023;
         }
-        if (u2 <= 127) {
+        if (u <= 127) {
           if (outIdx >= endIdx) break;
-          heap[outIdx++] = u2;
-        } else if (u2 <= 2047) {
+          heap[outIdx++] = u;
+        } else if (u <= 2047) {
           if (outIdx + 1 >= endIdx) break;
-          heap[outIdx++] = 192 | u2 >> 6;
-          heap[outIdx++] = 128 | u2 & 63;
-        } else if (u2 <= 65535) {
+          heap[outIdx++] = 192 | u >> 6;
+          heap[outIdx++] = 128 | u & 63;
+        } else if (u <= 65535) {
           if (outIdx + 2 >= endIdx) break;
-          heap[outIdx++] = 224 | u2 >> 12;
-          heap[outIdx++] = 128 | u2 >> 6 & 63;
-          heap[outIdx++] = 128 | u2 & 63;
+          heap[outIdx++] = 224 | u >> 12;
+          heap[outIdx++] = 128 | u >> 6 & 63;
+          heap[outIdx++] = 128 | u & 63;
         } else {
           if (outIdx + 3 >= endIdx) break;
-          if (u2 > 1114111) warnOnce("Invalid Unicode code point " + ptrToString(u2) + " encountered when serializing a JS string to a UTF-8 string in wasm memory! (Valid unicode code points should be in range 0-0x10FFFF).");
-          heap[outIdx++] = 240 | u2 >> 18;
-          heap[outIdx++] = 128 | u2 >> 12 & 63;
-          heap[outIdx++] = 128 | u2 >> 6 & 63;
-          heap[outIdx++] = 128 | u2 & 63;
+          if (u > 1114111) warnOnce("Invalid Unicode code point " + ptrToString(u) + " encountered when serializing a JS string to a UTF-8 string in wasm memory! (Valid unicode code points should be in range 0-0x10FFFF).");
+          heap[outIdx++] = 240 | u >> 18;
+          heap[outIdx++] = 128 | u >> 12 & 63;
+          heap[outIdx++] = 128 | u >> 6 & 63;
+          heap[outIdx++] = 128 | u & 63;
         }
       }
       heap[outIdx] = 0;
@@ -44533,15 +44245,15 @@ var NativeCRC64 = (() => {
     }
     function lengthBytesUTF8(str) {
       var len = 0;
-      for (var i2 = 0; i2 < str.length; ++i2) {
-        var c2 = str.charCodeAt(i2);
-        if (c2 <= 127) {
+      for (var i = 0; i < str.length; ++i) {
+        var c = str.charCodeAt(i);
+        if (c <= 127) {
           len++;
-        } else if (c2 <= 2047) {
+        } else if (c <= 2047) {
           len += 2;
-        } else if (c2 >= 55296 && c2 <= 57343) {
+        } else if (c >= 55296 && c <= 57343) {
           len += 4;
-          ++i2;
+          ++i;
         } else {
           len += 3;
         }
@@ -44725,9 +44437,9 @@ var NativeCRC64 = (() => {
       err(what);
       ABORT = true;
       EXITSTATUS = 1;
-      var e2 = new WebAssembly.RuntimeError(what);
-      readyPromiseReject(e2);
-      throw e2;
+      var e = new WebAssembly.RuntimeError(what);
+      readyPromiseReject(e);
+      throw e;
     }
     var FS = {
       error: function() {
@@ -45415,8 +45127,8 @@ var NativeCRC64 = (() => {
       var binary_string = window.atob(base64);
       var len = binary_string.length;
       var bytes = new Uint8Array(len);
-      for (var i2 = 0; i2 < len; i2++) {
-        bytes[i2] = binary_string.charCodeAt(i2);
+      for (var i = 0; i < len; i++) {
+        bytes[i] = binary_string.charCodeAt(i);
       }
       return bytes;
     }
@@ -45475,9 +45187,9 @@ var NativeCRC64 = (() => {
         try {
           var exports2 = Module["instantiateWasm"](info2, receiveInstance);
           return exports2;
-        } catch (e2) {
-          err("Module.instantiateWasm callback failed with error: " + e2);
-          readyPromiseReject(e2);
+        } catch (e) {
+          err("Module.instantiateWasm callback failed with error: " + e);
+          readyPromiseReject(e);
         }
       }
       instantiateAsync().catch(readyPromiseReject);
@@ -45576,8 +45288,8 @@ var NativeCRC64 = (() => {
         wasmMemory.grow(size - buffer3.byteLength + 65535 >>> 16);
         updateGlobalBufferAndViews(wasmMemory.buffer);
         return 1;
-      } catch (e2) {
-        err("emscripten_realloc_buffer: Attempted to grow heap from " + buffer3.byteLength + " bytes to " + size + " bytes, but got error: " + e2);
+      } catch (e) {
+        err("emscripten_realloc_buffer: Attempted to grow heap from " + buffer3.byteLength + " bytes to " + size + " bytes, but got error: " + e);
       }
     }
     function _emscripten_resize_heap(requestedSize) {
@@ -45589,7 +45301,7 @@ var NativeCRC64 = (() => {
         err("Cannot enlarge memory, asked to go up to " + requestedSize + " bytes, but the limit is " + maxHeapSize + " bytes!");
         return false;
       }
-      let alignUp = (x2, multiple) => x2 + (multiple - x2 % multiple) % multiple;
+      let alignUp = (x, multiple) => x + (multiple - x % multiple) % multiple;
       for (var cutDown = 1; cutDown <= 4; cutDown *= 2) {
         var overGrownHeapSize = oldSize * (1 + 0.2 / cutDown);
         overGrownHeapSize = Math.min(overGrownHeapSize, requestedSize + 100663296);
@@ -45640,12 +45352,12 @@ var NativeCRC64 = (() => {
     }
     function _fd_write(fd, iov, iovcnt, pnum) {
       var num = 0;
-      for (var i2 = 0; i2 < iovcnt; i2++) {
+      for (var i = 0; i < iovcnt; i++) {
         var ptr = HEAPU32[iov >> 2];
         var len = HEAPU32[iov + 4 >> 2];
         iov += 8;
-        for (var j2 = 0; j2 < len; j2++) {
-          printChar(fd, HEAPU8[ptr + j2]);
+        for (var j = 0; j < len; j++) {
+          printChar(fd, HEAPU8[ptr + j]);
         }
         num += len;
       }
@@ -46150,12 +45862,12 @@ var NativeCRC64 = (() => {
       var oldOut = out;
       var oldErr = err;
       var has = false;
-      out = err = (x2) => {
+      out = err = (x) => {
         has = true;
       };
       try {
         flush_NO_FILESYSTEM();
-      } catch (e2) {
+      } catch (e) {
       }
       out = oldOut;
       err = oldErr;
@@ -46227,8 +45939,8 @@ var NativeCRC64 = (() => {
       // the total size we need next time
       prepare: function() {
         if (ensureCache.needed) {
-          for (var i2 = 0; i2 < ensureCache.temps.length; i2++) {
-            Module["_free"](ensureCache.temps[i2]);
+          for (var i = 0; i < ensureCache.temps.length; i++) {
+            Module["_free"](ensureCache.temps[i]);
           }
           ensureCache.temps.length = 0;
           Module["_free"](ensureCache.buffer);
@@ -46274,8 +45986,8 @@ var NativeCRC64 = (() => {
             offset >>>= 3;
             break;
         }
-        for (var i2 = 0; i2 < array.length; i2++) {
-          view[offset + i2] = array[i2];
+        for (var i = 0; i < array.length; i++) {
+          view[offset + i] = array[i];
         }
       }
     };
@@ -46418,8 +46130,8 @@ var UserAgentHeaderName3 = getUserAgentHeaderName3();
 
 // node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/restError.js
 var RestError3 = RestError;
-function isRestError3(e2) {
-  return isRestError(e2);
+function isRestError3(e) {
+  return isRestError(e);
 }
 
 // node_modules/@azure/storage-common/node_modules/@azure/core-rest-pipeline/dist/esm/util/wrapAbortSignal.js
@@ -46739,7 +46451,7 @@ function getURLPath(url2) {
   try {
     const urlParsed = new URL(url2);
     return urlParsed.pathname;
-  } catch (e2) {
+  } catch (e) {
     return void 0;
   }
 }
@@ -47186,25 +46898,25 @@ function compareHeader(lhs, rhs) {
 function isLessThan(lhs, rhs) {
   const tables = [table_lv0, table_lv2, table_lv4];
   let curr_level = 0;
-  let i2 = 0;
-  let j2 = 0;
+  let i = 0;
+  let j = 0;
   while (curr_level < tables.length) {
-    if (curr_level === tables.length - 1 && i2 !== j2) {
-      return i2 > j2;
+    if (curr_level === tables.length - 1 && i !== j) {
+      return i > j;
     }
-    const weight1 = i2 < lhs.length ? tables[curr_level][lhs[i2].charCodeAt(0)] : 1;
-    const weight2 = j2 < rhs.length ? tables[curr_level][rhs[j2].charCodeAt(0)] : 1;
+    const weight1 = i < lhs.length ? tables[curr_level][lhs[i].charCodeAt(0)] : 1;
+    const weight2 = j < rhs.length ? tables[curr_level][rhs[j].charCodeAt(0)] : 1;
     if (weight1 === 1 && weight2 === 1) {
-      i2 = 0;
-      j2 = 0;
+      i = 0;
+      j = 0;
       ++curr_level;
     } else if (weight1 === weight2) {
-      ++i2;
-      ++j2;
+      ++i;
+      ++j;
     } else if (weight1 === 0) {
-      ++i2;
+      ++i;
     } else if (weight2 === 0) {
-      ++j2;
+      ++j;
     } else {
       return weight1 < weight2;
     }
@@ -47290,8 +47002,8 @@ var StorageSharedKeyCredentialPolicy = class extends CredentialPolicy {
     let headersArray = request2.headers.headersArray().filter((value) => {
       return value.name.toLowerCase().startsWith(HeaderConstants.PREFIX_FOR_STORAGE);
     });
-    headersArray.sort((a2, b2) => {
-      return compareHeader(a2.name.toLowerCase(), b2.name.toLowerCase());
+    headersArray.sort((a, b) => {
+      return compareHeader(a.name.toLowerCase(), b.name.toLowerCase());
     });
     headersArray = headersArray.filter((value, index, array) => {
       if (index > 0 && value.name.toLowerCase() === array[index - 1].name.toLowerCase()) {
@@ -47312,9 +47024,9 @@ var StorageSharedKeyCredentialPolicy = class extends CredentialPolicy {
    * @param request -
    */
   getCanonicalizedResourceString(request2) {
-    const path15 = getURLPath(request2.url) || "/";
+    const path16 = getURLPath(request2.url) || "/";
     let canonicalizedResourceString = "";
-    canonicalizedResourceString += `/${this.factory.accountName}${path15}`;
+    canonicalizedResourceString += `/${this.factory.accountName}${path16}`;
     const queries = getURLQueries(request2.url);
     const lowercaseQueries = {};
     if (queries) {
@@ -47713,13 +47425,13 @@ function storageRetryPolicy(options = {}) {
           logger6.info(`RetryPolicy: =====> Try=${attempt} ${isPrimaryRetry ? "Primary" : "Secondary"}`);
           response = await next(request2);
           secondaryHas404 = secondaryHas404 || !isPrimaryRetry && response.status === 404;
-        } catch (e2) {
-          if (isRestError3(e2)) {
-            logger6.error(`RetryPolicy: Caught error, message: ${e2.message}, code: ${e2.code}`);
-            error2 = e2;
+        } catch (e) {
+          if (isRestError3(e)) {
+            logger6.error(`RetryPolicy: Caught error, message: ${e.message}, code: ${e.code}`);
+            error2 = e;
           } else {
-            logger6.error(`RetryPolicy: Caught error, message: ${getErrorMessage(e2)}`);
-            throw e2;
+            logger6.error(`RetryPolicy: Caught error, message: ${getErrorMessage(e)}`);
+            throw e;
           }
         }
         retryAgain = shouldRetry({ isPrimaryRetry, attempt, response, error: error2 });
@@ -47779,8 +47491,8 @@ function storageSharedKeyCredentialPolicy(options) {
         headersArray.push({ name, value });
       }
     }
-    headersArray.sort((a2, b2) => {
-      return compareHeader(a2.name.toLowerCase(), b2.name.toLowerCase());
+    headersArray.sort((a, b) => {
+      return compareHeader(a.name.toLowerCase(), b.name.toLowerCase());
     });
     headersArray = headersArray.filter((value, index, array) => {
       if (index > 0 && value.name.toLowerCase() === array[index - 1].name.toLowerCase()) {
@@ -47796,9 +47508,9 @@ function storageSharedKeyCredentialPolicy(options) {
     return canonicalizedHeadersStringToSign;
   }
   function getCanonicalizedResourceString(request2) {
-    const path15 = getURLPath(request2.url) || "/";
+    const path16 = getURLPath(request2.url) || "/";
     let canonicalizedResourceString = "";
-    canonicalizedResourceString += `/${options.accountName}${path15}`;
+    canonicalizedResourceString += `/${options.accountName}${path16}`;
     const queries = getURLQueries(request2.url);
     const lowercaseQueries = {};
     if (queries) {
@@ -61697,13 +61409,13 @@ var StorageClient = class extends ExtendedServiceClient {
     if (!options) {
       options = {};
     }
-    const defaults2 = {
+    const defaults3 = {
       requestContentType: "application/json; charset=utf-8"
     };
     const packageDetails = `azsdk-js-azure-storage-blob/12.30.0`;
     const userAgentPrefix = options.userAgentOptions && options.userAgentOptions.userAgentPrefix ? `${options.userAgentOptions.userAgentPrefix} ${packageDetails}` : `${packageDetails}`;
     const optionsWithDefaults = {
-      ...defaults2,
+      ...defaults3,
       ...options,
       userAgentOptions: {
         userAgentPrefix
@@ -61742,10 +61454,10 @@ var StorageContextClient = class extends StorageClient {
 // node_modules/@azure/storage-blob/dist/esm/utils/utils.common.js
 function escapeURLPath(url2) {
   const urlParsed = new URL(url2);
-  let path15 = urlParsed.pathname;
-  path15 = path15 || "/";
-  path15 = escape(path15);
-  urlParsed.pathname = path15;
+  let path16 = urlParsed.pathname;
+  path16 = path16 || "/";
+  path16 = escape(path16);
+  urlParsed.pathname = path16;
   return urlParsed.toString();
 }
 function getProxyUriFromDevConnString(connectionString) {
@@ -61830,9 +61542,9 @@ function escape(text2) {
 }
 function appendToURLPath(url2, name) {
   const urlParsed = new URL(url2);
-  let path15 = urlParsed.pathname;
-  path15 = path15 ? path15.endsWith("/") ? `${path15}${name}` : `${path15}/${name}` : name;
-  urlParsed.pathname = path15;
+  let path16 = urlParsed.pathname;
+  path16 = path16 ? path16.endsWith("/") ? `${path16}${name}` : `${path16}/${name}` : name;
+  urlParsed.pathname = path16;
   return urlParsed.toString();
 }
 function setURLParameter2(url2, name, value) {
@@ -61863,7 +61575,7 @@ function getURLScheme(url2) {
   try {
     const urlParsed = new URL(url2);
     return urlParsed.protocol.endsWith(":") ? urlParsed.protocol.slice(0, -1) : urlParsed.protocol;
-  } catch (e2) {
+  } catch (e) {
     return void 0;
   }
 }
@@ -64152,10 +63864,10 @@ var AvroParser = class _AvroParser {
     return null;
   }
   static async readBoolean(stream3, options = {}) {
-    const b2 = await _AvroParser.readByte(stream3, options);
-    if (b2 === 1) {
+    const b = await _AvroParser.readByte(stream3, options);
+    if (b === 1) {
       return true;
-    } else if (b2 === 0) {
+    } else if (b === 0) {
       return false;
     } else {
       throw new Error("Byte was not a boolean.");
@@ -64189,8 +63901,8 @@ var AvroParser = class _AvroParser {
     return { key, value };
   }
   static async readMap(stream3, readItemMethod, options = {}) {
-    const readPairMethod = (s2, opts = {}) => {
-      return _AvroParser.readMapPair(s2, readItemMethod, opts);
+    const readPairMethod = (s, opts = {}) => {
+      return _AvroParser.readMapPair(s, readItemMethod, opts);
     };
     const pairs = await _AvroParser.readArray(stream3, readPairMethod, options);
     const dict = {};
@@ -64371,8 +64083,8 @@ var AvroMapType = class extends AvroType {
   }
   // eslint-disable-next-line @typescript-eslint/no-wrapper-object-types
   read(stream3, options = {}) {
-    const readItemMethod = (s2, opts) => {
-      return this._itemType.read(s2, opts);
+    const readItemMethod = (s, opts) => {
+      return this._itemType.read(s, opts);
     };
     return AvroParser.readMap(stream3, readItemMethod, options);
   }
@@ -64399,15 +64111,15 @@ var AvroRecordType = class extends AvroType {
 };
 
 // node_modules/@azure/storage-blob/dist/esm/internal-avro/utils/utils.common.js
-function arraysEqual(a2, b2) {
-  if (a2 === b2)
+function arraysEqual(a, b) {
+  if (a === b)
     return true;
-  if (a2 == null || b2 == null)
+  if (a == null || b == null)
     return false;
-  if (a2.length !== b2.length)
+  if (a.length !== b.length)
     return false;
-  for (let i2 = 0; i2 < a2.length; ++i2) {
-    if (a2[i2] !== b2[i2])
+  for (let i = 0; i < a.length; ++i) {
+    if (a[i] !== b[i])
       return false;
   }
   return true;
@@ -64470,7 +64182,7 @@ var AvroReader = class {
     await AvroParser.readLong(this._dataStream, { abortSignal: options.abortSignal });
     this._initialized = true;
     if (this._objectIndex && this._objectIndex > 0) {
-      for (let i2 = 0; i2 < this._objectIndex; i2++) {
+      for (let i = 0; i < this._objectIndex; i++) {
         await this._itemType.read(this._dataStream, { abortSignal: options.abortSignal });
         this._itemsRemainingInBlock--;
       }
@@ -65106,13 +64818,13 @@ var StorageBlobAudience;
 
 // node_modules/@azure/storage-blob/dist/esm/PageBlobRangeResponse.js
 function rangeResponseFromModel(response) {
-  const pageRange = (response._response.parsedBody.pageRange || []).map((x2) => ({
-    offset: x2.start,
-    count: x2.end - x2.start
+  const pageRange = (response._response.parsedBody.pageRange || []).map((x) => ({
+    offset: x.start,
+    count: x.end - x.start
   }));
-  const clearRange = (response._response.parsedBody.clearRange || []).map((x2) => ({
-    offset: x2.start,
-    count: x2.end - x2.start
+  const clearRange = (response._response.parsedBody.clearRange || []).map((x) => ({
+    offset: x.start,
+    count: x.end - x.start
   }));
   return {
     ...response,
@@ -65330,7 +65042,7 @@ var Poller = class {
   onProgress(callback) {
     this.pollProgressCallbacks.push(callback);
     return () => {
-      this.pollProgressCallbacks = this.pollProgressCallbacks.filter((c2) => c2 !== callback);
+      this.pollProgressCallbacks = this.pollProgressCallbacks.filter((c) => c !== callback);
     };
   }
   /**
@@ -66001,13 +65713,13 @@ var BlobClient = class _BlobClient extends StorageClient2 {
           tracingOptions: updatedOptions.tracingOptions
         });
         return true;
-      } catch (e2) {
-        if (e2.statusCode === 404) {
+      } catch (e) {
+        if (e.statusCode === 404) {
           return false;
-        } else if (e2.statusCode === 409 && (e2.details.errorCode === BlobUsesCustomerSpecifiedEncryptionMsg || e2.details.errorCode === BlobDoesNotUseCustomerSpecifiedEncryption)) {
+        } else if (e.statusCode === 409 && (e.details.errorCode === BlobUsesCustomerSpecifiedEncryptionMsg || e.details.errorCode === BlobDoesNotUseCustomerSpecifiedEncryption)) {
           return true;
         }
-        throw e2;
+        throw e;
       }
     });
   }
@@ -66089,15 +65801,15 @@ var BlobClient = class _BlobClient extends StorageClient2 {
           _response: res._response
           // _response is made non-enumerable
         };
-      } catch (e2) {
-        if (e2.details?.errorCode === "BlobNotFound") {
+      } catch (e) {
+        if (e.details?.errorCode === "BlobNotFound") {
           return {
             succeeded: false,
-            ...e2.response?.parsedHeaders,
-            _response: e2.response
+            ...e.response?.parsedHeaders,
+            _response: e.response
           };
         }
-        throw e2;
+        throw e;
       }
     });
   }
@@ -66891,15 +66603,15 @@ var AppendBlobClient = class _AppendBlobClient extends BlobClient {
           _response: res._response
           // _response is made non-enumerable
         };
-      } catch (e2) {
-        if (e2.details?.errorCode === "BlobAlreadyExists") {
+      } catch (e) {
+        if (e.details?.errorCode === "BlobAlreadyExists") {
           return {
             succeeded: false,
-            ...e2.response?.parsedHeaders,
-            _response: e2.response
+            ...e.response?.parsedHeaders,
+            _response: e.response
           };
         }
-        throw e2;
+        throw e;
       }
     });
   }
@@ -67532,11 +67244,11 @@ var BlockBlobClient = class _BlockBlobClient extends BlobClient {
       const blockIDPrefix = randomUUID5();
       let transferProgress = 0;
       const batch = new Batch(options.concurrency);
-      for (let i2 = 0; i2 < numBlocks; i2++) {
+      for (let i = 0; i < numBlocks; i++) {
         batch.addOperation(async () => {
-          const blockID = generateBlockID(blockIDPrefix, i2);
-          const start = blockSize * i2;
-          const end = i2 === numBlocks - 1 ? size : start + blockSize;
+          const blockID = generateBlockID(blockIDPrefix, i);
+          const start = blockSize * i;
+          const end = i === numBlocks - 1 ? size : start + blockSize;
           const contentLength2 = end - start;
           blockList.push(blockID);
           await this.stageBlock(blockID, bodyFactory(start, contentLength2), contentLength2, {
@@ -67761,15 +67473,15 @@ var PageBlobClient = class _PageBlobClient extends BlobClient {
           _response: res._response
           // _response is made non-enumerable
         };
-      } catch (e2) {
-        if (e2.details?.errorCode === "BlobAlreadyExists") {
+      } catch (e) {
+        if (e.details?.errorCode === "BlobAlreadyExists") {
           return {
             succeeded: false,
-            ...e2.response?.parsedHeaders,
-            _response: e2.response
+            ...e.response?.parsedHeaders,
+            _response: e.response
           };
         }
-        throw e2;
+        throw e;
       }
     });
   }
@@ -68437,25 +68149,25 @@ var RateLimitError = class extends Error {
 };
 
 // node_modules/@actions/cache/lib/internal/uploadUtils.js
-var __awaiter17 = function(thisArg, _arguments, P2, generator) {
+var __awaiter17 = function(thisArg, _arguments, P, generator) {
   function adopt(value) {
-    return value instanceof P2 ? value : new P2(function(resolve3) {
+    return value instanceof P ? value : new P(function(resolve3) {
       resolve3(value);
     });
   }
-  return new (P2 || (P2 = Promise))(function(resolve3, reject) {
+  return new (P || (P = Promise))(function(resolve3, reject) {
     function fulfilled(value) {
       try {
         step(generator.next(value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function rejected(value) {
       try {
         step(generator["throw"](value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function step(result) {
@@ -68581,25 +68293,25 @@ import * as stream2 from "stream";
 import * as util5 from "util";
 
 // node_modules/@actions/cache/lib/internal/requestUtils.js
-var __awaiter18 = function(thisArg, _arguments, P2, generator) {
+var __awaiter18 = function(thisArg, _arguments, P, generator) {
   function adopt(value) {
-    return value instanceof P2 ? value : new P2(function(resolve3) {
+    return value instanceof P ? value : new P(function(resolve3) {
       resolve3(value);
     });
   }
-  return new (P2 || (P2 = Promise))(function(resolve3, reject) {
+  return new (P || (P = Promise))(function(resolve3, reject) {
     function fulfilled(value) {
       try {
         step(generator.next(value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function rejected(value) {
       try {
         step(generator["throw"](value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function step(result) {
@@ -68706,25 +68418,25 @@ function retryHttpClientResponse(name_1, method_1) {
 }
 
 // node_modules/@actions/cache/lib/internal/downloadUtils.js
-var __awaiter19 = function(thisArg, _arguments, P2, generator) {
+var __awaiter19 = function(thisArg, _arguments, P, generator) {
   function adopt(value) {
-    return value instanceof P2 ? value : new P2(function(resolve3) {
+    return value instanceof P ? value : new P(function(resolve3) {
       resolve3(value);
     });
   }
-  return new (P2 || (P2 = Promise))(function(resolve3, reject) {
+  return new (P || (P = Promise))(function(resolve3, reject) {
     function fulfilled(value) {
       try {
         step(generator.next(value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function rejected(value) {
       try {
         step(generator["throw"](value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function step(result) {
@@ -69130,25 +68842,25 @@ function getUserAgentString2() {
 }
 
 // node_modules/@actions/cache/lib/internal/cacheHttpClient.js
-var __awaiter20 = function(thisArg, _arguments, P2, generator) {
+var __awaiter20 = function(thisArg, _arguments, P, generator) {
   function adopt(value) {
-    return value instanceof P2 ? value : new P2(function(resolve3) {
+    return value instanceof P ? value : new P(function(resolve3) {
       resolve3(value);
     });
   }
-  return new (P2 || (P2 = Promise))(function(resolve3, reject) {
+  return new (P || (P = Promise))(function(resolve3, reject) {
     function fulfilled(value) {
       try {
         step(generator.next(value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function rejected(value) {
       try {
         step(generator["throw"](value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function step(result) {
@@ -69411,12 +69123,12 @@ var CacheScope$Type = class extends import_runtime6.MessageType {
           message.permission = reader.int64().toString();
           break;
         default:
-          let u2 = options.readUnknownField;
-          if (u2 === "throw")
+          let u = options.readUnknownField;
+          if (u === "throw")
             throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
-          let d2 = reader.skip(wireType);
-          if (u2 !== false)
-            (u2 === true ? import_runtime3.UnknownFieldHandler.onRead : u2)(this.typeName, message, fieldNo, wireType, d2);
+          let d = reader.skip(wireType);
+          if (u !== false)
+            (u === true ? import_runtime3.UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
       }
     }
     return message;
@@ -69426,9 +69138,9 @@ var CacheScope$Type = class extends import_runtime6.MessageType {
       writer.tag(1, import_runtime2.WireType.LengthDelimited).string(message.scope);
     if (message.permission !== "0")
       writer.tag(2, import_runtime2.WireType.Varint).int64(message.permission);
-    let u2 = options.writeUnknownFields;
-    if (u2 !== false)
-      (u2 == true ? import_runtime3.UnknownFieldHandler.onWrite : u2)(this.typeName, message, writer);
+    let u = options.writeUnknownFields;
+    if (u !== false)
+      (u == true ? import_runtime3.UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
     return writer;
   }
 };
@@ -69469,12 +69181,12 @@ var CacheMetadata$Type = class extends import_runtime11.MessageType {
           message.scope.push(CacheScope.internalBinaryRead(reader, reader.uint32(), options));
           break;
         default:
-          let u2 = options.readUnknownField;
-          if (u2 === "throw")
+          let u = options.readUnknownField;
+          if (u === "throw")
             throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
-          let d2 = reader.skip(wireType);
-          if (u2 !== false)
-            (u2 === true ? import_runtime8.UnknownFieldHandler.onRead : u2)(this.typeName, message, fieldNo, wireType, d2);
+          let d = reader.skip(wireType);
+          if (u !== false)
+            (u === true ? import_runtime8.UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
       }
     }
     return message;
@@ -69482,11 +69194,11 @@ var CacheMetadata$Type = class extends import_runtime11.MessageType {
   internalBinaryWrite(message, writer, options) {
     if (message.repositoryId !== "0")
       writer.tag(1, import_runtime7.WireType.Varint).int64(message.repositoryId);
-    for (let i2 = 0; i2 < message.scope.length; i2++)
-      CacheScope.internalBinaryWrite(message.scope[i2], writer.tag(2, import_runtime7.WireType.LengthDelimited).fork(), options).join();
-    let u2 = options.writeUnknownFields;
-    if (u2 !== false)
-      (u2 == true ? import_runtime8.UnknownFieldHandler.onWrite : u2)(this.typeName, message, writer);
+    for (let i = 0; i < message.scope.length; i++)
+      CacheScope.internalBinaryWrite(message.scope[i], writer.tag(2, import_runtime7.WireType.LengthDelimited).fork(), options).join();
+    let u = options.writeUnknownFields;
+    if (u !== false)
+      (u == true ? import_runtime8.UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
     return writer;
   }
 };
@@ -69538,12 +69250,12 @@ var CreateCacheEntryRequest$Type = class extends import_runtime16.MessageType {
           message.version = reader.string();
           break;
         default:
-          let u2 = options.readUnknownField;
-          if (u2 === "throw")
+          let u = options.readUnknownField;
+          if (u === "throw")
             throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
-          let d2 = reader.skip(wireType);
-          if (u2 !== false)
-            (u2 === true ? import_runtime13.UnknownFieldHandler.onRead : u2)(this.typeName, message, fieldNo, wireType, d2);
+          let d = reader.skip(wireType);
+          if (u !== false)
+            (u === true ? import_runtime13.UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
       }
     }
     return message;
@@ -69555,9 +69267,9 @@ var CreateCacheEntryRequest$Type = class extends import_runtime16.MessageType {
       writer.tag(2, import_runtime12.WireType.LengthDelimited).string(message.key);
     if (message.version !== "")
       writer.tag(3, import_runtime12.WireType.LengthDelimited).string(message.version);
-    let u2 = options.writeUnknownFields;
-    if (u2 !== false)
-      (u2 == true ? import_runtime13.UnknownFieldHandler.onWrite : u2)(this.typeName, message, writer);
+    let u = options.writeUnknownFields;
+    if (u !== false)
+      (u == true ? import_runtime13.UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
     return writer;
   }
 };
@@ -69613,12 +69325,12 @@ var CreateCacheEntryResponse$Type = class extends import_runtime16.MessageType {
           message.message = reader.string();
           break;
         default:
-          let u2 = options.readUnknownField;
-          if (u2 === "throw")
+          let u = options.readUnknownField;
+          if (u === "throw")
             throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
-          let d2 = reader.skip(wireType);
-          if (u2 !== false)
-            (u2 === true ? import_runtime13.UnknownFieldHandler.onRead : u2)(this.typeName, message, fieldNo, wireType, d2);
+          let d = reader.skip(wireType);
+          if (u !== false)
+            (u === true ? import_runtime13.UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
       }
     }
     return message;
@@ -69630,9 +69342,9 @@ var CreateCacheEntryResponse$Type = class extends import_runtime16.MessageType {
       writer.tag(2, import_runtime12.WireType.LengthDelimited).string(message.signedUploadUrl);
     if (message.message !== "")
       writer.tag(3, import_runtime12.WireType.LengthDelimited).string(message.message);
-    let u2 = options.writeUnknownFields;
-    if (u2 !== false)
-      (u2 == true ? import_runtime13.UnknownFieldHandler.onWrite : u2)(this.typeName, message, writer);
+    let u = options.writeUnknownFields;
+    if (u !== false)
+      (u == true ? import_runtime13.UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
     return writer;
   }
 };
@@ -69693,12 +69405,12 @@ var FinalizeCacheEntryUploadRequest$Type = class extends import_runtime16.Messag
           message.version = reader.string();
           break;
         default:
-          let u2 = options.readUnknownField;
-          if (u2 === "throw")
+          let u = options.readUnknownField;
+          if (u === "throw")
             throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
-          let d2 = reader.skip(wireType);
-          if (u2 !== false)
-            (u2 === true ? import_runtime13.UnknownFieldHandler.onRead : u2)(this.typeName, message, fieldNo, wireType, d2);
+          let d = reader.skip(wireType);
+          if (u !== false)
+            (u === true ? import_runtime13.UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
       }
     }
     return message;
@@ -69712,9 +69424,9 @@ var FinalizeCacheEntryUploadRequest$Type = class extends import_runtime16.Messag
       writer.tag(3, import_runtime12.WireType.Varint).int64(message.sizeBytes);
     if (message.version !== "")
       writer.tag(4, import_runtime12.WireType.LengthDelimited).string(message.version);
-    let u2 = options.writeUnknownFields;
-    if (u2 !== false)
-      (u2 == true ? import_runtime13.UnknownFieldHandler.onWrite : u2)(this.typeName, message, writer);
+    let u = options.writeUnknownFields;
+    if (u !== false)
+      (u == true ? import_runtime13.UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
     return writer;
   }
 };
@@ -69770,12 +69482,12 @@ var FinalizeCacheEntryUploadResponse$Type = class extends import_runtime16.Messa
           message.message = reader.string();
           break;
         default:
-          let u2 = options.readUnknownField;
-          if (u2 === "throw")
+          let u = options.readUnknownField;
+          if (u === "throw")
             throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
-          let d2 = reader.skip(wireType);
-          if (u2 !== false)
-            (u2 === true ? import_runtime13.UnknownFieldHandler.onRead : u2)(this.typeName, message, fieldNo, wireType, d2);
+          let d = reader.skip(wireType);
+          if (u !== false)
+            (u === true ? import_runtime13.UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
       }
     }
     return message;
@@ -69787,9 +69499,9 @@ var FinalizeCacheEntryUploadResponse$Type = class extends import_runtime16.Messa
       writer.tag(2, import_runtime12.WireType.Varint).int64(message.entryId);
     if (message.message !== "")
       writer.tag(3, import_runtime12.WireType.LengthDelimited).string(message.message);
-    let u2 = options.writeUnknownFields;
-    if (u2 !== false)
-      (u2 == true ? import_runtime13.UnknownFieldHandler.onWrite : u2)(this.typeName, message, writer);
+    let u = options.writeUnknownFields;
+    if (u !== false)
+      (u == true ? import_runtime13.UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
     return writer;
   }
 };
@@ -69851,12 +69563,12 @@ var GetCacheEntryDownloadURLRequest$Type = class extends import_runtime16.Messag
           message.version = reader.string();
           break;
         default:
-          let u2 = options.readUnknownField;
-          if (u2 === "throw")
+          let u = options.readUnknownField;
+          if (u === "throw")
             throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
-          let d2 = reader.skip(wireType);
-          if (u2 !== false)
-            (u2 === true ? import_runtime13.UnknownFieldHandler.onRead : u2)(this.typeName, message, fieldNo, wireType, d2);
+          let d = reader.skip(wireType);
+          if (u !== false)
+            (u === true ? import_runtime13.UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
       }
     }
     return message;
@@ -69866,13 +69578,13 @@ var GetCacheEntryDownloadURLRequest$Type = class extends import_runtime16.Messag
       CacheMetadata.internalBinaryWrite(message.metadata, writer.tag(1, import_runtime12.WireType.LengthDelimited).fork(), options).join();
     if (message.key !== "")
       writer.tag(2, import_runtime12.WireType.LengthDelimited).string(message.key);
-    for (let i2 = 0; i2 < message.restoreKeys.length; i2++)
-      writer.tag(3, import_runtime12.WireType.LengthDelimited).string(message.restoreKeys[i2]);
+    for (let i = 0; i < message.restoreKeys.length; i++)
+      writer.tag(3, import_runtime12.WireType.LengthDelimited).string(message.restoreKeys[i]);
     if (message.version !== "")
       writer.tag(4, import_runtime12.WireType.LengthDelimited).string(message.version);
-    let u2 = options.writeUnknownFields;
-    if (u2 !== false)
-      (u2 == true ? import_runtime13.UnknownFieldHandler.onWrite : u2)(this.typeName, message, writer);
+    let u = options.writeUnknownFields;
+    if (u !== false)
+      (u == true ? import_runtime13.UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
     return writer;
   }
 };
@@ -69928,12 +69640,12 @@ var GetCacheEntryDownloadURLResponse$Type = class extends import_runtime16.Messa
           message.matchedKey = reader.string();
           break;
         default:
-          let u2 = options.readUnknownField;
-          if (u2 === "throw")
+          let u = options.readUnknownField;
+          if (u === "throw")
             throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
-          let d2 = reader.skip(wireType);
-          if (u2 !== false)
-            (u2 === true ? import_runtime13.UnknownFieldHandler.onRead : u2)(this.typeName, message, fieldNo, wireType, d2);
+          let d = reader.skip(wireType);
+          if (u !== false)
+            (u === true ? import_runtime13.UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
       }
     }
     return message;
@@ -69945,9 +69657,9 @@ var GetCacheEntryDownloadURLResponse$Type = class extends import_runtime16.Messa
       writer.tag(2, import_runtime12.WireType.LengthDelimited).string(message.signedDownloadUrl);
     if (message.matchedKey !== "")
       writer.tag(3, import_runtime12.WireType.LengthDelimited).string(message.matchedKey);
-    let u2 = options.writeUnknownFields;
-    if (u2 !== false)
-      (u2 == true ? import_runtime13.UnknownFieldHandler.onWrite : u2)(this.typeName, message, writer);
+    let u = options.writeUnknownFields;
+    if (u !== false)
+      (u == true ? import_runtime13.UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
     return writer;
   }
 };
@@ -70027,25 +69739,25 @@ function maskSecretUrls(body2) {
 }
 
 // node_modules/@actions/cache/lib/internal/shared/cacheTwirpClient.js
-var __awaiter21 = function(thisArg, _arguments, P2, generator) {
+var __awaiter21 = function(thisArg, _arguments, P, generator) {
   function adopt(value) {
-    return value instanceof P2 ? value : new P2(function(resolve3) {
+    return value instanceof P ? value : new P(function(resolve3) {
       resolve3(value);
     });
   }
-  return new (P2 || (P2 = Promise))(function(resolve3, reject) {
+  return new (P || (P = Promise))(function(resolve3, reject) {
     function fulfilled(value) {
       try {
         step(generator.next(value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function rejected(value) {
       try {
         step(generator["throw"](value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function step(result) {
@@ -70200,26 +69912,26 @@ function internalCacheTwirpClient(options) {
 
 // node_modules/@actions/cache/lib/internal/tar.js
 import { existsSync as existsSync5, writeFileSync as writeFileSync3 } from "fs";
-import * as path12 from "path";
-var __awaiter22 = function(thisArg, _arguments, P2, generator) {
+import * as path13 from "path";
+var __awaiter22 = function(thisArg, _arguments, P, generator) {
   function adopt(value) {
-    return value instanceof P2 ? value : new P2(function(resolve3) {
+    return value instanceof P ? value : new P(function(resolve3) {
       resolve3(value);
     });
   }
-  return new (P2 || (P2 = Promise))(function(resolve3, reject) {
+  return new (P || (P = Promise))(function(resolve3, reject) {
     function fulfilled(value) {
       try {
         step(generator.next(value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function rejected(value) {
       try {
         step(generator["throw"](value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function step(result) {
@@ -70271,13 +69983,13 @@ function getTarArgs(tarPath_1, compressionMethod_1, type_1) {
     const BSD_TAR_ZSTD = tarPath.type === ArchiveToolType.BSD && compressionMethod !== CompressionMethod.Gzip && IS_WINDOWS9;
     switch (type) {
       case "create":
-        args.push("--posix", "-cf", BSD_TAR_ZSTD ? tarFile : cacheFileName.replace(new RegExp(`\\${path12.sep}`, "g"), "/"), "--exclude", BSD_TAR_ZSTD ? tarFile : cacheFileName.replace(new RegExp(`\\${path12.sep}`, "g"), "/"), "-P", "-C", workingDirectory.replace(new RegExp(`\\${path12.sep}`, "g"), "/"), "--files-from", ManifestFilename);
+        args.push("--posix", "-cf", BSD_TAR_ZSTD ? tarFile : cacheFileName.replace(new RegExp(`\\${path13.sep}`, "g"), "/"), "--exclude", BSD_TAR_ZSTD ? tarFile : cacheFileName.replace(new RegExp(`\\${path13.sep}`, "g"), "/"), "-P", "-C", workingDirectory.replace(new RegExp(`\\${path13.sep}`, "g"), "/"), "--files-from", ManifestFilename);
         break;
       case "extract":
-        args.push("-xf", BSD_TAR_ZSTD ? tarFile : archivePath.replace(new RegExp(`\\${path12.sep}`, "g"), "/"), "-P", "-C", BSD_TAR_ZSTD ? quoteAbsolutePath(workingDirectory) : workingDirectory.replace(new RegExp(`\\${path12.sep}`, "g"), "/"));
+        args.push("-xf", BSD_TAR_ZSTD ? tarFile : archivePath.replace(new RegExp(`\\${path13.sep}`, "g"), "/"), "-P", "-C", BSD_TAR_ZSTD ? quoteAbsolutePath(workingDirectory) : workingDirectory.replace(new RegExp(`\\${path13.sep}`, "g"), "/"));
         break;
       case "list":
-        args.push("-tf", BSD_TAR_ZSTD ? tarFile : archivePath.replace(new RegExp(`\\${path12.sep}`, "g"), "/"), "-P");
+        args.push("-tf", BSD_TAR_ZSTD ? tarFile : archivePath.replace(new RegExp(`\\${path13.sep}`, "g"), "/"), "-P");
         break;
     }
     if (tarPath.type === ArchiveToolType.GNU) {
@@ -70316,7 +70028,7 @@ function getWorkingDirectory() {
   return (_a = process.env["GITHUB_WORKSPACE"]) !== null && _a !== void 0 ? _a : process.cwd();
 }
 function quoteAbsolutePath(filePath) {
-  return `"${path12.resolve(filePath).replace(new RegExp(`\\${path12.sep}`, "g"), "/")}"`;
+  return `"${path13.resolve(filePath).replace(new RegExp(`\\${path13.sep}`, "g"), "/")}"`;
 }
 function getDecompressionProgram(tarPath, compressionMethod, archivePath) {
   return __awaiter22(this, void 0, void 0, function* () {
@@ -70346,7 +70058,7 @@ function getCompressionProgram(tarPath, compressionMethod) {
       case CompressionMethod.Zstd:
         return BSD_TAR_ZSTD ? [
           "zstd -T0 --long=30 --force -o",
-          cacheFileName.replace(new RegExp(`\\${path12.sep}`, "g"), "/"),
+          cacheFileName.replace(new RegExp(`\\${path13.sep}`, "g"), "/"),
           TarFilename
         ] : [
           "--use-compress-program",
@@ -70355,7 +70067,7 @@ function getCompressionProgram(tarPath, compressionMethod) {
       case CompressionMethod.ZstdWithoutLong:
         return BSD_TAR_ZSTD ? [
           "zstd -T0 --force -o",
-          cacheFileName.replace(new RegExp(`\\${path12.sep}`, "g"), "/"),
+          cacheFileName.replace(new RegExp(`\\${path13.sep}`, "g"), "/"),
           TarFilename
         ] : ["--use-compress-program", IS_WINDOWS9 ? '"zstd -T0"' : "zstdmt"];
       default:
@@ -70408,32 +70120,32 @@ function extractTar2(archivePath, compressionMethod) {
 }
 function createTar(archiveFolder, sourceDirectories, compressionMethod) {
   return __awaiter22(this, void 0, void 0, function* () {
-    writeFileSync3(path12.join(archiveFolder, ManifestFilename), sourceDirectories.join("\n"));
+    writeFileSync3(path13.join(archiveFolder, ManifestFilename), sourceDirectories.join("\n"));
     const { commands } = yield getCommands(compressionMethod, "create");
     yield execCommands(commands, archiveFolder);
   });
 }
 
 // node_modules/@actions/cache/lib/cache.js
-var __awaiter23 = function(thisArg, _arguments, P2, generator) {
+var __awaiter23 = function(thisArg, _arguments, P, generator) {
   function adopt(value) {
-    return value instanceof P2 ? value : new P2(function(resolve3) {
+    return value instanceof P ? value : new P(function(resolve3) {
       resolve3(value);
     });
   }
-  return new (P2 || (P2 = Promise))(function(resolve3, reject) {
+  return new (P || (P = Promise))(function(resolve3, reject) {
     function fulfilled(value) {
       try {
         step(generator.next(value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function rejected(value) {
       try {
         step(generator["throw"](value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function step(result) {
@@ -70559,7 +70271,7 @@ function restoreCacheV1(paths_1, primaryKey_1, restoreKeys_1, options_1) {
         info("Lookup only - skipping download");
         return cacheEntry.cacheKey;
       }
-      archivePath = path13.join(yield createTempDirectory(), getCacheFileName(compressionMethod));
+      archivePath = path14.join(yield createTempDirectory(), getCacheFileName(compressionMethod));
       debug(`Archive Path: ${archivePath}`);
       yield downloadCache(cacheEntry.archiveLocation, archivePath, options);
       if (isDebug()) {
@@ -70638,7 +70350,7 @@ function restoreCacheV2(paths_1, primaryKey_1, restoreKeys_1, options_1) {
         info("Lookup only - skipping download");
         return response.matchedKey;
       }
-      archivePath = path13.join(yield createTempDirectory(), getCacheFileName(compressionMethod));
+      archivePath = path14.join(yield createTempDirectory(), getCacheFileName(compressionMethod));
       debug(`Archive path: ${archivePath}`);
       debug(`Starting download of archive to: ${archivePath}`);
       yield downloadCache(response.signedDownloadUrl, archivePath, options);
@@ -70706,7 +70418,7 @@ function saveCacheV1(paths_1, key_1, options_1) {
       throw new Error(`Path Validation Error: Path(s) specified in the action for caching do(es) not exist, hence no cache is being saved.`);
     }
     const archiveFolder = yield createTempDirectory();
-    const archivePath = path13.join(archiveFolder, getCacheFileName(compressionMethod));
+    const archivePath = path14.join(archiveFolder, getCacheFileName(compressionMethod));
     debug(`Archive Path: ${archivePath}`);
     try {
       yield createTar(archiveFolder, cachePaths, compressionMethod);
@@ -70775,7 +70487,7 @@ function saveCacheV2(paths_1, key_1, options_1) {
       throw new Error(`Path Validation Error: Path(s) specified in the action for caching do(es) not exist, hence no cache is being saved.`);
     }
     const archiveFolder = yield createTempDirectory();
-    const archivePath = path13.join(archiveFolder, getCacheFileName(compressionMethod));
+    const archivePath = path14.join(archiveFolder, getCacheFileName(compressionMethod));
     debug(`Archive Path: ${archivePath}`);
     try {
       yield createTar(archiveFolder, cachePaths, compressionMethod);
@@ -70872,8 +70584,8 @@ var Context = class {
       if (existsSync6(process.env.GITHUB_EVENT_PATH)) {
         this.payload = JSON.parse(readFileSync2(process.env.GITHUB_EVENT_PATH, { encoding: "utf8" }));
       } else {
-        const path15 = process.env.GITHUB_EVENT_PATH;
-        process.stdout.write(`GITHUB_EVENT_PATH ${path15} does not exist${EOL8}`);
+        const path16 = process.env.GITHUB_EVENT_PATH;
+        process.stdout.write(`GITHUB_EVENT_PATH ${path16} does not exist${EOL8}`);
       }
     }
     this.eventName = process.env.GITHUB_EVENT_NAME;
@@ -70912,25 +70624,25 @@ var Context = class {
 // node_modules/@actions/github/lib/internal/utils.js
 var httpClient = __toESM(require_lib(), 1);
 var import_undici2 = __toESM(require_undici(), 1);
-var __awaiter24 = function(thisArg, _arguments, P2, generator) {
+var __awaiter24 = function(thisArg, _arguments, P, generator) {
   function adopt(value) {
-    return value instanceof P2 ? value : new P2(function(resolve3) {
+    return value instanceof P ? value : new P(function(resolve3) {
       resolve3(value);
     });
   }
-  return new (P2 || (P2 = Promise))(function(resolve3, reject) {
+  return new (P || (P = Promise))(function(resolve3, reject) {
     function fulfilled(value) {
       try {
         step(generator.next(value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function rejected(value) {
       try {
         step(generator["throw"](value));
-      } catch (e2) {
-        reject(e2);
+      } catch (e) {
+        reject(e);
       }
     }
     function step(result) {
@@ -70973,8 +70685,8 @@ function getUserAgentWithOrchestrationId(baseUserAgent) {
     const tag = `actions_orchestration_id/${sanitizedId}`;
     if (baseUserAgent === null || baseUserAgent === void 0 ? void 0 : baseUserAgent.includes(tag))
       return baseUserAgent;
-    const ua2 = baseUserAgent ? `${baseUserAgent} ` : "";
-    return `${ua2}${tag}`;
+    const ua = baseUserAgent ? `${baseUserAgent} ` : "";
+    return `${ua}${tag}`;
   }
   return baseUserAgent;
 }
@@ -71127,12 +70839,12 @@ function isPlainObject(value) {
   const Ctor = Object.prototype.hasOwnProperty.call(proto, "constructor") && proto.constructor;
   return typeof Ctor === "function" && Ctor instanceof Ctor && Function.prototype.call(Ctor) === Function.prototype.call(value);
 }
-function mergeDeep(defaults2, options) {
-  const result = Object.assign({}, defaults2);
+function mergeDeep(defaults3, options) {
+  const result = Object.assign({}, defaults3);
   Object.keys(options).forEach((key) => {
     if (isPlainObject(options[key])) {
-      if (!(key in defaults2)) Object.assign(result, { [key]: options[key] });
-      else result[key] = mergeDeep(defaults2[key], options[key]);
+      if (!(key in defaults3)) Object.assign(result, { [key]: options[key] });
+      else result[key] = mergeDeep(defaults3[key], options[key]);
     } else {
       Object.assign(result, { [key]: options[key] });
     }
@@ -71147,7 +70859,7 @@ function removeUndefinedProperties(obj) {
   }
   return obj;
 }
-function merge(defaults2, route, options) {
+function merge(defaults3, route, options) {
   if (typeof route === "string") {
     let [method, url2] = route.split(" ");
     options = Object.assign(url2 ? { method, url: url2 } : { url: method }, options);
@@ -71157,10 +70869,10 @@ function merge(defaults2, route, options) {
   options.headers = lowercaseKeys2(options.headers);
   removeUndefinedProperties(options);
   removeUndefinedProperties(options.headers);
-  const mergedOptions = mergeDeep(defaults2 || {}, options);
+  const mergedOptions = mergeDeep(defaults3 || {}, options);
   if (options.url === "/graphql") {
-    if (defaults2 && defaults2.mediaType.previews?.length) {
-      mergedOptions.mediaType.previews = defaults2.mediaType.previews.filter(
+    if (defaults3 && defaults3.mediaType.previews?.length) {
+      mergedOptions.mediaType.previews = defaults3.mediaType.previews.filter(
         (preview) => !mergedOptions.mediaType.previews.includes(preview)
       ).concat(mergedOptions.mediaType.previews);
     }
@@ -71190,7 +70902,7 @@ function extractUrlVariableNames(url2) {
   if (!matches) {
     return [];
   }
-  return matches.map(removeNonChars).reduce((a2, b2) => a2.concat(b2), []);
+  return matches.map(removeNonChars).reduce((a, b) => a.concat(b), []);
 }
 function omit(object, keysToOmit) {
   const result = { __proto__: null };
@@ -71210,8 +70922,8 @@ function encodeReserved(str) {
   }).join("");
 }
 function encodeUnreserved(str) {
-  return encodeURIComponent(str).replace(/[!'()*]/g, function(c2) {
-    return "%" + c2.charCodeAt(0).toString(16).toUpperCase();
+  return encodeURIComponent(str).replace(/[!'()*]/g, function(c) {
+    return "%" + c.charCodeAt(0).toString(16).toUpperCase();
   });
 }
 function encodeValue(operator, value, key) {
@@ -71248,9 +70960,9 @@ function getValues(context5, operator, key, modifier) {
             );
           });
         } else {
-          Object.keys(value).forEach(function(k2) {
-            if (isDefined2(value[k2])) {
-              result.push(encodeValue(operator, value[k2], k2));
+          Object.keys(value).forEach(function(k) {
+            if (isDefined2(value[k])) {
+              result.push(encodeValue(operator, value[k], k));
             }
           });
         }
@@ -71261,10 +70973,10 @@ function getValues(context5, operator, key, modifier) {
             tmp.push(encodeValue(operator, value2));
           });
         } else {
-          Object.keys(value).forEach(function(k2) {
-            if (isDefined2(value[k2])) {
-              tmp.push(encodeUnreserved(k2));
-              tmp.push(encodeValue(operator, value[k2].toString()));
+          Object.keys(value).forEach(function(k) {
+            if (isDefined2(value[k])) {
+              tmp.push(encodeUnreserved(k));
+              tmp.push(encodeValue(operator, value[k].toString()));
             }
           });
         }
@@ -71290,14 +71002,14 @@ function getValues(context5, operator, key, modifier) {
 }
 function parseUrl(template) {
   return {
-    expand: expand.bind(null, template)
+    expand: expand2.bind(null, template)
   };
 }
-function expand(template, context5) {
+function expand2(template, context5) {
   var operators = ["+", "#", ".", "/", ";", "?", "&"];
   template = template.replace(
     /\{([^\{\}]+)\}|([^\{\}]+)/g,
-    function(_2, expression, literal) {
+    function(_, expression, literal) {
       if (expression) {
         let operator = "";
         const values = [];
@@ -71396,8 +71108,8 @@ function parse2(options) {
     options.request ? { request: options.request } : null
   );
 }
-function endpointWithDefaults(defaults2, route, options) {
-  return parse2(merge(defaults2, route, options));
+function endpointWithDefaults(defaults3, route, options) {
+  return parse2(merge(defaults3, route, options));
 }
 function withDefaults(oldDefaults, newDefaults) {
   const DEFAULTS2 = merge(oldDefaults, newDefaults);
@@ -71447,10 +71159,10 @@ for (let code = 97; code <= 122; code++) {
   CHAR_MAP[code] |= TOKEN_FLAG;
 }
 var NullObject = /* @__PURE__ */ (() => {
-  const C2 = function() {
+  const C = function() {
   };
-  C2.prototype = /* @__PURE__ */ Object.create(null);
-  return C2;
+  C.prototype = /* @__PURE__ */ Object.create(null);
+  return C;
 })();
 function parse3(header, options) {
   const stopFlags = SEMI_FLAG | (options?.comma === true ? COMMA_FLAG : 0);
@@ -71715,17 +71427,17 @@ var stringifyIteratively = (rootValue, replacer, spaceParam) => {
       }
     } else {
       while (node.index < node.keys.length) {
-        const k2 = node.keys[node.index++];
-        const isFilteredOutByArray = propertyList && !propertyList.has(k2);
+        const k = node.keys[node.index++];
+        const isFilteredOutByArray = propertyList && !propertyList.has(k);
         if (isFilteredOutByArray) continue;
-        const childRaw = node.val[k2];
-        const childVal = prepareVal(node.val, k2, childRaw);
+        const childRaw = node.val[k];
+        const childVal = prepareVal(node.val, k, childRaw);
         if (isUnstringifiable(childVal)) continue;
         if (!node.first) chunks.push(",");
         if (space) {
-          chunks.push("\n" + space.repeat(level) + originalStringify(k2) + ": ");
+          chunks.push("\n" + space.repeat(level) + originalStringify(k) + ": ");
         } else {
-          chunks.push(originalStringify(k2) + ":");
+          chunks.push(originalStringify(k) + ":");
         }
         const isComplexObject = childVal !== null && typeof childVal === "object";
         const isNativeRaw = isRawJSON(childVal);
@@ -71734,7 +71446,7 @@ var stringifyIteratively = (rootValue, replacer, spaceParam) => {
             throw new TypeError("Converting circular structure to JSON");
           }
           visited.add(childVal);
-          stack.push(createStackNode(node.val, k2, childVal));
+          stack.push(createStackNode(node.val, k, childVal));
           node.first = false;
           break;
         } else {
@@ -71827,7 +71539,7 @@ var isContextSourceSupported = () => {
   try {
     const result = JSON.parse(
       "1",
-      (_2, __, context5) => !!context5?.source && context5.source === "1"
+      (_, __, context5) => !!context5?.source && context5.source === "1"
     );
     featureCache.set(parseFingerprint, result);
     return result;
@@ -71874,8 +71586,8 @@ var applyReviverIteratively = (parsed, userReviver) => {
       const isComplexObject = value !== null && typeof value === "object";
       if (isComplexObject) {
         const keys = Object.keys(value);
-        for (let i2 = keys.length - 1; i2 >= 0; i2--) {
-          stack.push({ parent: value, key: keys[i2], visited: false });
+        for (let i = keys.length - 1; i >= 0; i--) {
+          stack.push({ parent: value, key: keys[i], visited: false });
         }
       }
     } else {
@@ -71901,20 +71613,20 @@ var applyReviverIteratively = (parsed, userReviver) => {
 var serializeBigInts = (text2) => {
   return text2.replace(
     stringsOrLargeNumbers,
-    (match2, digits, fractional, exponential, offset) => {
-      const isString = match2[0] === '"';
-      const isNoise = isString && noiseValueWithQuotes.test(match2);
+    (match3, digits, fractional, exponential, offset) => {
+      const isString = match3[0] === '"';
+      const isNoise = isString && noiseValueWithQuotes.test(match3);
       if (isNoise) {
-        const afterMatch = offset + match2.length;
+        const afterMatch = offset + match3.length;
         const isPropertyName = isFollowedByColon(text2, afterMatch);
-        if (isPropertyName) return match2;
-        return match2.slice(0, -1) + 'n"';
+        if (isPropertyName) return match3;
+        return match3.slice(0, -1) + 'n"';
       }
       const hasFractionalOrExponential = fractional || exponential;
       const isLessThanMaxSafeInt = digits && (digits.length < MAX_DIGITS || digits.length === MAX_DIGITS && digits <= MAX_INT);
       const isStandardValue = isString || hasFractionalOrExponential || isLessThanMaxSafeInt;
-      if (isStandardValue) return match2;
-      return '"' + match2 + 'n"';
+      if (isStandardValue) return match3;
+      return '"' + match3 + 'n"';
     }
   );
 };
@@ -72146,7 +71858,7 @@ function toErrorMessage(data) {
   if (typeof data === "object" && data !== null && "message" in data) {
     const objectData = data;
     const suffix = "documentation_url" in objectData ? ` - ${objectData.documentation_url}` : "";
-    return Array.isArray(objectData.errors) ? `${objectData.message}: ${objectData.errors.map((v2) => JSONStringify(v2)).join(", ")}${suffix}` : `${objectData.message}${suffix}`;
+    return Array.isArray(objectData.errors) ? `${objectData.message}: ${objectData.errors.map((v) => JSONStringify(v)).join(", ")}${suffix}` : `${objectData.message}${suffix}`;
   }
   return `Unknown error: ${JSONStringify(data)}`;
 }
@@ -72179,7 +71891,7 @@ var request = withDefaults2(endpoint, defaults_default);
 var VERSION3 = "0.0.0-development";
 function _buildMessageForResponseErrors(data) {
   return `Request failed due to following response errors:
-` + data.errors.map((e2) => ` - ${e2.message}`).join("\n");
+` + data.errors.map((e) => ` - ${e.message}`).join("\n");
 }
 var GraphqlResponseError = class extends Error {
   constructor(request2, headers, response) {
@@ -72287,8 +71999,8 @@ function withCustomRequest(customRequest) {
 
 // node_modules/@octokit/auth-token/dist-bundle/index.js
 var b64url = "(?:[a-zA-Z0-9_-]+)";
-var sep9 = "\\.";
-var jwtRE = new RegExp(`^${b64url}${sep9}${b64url}${sep9}${b64url}$`);
+var sep10 = "\\.";
+var jwtRE = new RegExp(`^${b64url}${sep10}${b64url}${sep10}${b64url}$`);
 var isJWT = jwtRE.test.bind(jwtRE);
 async function auth(token) {
   const isApp = isJWT(token);
@@ -72356,21 +72068,21 @@ function createLogger(logger8 = {}) {
 var userAgentTrail = `octokit-core.js/${VERSION4} ${getUserAgent()}`;
 var Octokit = class {
   static VERSION = VERSION4;
-  static defaults(defaults2) {
+  static defaults(defaults3) {
     const OctokitWithDefaults = class extends this {
       constructor(...args) {
         const options = args[0] || {};
-        if (typeof defaults2 === "function") {
-          super(defaults2(options));
+        if (typeof defaults3 === "function") {
+          super(defaults3(options));
           return;
         }
         super(
           Object.assign(
             {},
-            defaults2,
+            defaults3,
             options,
-            options.userAgent && defaults2.userAgent ? {
-              userAgent: `${options.userAgent} ${defaults2.userAgent}`
+            options.userAgent && defaults3.userAgent ? {
+              userAgent: `${options.userAgent} ${defaults3.userAgent}`
             } : null
           )
         );
@@ -72454,8 +72166,8 @@ var Octokit = class {
       this.auth = auth2;
     }
     const classConstructor = this.constructor;
-    for (let i2 = 0; i2 < classConstructor.plugins.length; ++i2) {
-      Object.assign(this, classConstructor.plugins[i2](this, options));
+    for (let i = 0; i < classConstructor.plugins.length; ++i) {
+      Object.assign(this, classConstructor.plugins[i](this, options));
     }
   }
   // assigned during constructor
@@ -74766,14 +74478,14 @@ var endpoints_default = Endpoints;
 var endpointMethodsMap = /* @__PURE__ */ new Map();
 for (const [scope, endpoints] of Object.entries(endpoints_default)) {
   for (const [methodName, endpoint2] of Object.entries(endpoints)) {
-    const [route, defaults2, decorations] = endpoint2;
+    const [route, defaults3, decorations] = endpoint2;
     const [method, url2] = route.split(/ /);
     const endpointDefaults = Object.assign(
       {
         method,
         url: url2
       },
-      defaults2
+      defaults3
     );
     if (!endpointMethodsMap.has(scope)) {
       endpointMethodsMap.set(scope, /* @__PURE__ */ new Map());
@@ -74843,8 +74555,8 @@ function endpointsToMethods(octokit) {
   }
   return newMethods;
 }
-function decorate(octokit, scope, methodName, defaults2, decorations) {
-  const requestWithDefaults = octokit.request.defaults(defaults2);
+function decorate(octokit, scope, methodName, defaults3, decorations) {
+  const requestWithDefaults = octokit.request.defaults(defaults3);
   function withDecorations(...args) {
     let options = requestWithDefaults.endpoint.merge(...args);
     if (decorations.mapToData) {
@@ -75021,14 +74733,14 @@ paginateRest.VERSION = VERSION6;
 // node_modules/@actions/github/lib/utils.js
 var context3 = new Context();
 var baseUrl = getApiBaseUrl();
-var defaults = {
+var defaults2 = {
   baseUrl,
   request: {
     agent: getProxyAgent(baseUrl),
     fetch: getProxyFetch(baseUrl)
   }
 };
-var GitHub = Octokit.plugin(restEndpointMethods, paginateRest).defaults(defaults);
+var GitHub = Octokit.plugin(restEndpointMethods, paginateRest).defaults(defaults2);
 function getOctokitOptions(token, options) {
   const opts = Object.assign({}, options || {});
   const auth2 = getAuthString(token, opts);
@@ -75052,7 +74764,7 @@ function getOctokit(token, options, ...additionalPlugins) {
 // src/deps.js
 var core = { ...core_exports };
 var exec2 = { ...exec_exports };
-var io2 = { ...io_exports };
+var io = { ...io_exports };
 var tc = { ...tool_cache_exports };
 var cache = { ...cache_exports };
 var github = { ...github_exports };
@@ -75090,15 +74802,15 @@ var PLATFORMS = {
 };
 function resolvePlatform() {
   const key = `${process.platform}:${process.arch}`;
-  const platform3 = PLATFORMS[key];
-  if (!platform3) {
+  const platform4 = PLATFORMS[key];
+  if (!platform4) {
     throw new Error(
       `CodeCharter CLI is not available for ${process.platform}/${process.arch}. Supported: ${Object.values(PLATFORMS).join(", ")}.`
     );
   }
-  return platform3;
+  return platform4;
 }
-async function downloadArchive(url2, apiKey, destDir, isWindows2) {
+async function downloadArchive(url2, apiKey, destDir, isWindows3) {
   const http3 = new HttpClient("codecharter-action");
   const res = await http3.get(url2, { Authorization: `Bearer ${apiKey}` });
   const status = res.message.statusCode || 0;
@@ -75120,7 +74832,7 @@ async function downloadArchive(url2, apiKey, destDir, isWindows2) {
     const body2 = (await res.readBody()).trim();
     throw new Error(`CLI download failed with HTTP ${status}.${body2 ? " " + body2 : ""}`);
   }
-  const archive = path14.join(destDir, isWindows2 ? "codecharter.zip" : "codecharter.tar.gz");
+  const archive = path15.join(destDir, isWindows3 ? "codecharter.zip" : "codecharter.tar.gz");
   await pipeline3(res.message, fs10.createWriteStream(archive));
   const headerSha = res.message.headers["x-codecharter-sha256"] || res.message.headers["x-codeguard-sha256"];
   const expectedSha = Array.isArray(headerSha) ? headerSha[0] : headerSha;
@@ -75137,13 +74849,13 @@ async function verifySha(archive, expectedSha) {
     throw new Error(`SHA-256 mismatch - downloaded archive is corrupt. expected=${expectedSha} actual=${actual}`);
   }
 }
-function findExecutable(root, isWindows2) {
-  const names = isWindows2 ? /* @__PURE__ */ new Set(["codecharter.exe", "codeguard.exe", "CodeCharter.Cli.exe", "CodeGuard.Cli.exe"]) : /* @__PURE__ */ new Set(["codecharter", "codeguard", "CodeCharter.Cli", "CodeGuard.Cli"]);
+function findExecutable(root, isWindows3) {
+  const names = isWindows3 ? /* @__PURE__ */ new Set(["codecharter.exe", "codeguard.exe", "CodeCharter.Cli.exe", "CodeGuard.Cli.exe"]) : /* @__PURE__ */ new Set(["codecharter", "codeguard", "CodeCharter.Cli", "CodeGuard.Cli"]);
   const stack = [root];
   while (stack.length > 0) {
     const dir = stack.pop();
     for (const entry of fs10.readdirSync(dir, { withFileTypes: true })) {
-      const full = path14.join(dir, entry.name);
+      const full = path15.join(dir, entry.name);
       if (entry.isDirectory()) {
         stack.push(full);
       } else if (names.has(entry.name)) {
@@ -75164,19 +74876,19 @@ function touchFolder(dir) {
     core.debug(`Could not touch ${dir}: ${err instanceof Error ? err.message : err}`);
   }
 }
-function completeExecutable(dir, isWindows2) {
-  if (!fs10.existsSync(path14.join(dir, CLI_COMPLETE_MARKER))) return null;
-  return findExecutable(dir, isWindows2);
+function completeExecutable(dir, isWindows3) {
+  if (!fs10.existsSync(path15.join(dir, CLI_COMPLETE_MARKER))) return null;
+  return findExecutable(dir, isWindows3);
 }
 function siblingPath(dir, label) {
   return `${dir}.${label}-${process.pid}-${crypto4.randomBytes(4).toString("hex")}`;
 }
-function tryRename(from, to2) {
+function tryRename(from, to) {
   try {
-    fs10.renameSync(from, to2);
+    fs10.renameSync(from, to);
     return null;
   } catch (err) {
-    core.debug(`Could not rename ${from} to ${to2}: ${err instanceof Error ? err.message : err}`);
+    core.debug(`Could not rename ${from} to ${to}: ${err instanceof Error ? err.message : err}`);
     return err && err.code || (err instanceof Error ? err.message : String(err));
   }
 }
@@ -75190,8 +74902,8 @@ function processAlive(pid) {
   }
 }
 async function removeLeftoverCopies(cliDir, keep, now = Date.now()) {
-  const parent = path14.dirname(cliDir);
-  const prefix2 = `${path14.basename(cliDir)}.`;
+  const parent = path15.dirname(cliDir);
+  const prefix2 = `${path15.basename(cliDir)}.`;
   const pattern = /^(?:staging|stale)-(\d+)-[0-9a-f]+$/;
   let names;
   try {
@@ -75201,34 +74913,34 @@ async function removeLeftoverCopies(cliDir, keep, now = Date.now()) {
   }
   for (const name of names) {
     if (!name.startsWith(prefix2)) continue;
-    const match2 = pattern.exec(name.slice(prefix2.length));
-    const full = path14.join(parent, name);
-    if (!match2 || full === keep) continue;
+    const match3 = pattern.exec(name.slice(prefix2.length));
+    const full = path15.join(parent, name);
+    if (!match3 || full === keep) continue;
     try {
       if (now - fs10.statSync(full).mtimeMs < LEFTOVER_MIN_AGE_MS) continue;
-      if (processAlive(Number(match2[1]))) continue;
-      await io2.rmRF(full);
+      if (processAlive(Number(match3[1]))) continue;
+      await io.rmRF(full);
       core.debug(`Removed the leftover CLI copy ${full}.`);
     } catch (err) {
       core.debug(`Kept the leftover CLI copy ${full}: ${err instanceof Error ? err.message : err}`);
     }
   }
 }
-async function publishCli(stagingDir, cliDir, isWindows2) {
-  const exe = await publishOrKeep(stagingDir, cliDir, isWindows2);
+async function publishCli(stagingDir, cliDir, isWindows3) {
+  const exe = await publishOrKeep(stagingDir, cliDir, isWindows3);
   await removeLeftoverCopies(cliDir, stagingDir);
   return exe;
 }
-async function publishOrKeep(stagingDir, cliDir, isWindows2) {
+async function publishOrKeep(stagingDir, cliDir, isWindows3) {
   let failure;
   let blocked = false;
   for (let attempt = 0; ; attempt++) {
     failure = tryRename(stagingDir, cliDir);
-    if (!failure) return findExecutable(cliDir, isWindows2);
-    const winner = completeExecutable(cliDir, isWindows2);
+    if (!failure) return findExecutable(cliDir, isWindows3);
+    const winner = completeExecutable(cliDir, isWindows3);
     if (winner) {
       core.info("Another job installed this CodeCharter CLI version first; using its copy.");
-      await io2.rmRF(stagingDir);
+      await io.rmRF(stagingDir);
       return winner;
     }
     const inTheWay = fs10.existsSync(cliDir);
@@ -75250,7 +74962,7 @@ async function publishOrKeep(stagingDir, cliDir, isWindows2) {
   core.warning(
     `${cause} This run uses its own copy at ${stagingDir} instead, which does not affect the analysis. ${remedy}`
   );
-  return findExecutable(stagingDir, isWindows2);
+  return findExecutable(stagingDir, isWindows3);
 }
 function discoverSolutions(workspace) {
   const skip = /* @__PURE__ */ new Set(["node_modules", "bin", "obj", ".git"]);
@@ -75266,26 +74978,26 @@ function discoverSolutions(workspace) {
       continue;
     }
     for (const entry of entries) {
-      const full = path14.join(dir, entry.name);
+      const full = path15.join(dir, entry.name);
       if (entry.isDirectory()) {
         if (!skip.has(entry.name)) stack.push(full);
         continue;
       }
-      const ext = path14.extname(entry.name).toLowerCase();
-      const rel = path14.relative(workspace, full);
-      if (ext === ".sln" || ext === ".slnx") solutions.push(rel);
-      else if (ext === ".csproj") projects.push(rel);
+      const ext2 = path15.extname(entry.name).toLowerCase();
+      const rel = path15.relative(workspace, full);
+      if (ext2 === ".sln" || ext2 === ".slnx") solutions.push(rel);
+      else if (ext2 === ".csproj") projects.push(rel);
     }
   }
-  const byDepthThenName = (a2, b2) => {
-    const depth = a2.split(path14.sep).length - b2.split(path14.sep).length;
-    return depth !== 0 ? depth : a2.localeCompare(b2);
+  const byDepthThenName = (a, b) => {
+    const depth = a.split(path15.sep).length - b.split(path15.sep).length;
+    return depth !== 0 ? depth : a.localeCompare(b);
   };
   const chosen = solutions.length > 0 ? solutions : projects;
   return chosen.sort(byDepthThenName);
 }
 function findConfigYml(workspace) {
-  const configPath = [".codecharter", ".codeguard"].map((dir) => path14.join(workspace, dir, "config.yml")).find((candidate) => {
+  const configPath = [".codecharter", ".codeguard"].map((dir) => path15.join(workspace, dir, "config.yml")).find((candidate) => {
     try {
       return fs10.existsSync(candidate);
     } catch {
@@ -75304,14 +75016,14 @@ function hasConfiguredListKey(workspace, key) {
   if (text2 === null) return false;
   const lines = text2.split(/\r?\n/);
   const keyPattern = new RegExp(`^${key}:\\s*(.*)$`);
-  for (let i2 = 0; i2 < lines.length; i2++) {
-    const match2 = keyPattern.exec(lines[i2].replace(/#.*$/, ""));
-    if (!match2) continue;
-    const inline = match2[1].trim();
+  for (let i = 0; i < lines.length; i++) {
+    const match3 = keyPattern.exec(lines[i].replace(/#.*$/, ""));
+    if (!match3) continue;
+    const inline = match3[1].trim();
     if (inline.startsWith("[")) return /\[\s*[^\s\]]/.test(inline);
     if (inline.length > 0) return true;
-    for (let j2 = i2 + 1; j2 < lines.length; j2++) {
-      const next = lines[j2].replace(/#.*$/, "");
+    for (let j = i + 1; j < lines.length; j++) {
+      const next = lines[j].replace(/#.*$/, "");
       if (next.trim().length === 0) continue;
       if (/^\S/.test(next) && !next.trimStart().startsWith("-")) break;
       if (/^\s*-\s+\S/.test(next)) return true;
@@ -75332,8 +75044,8 @@ async function gitCapture(args) {
     ignoreReturnCode: true,
     silent: true,
     listeners: {
-      stdout: (d2) => {
-        out += d2.toString();
+      stdout: (d) => {
+        out += d.toString();
       }
     }
   });
@@ -75356,7 +75068,7 @@ var ZERO_SHA = /^0+$/;
 var OBJECT_ID = "(?:[0-9a-f]{40}|[0-9a-f]{64})";
 var PARENT_LINE = new RegExp(`(?<=^tree ${OBJECT_ID}\\n(?:parent ${OBJECT_ID}\\n)*)parent (${OBJECT_ID})\\n`, "g");
 function commitParents(commit) {
-  return Array.from(commit.matchAll(PARENT_LINE), (match2) => match2[1]);
+  return Array.from(commit.matchAll(PARENT_LINE), (match3) => match3[1]);
 }
 function unreadableCheckoutMessage(workspace, prHead) {
   return `Cannot tell which lines this pull request changed: the checked-out commit (HEAD) in ${workspace} cannot be read, so it cannot be compared with the pull request head ${prHead}. What to do: run actions/checkout into the workspace before this action.`;
@@ -75456,7 +75168,7 @@ async function resolveDiffArgs(diffInput, workspace, tmp) {
     }
     gitDiffArgs.push(range2.base, range2.head);
   } else {
-    const asWorkspace = path14.resolve(workspace, value);
+    const asWorkspace = path15.resolve(workspace, value);
     if (fs10.existsSync(asWorkspace) && fs10.statSync(asWorkspace).isFile()) {
       return ["--diff", asWorkspace];
     }
@@ -75474,8 +75186,8 @@ async function resolveDiffArgs(diffInput, workspace, tmp) {
     ignoreReturnCode: true,
     silent: true,
     listeners: {
-      stdout: (d2) => {
-        out += d2.toString();
+      stdout: (d) => {
+        out += d.toString();
       }
     }
   });
@@ -75485,7 +75197,7 @@ async function resolveDiffArgs(diffInput, workspace, tmp) {
     );
     return null;
   }
-  const diffFile = path14.join(tmp, "codecharter.diff");
+  const diffFile = path15.join(tmp, "codecharter.diff");
   fs10.writeFileSync(diffFile, out);
   if (!out.trim()) {
     core.warning("The resolved diff is empty; in diff mode that means nothing is analyzed.");
@@ -75514,7 +75226,7 @@ function validateCoverageDiffInputs(diffInput, minDiffInput, workspace, rangeFla
     return false;
   }
   if (lower === "true") return true;
-  const asWorkspace = path14.resolve(workspace, value);
+  const asWorkspace = path15.resolve(workspace, value);
   if (fs10.existsSync(asWorkspace) && fs10.statSync(asWorkspace).isFile()) {
     core.setFailed(
       `\`diff\` points at the file "${value}", but coverage mode gates a git ref range, not a diff file. What to do: set \`diff: true\` to gate the pull request's or push's changed lines, or pass a range such as \`origin/main..HEAD\`.`
@@ -75548,7 +75260,7 @@ function validateRangeFlagValues(options) {
   return true;
 }
 function rangeFlagsNeedDiffMessage(flags) {
-  const names = flags.map((f2) => `\`${f2}\``).join(" and ");
+  const names = flags.map((f) => `\`${f}\``).join(" and ");
   return `${names} ${flags.length > 1 ? "need" : "needs"} a changed-lines range, but \`diff\` is off or resolved no range. What to do: set \`diff: true\` (or a git ref range) so the CLI receives \`--git-ref\`, or remove the input.`;
 }
 function unconnectedRangeMessage({ base, head, mergeCommit }) {
@@ -75641,39 +75353,39 @@ function humanizeKey(key) {
 }
 function describeEntry(entry) {
   if (entry === null || typeof entry !== "object") return String(entry);
-  return Object.entries(entry).filter(([, v2]) => v2 !== null && v2 !== void 0 && v2 !== "").map(([k2, v2]) => `${k2}: ${typeof v2 === "object" ? JSON.stringify(v2) : v2}`).join(", ");
+  return Object.entries(entry).filter(([, v]) => v !== null && v !== void 0 && v !== "").map(([k, v]) => `${k}: ${typeof v === "object" ? JSON.stringify(v) : v}`).join(", ");
 }
 function faultElements(elements) {
   if (!Array.isArray(elements)) return "";
-  const described = elements.filter((e2) => e2 && typeof e2 === "object").map((e2) => {
-    const name = [text(e2.namespace), text(e2.name)].filter(Boolean).join(".");
-    const file = text(e2.filePath) ? path14.basename(e2.filePath.replace(/\\/g, "/")) : "";
-    const where2 = file ? ` (${file}${Number.isFinite(e2.line) ? `:${e2.line}` : ""})` : "";
-    return `${[text(e2.kind).toLowerCase(), name].filter(Boolean).join(" ")}${where2}`;
+  const described = elements.filter((e) => e && typeof e === "object").map((e) => {
+    const name = [text(e.namespace), text(e.name)].filter(Boolean).join(".");
+    const file = text(e.filePath) ? path15.basename(e.filePath.replace(/\\/g, "/")) : "";
+    const where2 = file ? ` (${file}${Number.isFinite(e.line) ? `:${e.line}` : ""})` : "";
+    return `${[text(e.kind).toLowerCase(), name].filter(Boolean).join(" ")}${where2}`;
   }).filter(Boolean);
   const shown = described.slice(0, 3);
   const more = described.length - shown.length;
   return shown.length ? ` on ${shown.join(", ")}${more > 0 ? ` and ${more} more` : ""}` : "";
 }
-function describeRuleFault(f2) {
-  const kind = RULE_FAULT_KINDS[f2.kind] || `faulted (${text(f2.kind) || "unknown kind"})`;
-  const times = Number.isFinite(f2.count) && f2.count > 1 ? ` ${f2.count} times` : "";
-  const types2 = Array.isArray(f2.exceptionTypes) && f2.exceptionTypes.length ? ` (${f2.exceptionTypes.join(", ")})` : "";
-  const at2 = f2.expression && Number.isFinite(f2.expression.line) ? ` at rule line ${f2.expression.line}${Number.isFinite(f2.expression.column) ? `:${f2.expression.column}` : ""}` : "";
-  const message = text(f2.message) ? `: ${f2.message}` : "";
-  return `Rule ${text(f2.ruleId) || "unknown"} ${kind}${times}${types2}${at2}${faultElements(f2.elements)}${message}`;
+function describeRuleFault(f) {
+  const kind = RULE_FAULT_KINDS[f.kind] || `faulted (${text(f.kind) || "unknown kind"})`;
+  const times = Number.isFinite(f.count) && f.count > 1 ? ` ${f.count} times` : "";
+  const types2 = Array.isArray(f.exceptionTypes) && f.exceptionTypes.length ? ` (${f.exceptionTypes.join(", ")})` : "";
+  const at = f.expression && Number.isFinite(f.expression.line) ? ` at rule line ${f.expression.line}${Number.isFinite(f.expression.column) ? `:${f.expression.column}` : ""}` : "";
+  const message = text(f.message) ? `: ${f.message}` : "";
+  return `Rule ${text(f.ruleId) || "unknown"} ${kind}${times}${types2}${at}${faultElements(f.elements)}${message}`;
 }
 function reachDetail(reach) {
   const list = (key) => Array.isArray(reach[key]) ? reach[key] : [];
   const lines = [
     ...list("projectLoadFailures").map(
-      (p2) => `Project ${text(p2 && p2.project) || "unknown"} did not load: ${text(p2 && p2.cause) || "no cause given"}`
+      (p) => `Project ${text(p && p.project) || "unknown"} did not load: ${text(p && p.cause) || "no cause given"}`
     ),
-    ...list("workspaceLoadFailures").map((w2) => `Workspace load failure: ${describeEntry(w2)}`),
+    ...list("workspaceLoadFailures").map((w) => `Workspace load failure: ${describeEntry(w)}`),
     ...list("unevaluableRules").map(
-      (r2) => `Rule ${text(r2 && r2.ruleId) || "unknown"} could not be evaluated: ${text(r2 && r2.reason) || "no reason given"}`
+      (r) => `Rule ${text(r && r.ruleId) || "unknown"} could not be evaluated: ${text(r && r.reason) || "no reason given"}`
     ),
-    ...list("ruleFaults").filter((f2) => f2 && typeof f2 === "object").map(describeRuleFault)
+    ...list("ruleFaults").filter((f) => f && typeof f === "object").map(describeRuleFault)
   ];
   for (const [key, value] of Object.entries(reach)) {
     if (REACH_KNOWN_KEYS.has(key) || !Array.isArray(value)) continue;
@@ -75703,13 +75415,13 @@ function reachFromReport(report) {
 }
 function formatRuleSources(ruleSources) {
   if (!ruleSources || ruleSources.length === 0) return "";
-  return ruleSources.map((s2) => {
-    const identity = s2.identity || s2.declaredIdentity || "unknown source";
-    if (s2.isResolved === false) {
-      const reason = unresolvedReason(s2);
+  return ruleSources.map((s) => {
+    const identity = s.identity || s.declaredIdentity || "unknown source";
+    if (s.isResolved === false) {
+      const reason = unresolvedReason(s);
       return `${identity} (unresolved${reason ? `: ${reason}` : ""})`;
     }
-    const count = typeof s2.resolvedCount === "number" ? s2.resolvedCount : 0;
+    const count = typeof s.resolvedCount === "number" ? s.resolvedCount : 0;
     return `${count} from ${identity}`;
   }).join(", ");
 }
@@ -75719,24 +75431,24 @@ function unresolvedReason(source) {
 }
 function formatUnresolvedSources(reach) {
   return reach.unresolvedSources.map((name) => {
-    const source = reach.ruleSources.find((s2) => s2 && (s2.identity === name || s2.declaredIdentity === name));
+    const source = reach.ruleSources.find((s) => s && (s.identity === name || s.declaredIdentity === name));
     const reason = unresolvedReason(source);
     return reason ? `${name} (${reason})` : name;
   });
 }
 function formatDrift(drift) {
   if (!drift || drift.length === 0) return [];
-  return drift.map((d2) => {
-    if (d2.kind === "version-not-satisfied") {
-      return `${d2.profile}: config.yml requests ${d2.requestedSpec}, the lock has ${d2.lockedVersion}`;
+  return drift.map((d) => {
+    if (d.kind === "version-not-satisfied") {
+      return `${d.profile}: config.yml requests ${d.requestedSpec}, the lock has ${d.lockedVersion}`;
     }
-    const rest = Object.entries(d2).filter(([k2]) => k2 !== "kind").map(([k2, v2]) => `${k2}: ${v2}`).join(", ");
-    return `${d2.kind || "drift"}${rest ? ` (${rest})` : ""}`;
+    const rest = Object.entries(d).filter(([k]) => k !== "kind").map(([k, v]) => `${k}: ${v}`).join(", ");
+    return `${d.kind || "drift"}${rest ? ` (${rest})` : ""}`;
   });
 }
 function inconclusiveReasonsFromLog(output) {
   if (!/^Inconclusive run:/m.test(output || "")) return null;
-  const codes = [...output.matchAll(/^[ \t]+\[([a-z0-9-]+)\]/gm)].map((m2) => m2[1]);
+  const codes = [...output.matchAll(/^[ \t]+\[([a-z0-9-]+)\]/gm)].map((m) => m[1]);
   return [...new Set(codes)];
 }
 var CONFIG_ERROR_PREFIX = "Config error in ";
@@ -75764,36 +75476,36 @@ function isUsableReport(report) {
 function tally(report) {
   const violations = report.violations || [];
   const counts = { total: violations.length, error: 0, warn: 0, info: 0 };
-  for (const v2 of violations) {
-    const s2 = (v2.severity || "").toLowerCase();
-    if (s2 === "error") counts.error++;
-    else if (s2 === "warning" || s2 === "warn") counts.warn++;
+  for (const v of violations) {
+    const s = (v.severity || "").toLowerCase();
+    if (s === "error") counts.error++;
+    else if (s === "warning" || s === "warn") counts.warn++;
     else counts.info++;
   }
   return counts;
 }
 function severityLabel(severity) {
-  const s2 = (severity || "").toLowerCase();
-  if (s2 === "error") return "error";
-  if (s2 === "warning" || s2 === "warn") return "warn";
+  const s = (severity || "").toLowerCase();
+  if (s === "error") return "error";
+  if (s === "warning" || s === "warn") return "warn";
   return "info";
 }
 function displayPath(filePath, workspace) {
   if (!filePath) return "";
-  let p2 = filePath;
-  if (path14.isAbsolute(p2)) {
-    const rel = path14.relative(workspace, p2);
+  let p = filePath;
+  if (path15.isAbsolute(p)) {
+    const rel = path15.relative(workspace, p);
     if (rel === "") return ".";
-    if (rel !== ".." && !rel.startsWith(`..${path14.sep}`) && !path14.isAbsolute(rel)) p2 = rel;
-    else return p2.replace(/\\/g, "/");
+    if (rel !== ".." && !rel.startsWith(`..${path15.sep}`) && !path15.isAbsolute(rel)) p = rel;
+    else return p.replace(/\\/g, "/");
   }
-  return p2.replace(/\\/g, "/").replace(/^\.\//, "").replace(/^\/+/, "");
+  return p.replace(/\\/g, "/").replace(/^\.\//, "").replace(/^\/+/, "");
 }
 function minSeverityColor(threshold) {
-  const t2 = (threshold || "").toLowerCase();
-  if (t2 === "error") return "red";
-  if (t2 === "warn" || t2 === "warning") return "yellow";
-  if (t2 === "info") return "blue";
+  const t = (threshold || "").toLowerCase();
+  if (t === "error") return "red";
+  if (t === "warn" || t === "warning") return "yellow";
+  if (t === "info") return "blue";
   return "lightgrey";
 }
 function severityBadge(severity) {
@@ -75816,14 +75528,14 @@ function locationLink(violation, workspace, repoFull, sha) {
   return `[${name}](https://github.com/${repoFull}/blob/${sha}/${rel})`;
 }
 function severityRank(severity) {
-  const l2 = severityLabel(severity);
-  return l2 === "error" ? 0 : l2 === "warn" ? 1 : 2;
+  const l = severityLabel(severity);
+  return l === "error" ? 0 : l === "warn" ? 1 : 2;
 }
 function failOnColor(failOn) {
-  const f2 = (failOn || "").toLowerCase();
-  if (f2 === "error") return "red";
-  if (f2 === "warn" || f2 === "warning") return "yellow";
-  if (f2 === "info") return "blue";
+  const f = (failOn || "").toLowerCase();
+  if (f === "error") return "red";
+  if (f === "warn" || f === "warning") return "yellow";
+  if (f === "info") return "blue";
   return "lightgrey";
 }
 function failOnBadge(failOn) {
@@ -75834,15 +75546,15 @@ function footerLine(failOn, counts, reach) {
   if (reach && reach.isInconclusive) {
     return "_Inconclusive run \u2014 the check fails regardless of `fail-on`, because the rule sources could not be established._";
   }
-  const f2 = (failOn || "never").toLowerCase();
-  if (f2 === "never") {
+  const f = (failOn || "never").toLowerCase();
+  if (f === "never") {
     return "_Reporting only \u2014 this run does not fail the check (`fail-on: never`)._";
   }
   let blocking;
-  if (f2 === "error") blocking = counts.error;
-  else if (f2 === "warn" || f2 === "warning") blocking = counts.error + counts.warn;
+  if (f === "error") blocking = counts.error;
+  else if (f === "warn" || f === "warning") blocking = counts.error + counts.warn;
   else blocking = counts.total;
-  const label = f2 === "warning" ? "warn" : f2;
+  const label = f === "warning" ? "warn" : f;
   return blocking > 0 ? `_Fix **${blocking}** finding(s) at or above \`${label}\` before merging._` : `_No findings at or above \`${label}\`._`;
 }
 function buildComment(report, counts, workspace, opts) {
@@ -75892,21 +75604,21 @@ function buildComment(report, counts, workspace, opts) {
   if (counts.info > 0) badges += ` ![info](https://img.shields.io/badge/info-${counts.info}-blue?style=flat-square)`;
   lines.push(badges, "");
   const violations = report.violations || [];
-  const categories = [...new Set(violations.map((v2) => v2.category || "Uncategorized"))].sort(
-    (a2, b2) => a2.localeCompare(b2)
+  const categories = [...new Set(violations.map((v) => v.category || "Uncategorized"))].sort(
+    (a, b) => a.localeCompare(b)
   );
   let rendered = 0;
   let truncated = false;
   for (const category of categories) {
     if (truncated) break;
-    const inCategory = violations.filter((v2) => (v2.category || "Uncategorized") === category);
-    const ce2 = inCategory.filter((v2) => severityLabel(v2.severity) === "error").length;
-    const cw = inCategory.filter((v2) => severityLabel(v2.severity) === "warn").length;
-    const ci2 = inCategory.filter((v2) => severityLabel(v2.severity) === "info").length;
+    const inCategory = violations.filter((v) => (v.category || "Uncategorized") === category);
+    const ce = inCategory.filter((v) => severityLabel(v.severity) === "error").length;
+    const cw = inCategory.filter((v) => severityLabel(v.severity) === "warn").length;
+    const ci = inCategory.filter((v) => severityLabel(v.severity) === "info").length;
     const parts = [];
-    if (ce2) parts.push(`${ce2} errors`);
+    if (ce) parts.push(`${ce} errors`);
     if (cw) parts.push(`${cw} warnings`);
-    if (ci2) parts.push(`${ci2} info`);
+    if (ci) parts.push(`${ci} info`);
     lines.push(
       "<details>",
       `<summary>${category} (${parts.join(", ")})</summary>`,
@@ -75914,13 +75626,13 @@ function buildComment(report, counts, workspace, opts) {
       "| Severity | Rule | Location |",
       "|----------|------|----------|"
     );
-    for (const v2 of [...inCategory].sort((a2, b2) => severityRank(a2.severity) - severityRank(b2.severity))) {
+    for (const v of [...inCategory].sort((a, b) => severityRank(a.severity) - severityRank(b.severity))) {
       if (rendered >= MAX_COMMENT_ROWS) {
         truncated = true;
         break;
       }
-      const rule = escapeCell(v2.ruleName);
-      lines.push(`| ${severityBadge(v2.severity)} | ${rule} | ${locationLink(v2, workspace, repoFull, sha)} |`);
+      const rule = escapeCell(v.ruleName);
+      lines.push(`| ${severityBadge(v.severity)} | ${rule} | ${locationLink(v, workspace, repoFull, sha)} |`);
       rendered++;
     }
     lines.push("", "</details>", "");
@@ -75936,21 +75648,21 @@ function buildComment(report, counts, workspace, opts) {
   return lines.join("\n");
 }
 function coverageSummary(report) {
-  const s2 = report && report.summary || {};
-  const percent = typeof s2.percent === "number" ? s2.percent : null;
-  const required = typeof s2.minimumRequiredPercent === "number" ? s2.minimumRequiredPercent : null;
+  const s = report && report.summary || {};
+  const percent = typeof s.percent === "number" ? s.percent : null;
+  const required = typeof s.minimumRequiredPercent === "number" ? s.minimumRequiredPercent : null;
   const diff = diffCoverageSummary(report && report.diffCoverage);
   const gates = gatesSummary(report && report.gates);
   return {
-    total: Number(s2.totalLines) || 0,
-    covered: Number(s2.coveredLines) || 0,
+    total: Number(s.totalLines) || 0,
+    covered: Number(s.coveredLines) || 0,
     percent,
     required,
-    source: s2.minimumRequiredPercentSource || "default",
-    met: overallVerdict(s2, gates, diff, percent, required),
+    source: s.minimumRequiredPercentSource || "default",
+    met: overallVerdict(s, gates, diff, percent, required),
     // Why the run had no data (exit code 3), or null. The CLI writes one of the
     // NO_DATA_REASONS keys; any other string is kept and shown as it is.
-    noDataReason: typeof s2.noDataReason === "string" ? s2.noDataReason : null,
+    noDataReason: typeof s.noDataReason === "string" ? s.noDataReason : null,
     regions: report && report.uncoveredRegions || [],
     projects: report && report.testResults || [],
     // Summed once here so the comment and the badge payload read the same
@@ -75962,22 +75674,22 @@ function coverageSummary(report) {
     uninstrumented: uninstrumentedModules(report)
   };
 }
-function overallVerdict(s2, gates, diff, percent, required) {
+function overallVerdict(s, gates, diff, percent, required) {
   if (gates && gates.selection) return gates.selection.met;
-  if (typeof s2.hasMetTotalThreshold === "boolean") return s2.hasMetTotalThreshold;
+  if (typeof s.hasMetTotalThreshold === "boolean") return s.hasMetTotalThreshold;
   if (diff) {
-    return percent !== null && required !== null && meetsThreshold(Number(s2.coveredLines) || 0, Number(s2.totalLines) || 0, required);
+    return percent !== null && required !== null && meetsThreshold(Number(s.coveredLines) || 0, Number(s.totalLines) || 0, required);
   }
-  return s2.hasMetThreshold === true;
+  return s.hasMetThreshold === true;
 }
-function gateSummary(g2) {
-  if (!g2 || typeof g2 !== "object") return null;
+function gateSummary(g) {
+  if (!g || typeof g !== "object") return null;
   return {
-    measured: Number(g2.measuredLines) || 0,
-    covered: Number(g2.coveredLines) || 0,
-    percent: typeof g2.percent === "number" ? g2.percent : null,
-    required: typeof g2.requiredPercent === "number" ? g2.requiredPercent : null,
-    met: g2.met === true
+    measured: Number(g.measuredLines) || 0,
+    covered: Number(g.coveredLines) || 0,
+    percent: typeof g.percent === "number" ? g.percent : null,
+    required: typeof g.requiredPercent === "number" ? g.requiredPercent : null,
+    met: g.met === true
   };
 }
 function gatesSummary(gates) {
@@ -75991,10 +75703,10 @@ function gatesSummary(gates) {
 function uninstrumentedModules(report) {
   const modules = report && report.uninstrumentedModules;
   if (!Array.isArray(modules)) return [];
-  return modules.filter((m2) => m2 && typeof m2 === "object" && typeof m2.module === "string").map((m2) => ({
-    module: m2.module,
-    projectFile: typeof m2.projectFile === "string" ? m2.projectFile : "",
-    reason: typeof m2.reason === "string" ? m2.reason : ""
+  return modules.filter((m) => m && typeof m === "object" && typeof m.module === "string").map((m) => ({
+    module: m.module,
+    projectFile: typeof m.projectFile === "string" ? m.projectFile : "",
+    reason: typeof m.reason === "string" ? m.reason : ""
   }));
 }
 function uninstrumentedLines(summary2, workspace) {
@@ -76008,36 +75720,36 @@ function uninstrumentedLines(summary2, workspace) {
     "| Module | Project | Reason |",
     "|--------|---------|--------|"
   ];
-  for (const m2 of modules) {
-    const project = displayPath(m2.projectFile, workspace) || EM_DASH;
-    lines.push(`| ${escapeCell(m2.module)} | ${escapeCell(project)} | ${escapeCell(m2.reason || EM_DASH)} |`);
+  for (const m of modules) {
+    const project = displayPath(m.projectFile, workspace) || EM_DASH;
+    lines.push(`| ${escapeCell(m.module)} | ${escapeCell(project)} | ${escapeCell(m.reason || EM_DASH)} |`);
   }
   lines.push("");
   return lines;
 }
 function meetsThreshold(covered, total, required) {
   if (total === 0) return true;
-  const match2 = /^(\d+)(?:\.(\d+))?$/.exec(String(required));
-  if (!match2) return covered * 100 >= required * total;
-  const fraction = match2[2] || "";
+  const match3 = /^(\d+)(?:\.(\d+))?$/.exec(String(required));
+  if (!match3) return covered * 100 >= required * total;
+  const fraction = match3[2] || "";
   const scale = 10n ** BigInt(fraction.length);
-  return BigInt(covered) * 100n * scale >= BigInt(match2[1] + fraction) * BigInt(total);
+  return BigInt(covered) * 100n * scale >= BigInt(match3[1] + fraction) * BigInt(total);
 }
-function diffCoverageSummary(d2) {
-  if (!d2 || typeof d2 !== "object") return null;
+function diffCoverageSummary(d) {
+  if (!d || typeof d !== "object") return null;
   return {
-    gitRef: typeof d2.gitRef === "string" ? d2.gitRef : "",
-    changed: Number(d2.measurableChangedLines) || 0,
-    covered: Number(d2.coveredChangedLines) || 0,
-    percent: typeof d2.percent === "number" ? d2.percent : null,
-    required: typeof d2.requiredPercent === "number" ? d2.requiredPercent : null,
-    source: d2.thresholdProvenance || "default",
-    met: d2.met === true,
-    regions: Array.isArray(d2.uncoveredChangedRegions) ? d2.uncoveredChangedRegions : []
+    gitRef: typeof d.gitRef === "string" ? d.gitRef : "",
+    changed: Number(d.measurableChangedLines) || 0,
+    covered: Number(d.coveredChangedLines) || 0,
+    percent: typeof d.percent === "number" ? d.percent : null,
+    required: typeof d.requiredPercent === "number" ? d.requiredPercent : null,
+    source: d.thresholdProvenance || "default",
+    met: d.met === true,
+    regions: Array.isArray(d.uncoveredChangedRegions) ? d.uncoveredChangedRegions : []
   };
 }
 function stringList(value) {
-  return Array.isArray(value) ? value.filter((v2) => typeof v2 === "string") : [];
+  return Array.isArray(value) ? value.filter((v) => typeof v === "string") : [];
 }
 function coverageScopeSummary(scope) {
   if (!scope || typeof scope !== "object") return null;
@@ -76136,7 +75848,7 @@ function testCountsFor(projects) {
   let any = false;
   for (const project of projects || []) {
     if (!project || typeof project !== "object") continue;
-    const numbers = COUNT_FIELDS.filter((f2) => Number.isFinite(project[f2]));
+    const numbers = COUNT_FIELDS.filter((f) => Number.isFinite(project[f]));
     if (numbers.length === 0) continue;
     any = true;
     for (const field of numbers) totals[field] += project[field];
@@ -76159,20 +75871,20 @@ function projectResultCell(project) {
   return detail ? `\u274C ${escapeCell(detail)}` : "\u274C";
 }
 function projectRow(project) {
-  const cells = COUNT_FIELDS.map((f2) => Number.isFinite(project[f2]) ? project[f2] : EM_DASH);
+  const cells = COUNT_FIELDS.map((f) => Number.isFinite(project[f]) ? project[f] : EM_DASH);
   return `| ${escapeCell(project.project || "(unknown)")} | ${projectResultCell(project)} | ${cells.join(" | ")} |`;
 }
 function sortTestProjects(projects) {
-  return projects.map((project) => ({ project, failed: projectFailed(project), name: String(project.project || "") })).sort((a2, b2) => a2.failed === b2.failed ? a2.name.localeCompare(b2.name) : a2.failed ? -1 : 1).map((entry) => entry.project);
+  return projects.map((project) => ({ project, failed: projectFailed(project), name: String(project.project || "") })).sort((a, b) => a.failed === b.failed ? a.name.localeCompare(b.name) : a.failed ? -1 : 1).map((entry) => entry.project);
 }
 function testTotalsRow(projects, counts) {
   const label = `**\u03A3 ${projects.length} project${projects.length === 1 ? "" : "s"}**`;
   const icon = projects.some(projectFailed) ? "\u274C" : "\u2705";
-  const cells = counts ? COUNT_FIELDS.map((f2) => `**${counts[f2]}**`) : COUNT_FIELDS.map(() => EM_DASH);
+  const cells = counts ? COUNT_FIELDS.map((f) => `**${counts[f]}**`) : COUNT_FIELDS.map(() => EM_DASH);
   return `| ${label} | ${icon} | ${cells.join(" | ")} |`;
 }
 function testTableRows(projects, counts, mode = "full") {
-  const list = (projects || []).filter((p2) => p2 && typeof p2 === "object");
+  const list = (projects || []).filter((p) => p && typeof p === "object");
   if (list.length === 0) return [];
   const rows = [...TEST_TABLE_HEADER];
   const notes = [];
@@ -76343,7 +76055,7 @@ function regionTableLines(regionList, workspace, { repoFull, sha }, label) {
   }
   let rendered = 0;
   let truncated = false;
-  for (const [file, regions] of [...byFile.entries()].sort((a2, b2) => a2[0].localeCompare(b2[0]))) {
+  for (const [file, regions] of [...byFile.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
     if (truncated) break;
     lines.push(
       "<details>",
@@ -76477,7 +76189,7 @@ ${markdown}`;
       issue_number: pr.number,
       per_page: 100
     });
-    const mine = existing.find((c2) => typeof c2.body === "string" && c2.body.startsWith(marker2));
+    const mine = existing.find((c) => typeof c.body === "string" && c.body.startsWith(marker2));
     if (mine) {
       await octokit.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body: body2 });
       core.info(`Updated the CodeCharter PR comment (#${mine.id}).`);
@@ -76493,9 +76205,9 @@ ${markdown}`;
 }
 function conclusionFor(failOn, counts, reach) {
   if (reach && reach.isInconclusive) return "failure";
-  const f2 = (failOn || "").toLowerCase();
-  if (f2 === "never") return "neutral";
-  const blocking = f2 === "error" ? counts.error : f2 === "warn" || f2 === "warning" ? counts.error + counts.warn : counts.total;
+  const f = (failOn || "").toLowerCase();
+  if (f === "never") return "neutral";
+  const blocking = f === "error" ? counts.error : f === "warn" || f === "warning" ? counts.error + counts.warn : counts.total;
   return blocking > 0 ? "failure" : "success";
 }
 function titleFor(counts, reach) {
@@ -76524,10 +76236,10 @@ async function publishViaPortal(portal, apiKey, payload) {
     return false;
   }
 }
-async function fetchManifest(portal, platform3, version3, apiKey) {
+async function fetchManifest(portal, platform4, version3, apiKey) {
   try {
     const http3 = new HttpClient("codecharter-action");
-    const res = await http3.get(`${portal}/api/v1/cli/${platform3}/${version3}/manifest`, {
+    const res = await http3.get(`${portal}/api/v1/cli/${platform4}/${version3}/manifest`, {
       Authorization: `Bearer ${apiKey}`
     });
     const status = res.message.statusCode || 0;
@@ -76539,14 +76251,14 @@ async function fetchManifest(portal, platform3, version3, apiKey) {
     return null;
   }
 }
-async function obtainCli({ portal, platform: platform3, version: version3, apiKey, isWindows: isWindows2, tmp, cacheEnabled }) {
-  const cacheBase = process.env.RUNNER_TOOL_CACHE || path14.join(os10.homedir() || tmp, ".codecharter");
+async function obtainCli({ portal, platform: platform4, version: version3, apiKey, isWindows: isWindows3, tmp, cacheEnabled }) {
+  const cacheBase = process.env.RUNNER_TOOL_CACHE || path15.join(os10.homedir() || tmp, ".codecharter");
   const isExact = /^v?\d+\.\d+\.\d+$/.test(version3);
   let keyVersion = version3;
   let downloadVersion = version3;
   let manifestSha = null;
   if (!isExact && cacheEnabled) {
-    const manifest = await fetchManifest(portal, platform3, version3, apiKey);
+    const manifest = await fetchManifest(portal, platform4, version3, apiKey);
     if (manifest) {
       keyVersion = manifest.version;
       downloadVersion = manifest.version;
@@ -76560,12 +76272,12 @@ async function obtainCli({ portal, platform: platform3, version: version3, apiKe
       );
     }
   }
-  const cliDir = path14.join(cacheBase, "codecharter-cli", platform3, keyVersion);
-  const cacheKey = `codecharter-cli-${platform3}-${keyVersion}`;
+  const cliDir = path15.join(cacheBase, "codecharter-cli", platform4, keyVersion);
+  const cacheKey = `codecharter-cli-${platform4}-${keyVersion}`;
   if (cacheEnabled) {
-    const installed = completeExecutable(cliDir, isWindows2);
+    const installed = completeExecutable(cliDir, isWindows3);
     if (installed) {
-      core.info(`Using the CodeCharter CLI from the tool cache (${platform3}, ${keyVersion}).`);
+      core.info(`Using the CodeCharter CLI from the tool cache (${platform4}, ${keyVersion}).`);
       await removeLeftoverCopies(cliDir, null);
       return installed;
     }
@@ -76575,7 +76287,7 @@ async function obtainCli({ portal, platform: platform3, version: version3, apiKe
     core.debug("Actions cache service is not available; downloading without cache.");
   }
   if (canCache) {
-    const hasCompressor = await io2.which("zstd", false) || await io2.which("gzip", false);
+    const hasCompressor = await io.which("zstd", false) || await io.which("gzip", false);
     if (!hasCompressor) {
       canCache = false;
       core.warning(
@@ -76583,16 +76295,16 @@ async function obtainCli({ portal, platform: platform3, version: version3, apiKe
       );
     }
   }
-  const installDir = cacheEnabled ? siblingPath(cliDir, "staging") : path14.join(tmp, "cli");
-  const transitDir = path14.join(process.env.RUNNER_TEMP || tmp, "codecharter-cli", platform3, keyVersion);
+  const installDir = cacheEnabled ? siblingPath(cliDir, "staging") : path15.join(tmp, "cli");
+  const transitDir = path15.join(process.env.RUNNER_TEMP || tmp, "codecharter-cli", platform4, keyVersion);
   let fromCache = false;
   if (canCache) {
-    await io2.rmRF(transitDir);
-    await io2.mkdirP(transitDir);
+    await io.rmRF(transitDir);
+    await io.mkdirP(transitDir);
     try {
-      if (await cache.restoreCache([transitDir], cacheKey) && findExecutable(transitDir, isWindows2)) {
+      if (await cache.restoreCache([transitDir], cacheKey) && findExecutable(transitDir, isWindows3)) {
         fromCache = true;
-        core.info(`Using cached CodeCharter CLI (${platform3}, ${keyVersion}).`);
+        core.info(`Using cached CodeCharter CLI (${platform4}, ${keyVersion}).`);
       }
     } catch (err) {
       core.debug(`Cache restore skipped: ${err instanceof Error ? err.message : err}`);
@@ -76600,44 +76312,44 @@ async function obtainCli({ portal, platform: platform3, version: version3, apiKe
   }
   let archive = null;
   if (!fromCache) {
-    core.info(`Downloading CodeCharter CLI (${platform3}, ${downloadVersion}) from ${portal}`);
-    const url2 = `${portal}/api/v1/cli/${platform3}/${downloadVersion}`;
-    const downloaded = await downloadArchive(url2, apiKey, tmp, isWindows2);
+    core.info(`Downloading CodeCharter CLI (${platform4}, ${downloadVersion}) from ${portal}`);
+    const url2 = `${portal}/api/v1/cli/${platform4}/${downloadVersion}`;
+    const downloaded = await downloadArchive(url2, apiKey, tmp, isWindows3);
     await verifySha(downloaded.archive, manifestSha || downloaded.expectedSha);
     archive = downloaded.archive;
   }
   let staged;
   try {
-    await io2.mkdirP(installDir);
+    await io.mkdirP(installDir);
     if (archive) {
       const extractDir = canCache ? transitDir : installDir;
       if (canCache) {
-        await io2.rmRF(transitDir);
-        await io2.mkdirP(transitDir);
+        await io.rmRF(transitDir);
+        await io.mkdirP(transitDir);
       }
-      if (isWindows2) {
+      if (isWindows3) {
         await tc.extractZip(archive, extractDir);
       } else {
         await tc.extractTar(archive, extractDir);
       }
-      if (!findExecutable(extractDir, isWindows2)) {
+      if (!findExecutable(extractDir, isWindows3)) {
         throw new Error("Extracted archive does not contain a codecharter executable.");
       }
     }
     if (canCache) fs10.cpSync(transitDir, installDir, { recursive: true });
-    staged = findExecutable(installDir, isWindows2);
-    if (!isWindows2) fs10.chmodSync(staged, 493);
+    staged = findExecutable(installDir, isWindows3);
+    if (!isWindows3) fs10.chmodSync(staged, 493);
     if (cacheEnabled) {
       fs10.writeFileSync(
-        path14.join(installDir, CLI_COMPLETE_MARKER),
+        path15.join(installDir, CLI_COMPLETE_MARKER),
         JSON.stringify({ version: keyVersion, sha256: manifestSha, completedAt: (/* @__PURE__ */ new Date()).toISOString() })
       );
     }
   } catch (err) {
-    await io2.rmRF(installDir);
+    await io.rmRF(installDir);
     throw err;
   }
-  const exe = cacheEnabled ? await publishCli(installDir, cliDir, isWindows2) : staged;
+  const exe = cacheEnabled ? await publishCli(installDir, cliDir, isWindows3) : staged;
   if (canCache && !fromCache) {
     try {
       await cache.saveCache([transitDir], cacheKey);
@@ -76659,13 +76371,13 @@ async function runCoverage(ctx) {
   const diffArgs = await resolveCoverageDiffArgs(options, workspace);
   if (diffArgs === null) return;
   const affectedBy = diffArgs.includes("--affected-by");
-  const jsonPath = options.reportOutput ? path14.resolve(workspace, options.reportOutput) : path14.join(tmp, "coverage.json");
-  const args = ["coverage", path14.resolve(workspace, options.root || "."), "--output-file", jsonPath];
+  const jsonPath = options.reportOutput ? path15.resolve(workspace, options.reportOutput) : path15.join(tmp, "coverage.json");
+  const args = ["coverage", path15.resolve(workspace, options.root || "."), "--output-file", jsonPath];
   if (options.minCoverage) args.push("--min-coverage", options.minCoverage);
   if (options.skipTests) args.push("--skip-tests");
-  if (options.resultsRoot) args.push("--results-root", path14.resolve(workspace, options.resultsRoot));
+  if (options.resultsRoot) args.push("--results-root", path15.resolve(workspace, options.resultsRoot));
   args.push(...diffArgs);
-  const hasDotnet = await io2.which("dotnet", false) || process.env.DOTNET_ROOT;
+  const hasDotnet = await io.which("dotnet", false) || process.env.DOTNET_ROOT;
   if (!hasDotnet) {
     core.warning(
       "No .NET SDK detected on the runner. The coverage gate runs `dotnet test`, which needs one. What to do: add `- uses: actions/setup-dotnet@v4` (with your target `dotnet-version`) before this action."
@@ -76726,8 +76438,8 @@ async function runCoverage(ctx) {
   if (code === 0) return;
   const failed = failedGates(summary2, code, affectedBy);
   if (failed.diff && failed.selection) {
-    const d2 = summary2.gates.diff;
-    const detail = `Changed-line coverage is ${d2.percent === null ? NO_PERCENT : `${d2.percent.toFixed(2)}%`} (${d2.covered} of ${d2.measured} changed lines), below the required ${d2.required ?? 100}%, and overall coverage is ${summary2.percent === null ? NO_PERCENT : `${summary2.percent.toFixed(2)}%`}, below the required ${summary2.required ?? 100}% (threshold from \`${summary2.source}\`).`;
+    const d = summary2.gates.diff;
+    const detail = `Changed-line coverage is ${d.percent === null ? NO_PERCENT : `${d.percent.toFixed(2)}%`} (${d.covered} of ${d.measured} changed lines), below the required ${d.required ?? 100}%, and overall coverage is ${summary2.percent === null ? NO_PERCENT : `${summary2.percent.toFixed(2)}%`}, below the required ${summary2.required ?? 100}% (threshold from \`${summary2.source}\`).`;
     if (options.failOnThreshold) {
       core.setFailed(
         `${detail} What to do: cover the changed lines and the regions listed above, or pass lower \`min-diff-coverage\` and \`min-coverage\`.`
@@ -76747,8 +76459,8 @@ async function runCoverage(ctx) {
     return;
   }
   if (code === 1 && summary2.diff) {
-    const d2 = summary2.diff;
-    const detail = `Changed-line coverage is ${d2.percent === null ? NO_PERCENT : `${d2.percent.toFixed(2)}%`} (${d2.covered} of ${d2.changed} changed lines), below the required ${d2.required ?? 100}% (threshold from \`${d2.source}\`).`;
+    const d = summary2.diff;
+    const detail = `Changed-line coverage is ${d.percent === null ? NO_PERCENT : `${d.percent.toFixed(2)}%`} (${d.covered} of ${d.changed} changed lines), below the required ${d.required ?? 100}% (threshold from \`${d.source}\`).`;
     if (options.failOnThreshold) {
       core.setFailed(
         `${detail} What to do: cover the changed lines listed above, or pass a lower \`min-diff-coverage\`.`
@@ -76770,7 +76482,7 @@ async function runCoverage(ctx) {
     return;
   }
   if (code === 2 && summary2.uninstrumented.length > 0) {
-    const names = summary2.uninstrumented.map((m2) => m2.reason ? `${m2.module} (${m2.reason})` : m2.module).join("; ");
+    const names = summary2.uninstrumented.map((m) => m.reason ? `${m.module} (${m.reason})` : m.module).join("; ");
     core.setFailed(
       `The coverage gate failed closed: coverlet did not instrument ${summary2.uninstrumented.length} module(s) the run expected to measure, so their lines never reached the gate: ${names}. What to do: make sure each module's PDB sits next to it and its source paths exist on the runner (deterministic builds), then re-run; see \`uninstrumentedModules\` in the coverage report.`
     );
@@ -76839,8 +76551,8 @@ async function run() {
   const baselineInput = core.getInput("baseline");
   const wantTelemetry = (core.getInput("telemetry") || "false").toLowerCase() === "true";
   const wantBadge = (core.getInput("badge") || "false").toLowerCase() === "true";
-  const isWindows2 = process.platform === "win32";
-  const platform3 = resolvePlatform();
+  const isWindows3 = process.platform === "win32";
+  const platform4 = resolvePlatform();
   const workspace = process.env.GITHUB_WORKSPACE || process.cwd();
   if (mode !== "coverage" && !solution.trim()) {
     const candidates = discoverSolutions(workspace);
@@ -76875,19 +76587,19 @@ async function run() {
       return;
     }
   }
-  const tmp = fs10.mkdtempSync(path14.join(os10.tmpdir(), "codecharter-"));
+  const tmp = fs10.mkdtempSync(path15.join(os10.tmpdir(), "codecharter-"));
   try {
     const exe = await obtainCli({
       portal,
-      platform: platform3,
+      platform: platform4,
       version: version3,
       apiKey,
-      isWindows: isWindows2,
+      isWindows: isWindows3,
       tmp,
       cacheEnabled: wantCache && version3 !== "local"
     });
-    const configDir = path14.join(tmp, "config");
-    await io2.mkdirP(configDir);
+    const configDir = path15.join(tmp, "config");
+    await io.mkdirP(configDir);
     const env = {
       ...process.env,
       CODECHARTER_API_KEY: apiKey,
@@ -76923,15 +76635,15 @@ async function run() {
       });
       return;
     }
-    const jsonPath = path14.join(tmp, "results.json");
-    const sarifPath = sarifOutput && sarifOutput.trim() ? path14.resolve(workspace, sarifOutput.trim()) : null;
+    const jsonPath = path15.join(tmp, "results.json");
+    const sarifPath = sarifOutput && sarifOutput.trim() ? path15.resolve(workspace, sarifOutput.trim()) : null;
     const args = [
       "analyze",
       // resolve (not join) so an absolute `solution` is used as-is instead of
       // being appended to the workspace, which would produce a doubled path
       // like `<workspace>\C:\...\App.sln`. Relative inputs resolve against the
       // workspace exactly as before.
-      path14.resolve(workspace, solution),
+      path15.resolve(workspace, solution),
       "--workspace-root",
       workspace,
       "--severity",
@@ -76946,10 +76658,10 @@ async function run() {
       args.push("--output", `sarif:${sarifPath}`);
     }
     if (rules && rules.trim()) {
-      args.push("--rules", path14.resolve(workspace, rules.trim()));
+      args.push("--rules", path15.resolve(workspace, rules.trim()));
       if (rulesOnly) args.push("--rules-only");
     } else {
-      const localRules = path14.join(workspace, "rules");
+      const localRules = path15.join(workspace, "rules");
       const hasLocalRules = fs10.existsSync(localRules) && fs10.statSync(localRules).isDirectory();
       const hasProfiles = hasConfiguredProfiles(workspace);
       const hasRulesKey = hasConfiguredRulesKey(workspace);
@@ -76969,12 +76681,12 @@ async function run() {
     if (diffArgs === null) return;
     args.push(...diffArgs);
     if (baselineInput && baselineInput.trim()) {
-      args.push("--baseline", path14.resolve(workspace, baselineInput.trim()));
+      args.push("--baseline", path15.resolve(workspace, baselineInput.trim()));
     }
     if (wantTelemetry) {
       args.push("--telemetry");
     }
-    const hasDotnet = await io2.which("dotnet", false) || process.env.DOTNET_ROOT;
+    const hasDotnet = await io.which("dotnet", false) || process.env.DOTNET_ROOT;
     if (!hasDotnet) {
       core.warning(
         'No .NET SDK detected on the runner. CodeCharter needs one to analyze the solution. What to do: add `- uses: actions/setup-dotnet@v4` (with your target `dotnet-version`) before this action if the analysis fails. See the action README, section "Requirements".'
@@ -77005,7 +76717,7 @@ async function run() {
       else if (sarifPath) core.setOutput("sarif-path", sarifPath);
       const repoFull = process.env.GITHUB_REPOSITORY || `${github.context.repo.owner}/${github.context.repo.repo}`;
       const { headSha, linkSha } = await reportShas(workspace);
-      const solutionKey = path14.relative(workspace, path14.resolve(workspace, solution)).split(path14.sep).join("/");
+      const solutionKey = path15.relative(workspace, path15.resolve(workspace, solution)).split(path15.sep).join("/");
       const discriminator = commentKey || [process.env.GITHUB_WORKFLOW, process.env.GITHUB_JOB, solutionKey].filter(Boolean).join(" / ");
       const titleSuffix = commentKey || solution;
       const markdown = buildComment(report, counts, workspace, {
@@ -77077,7 +76789,7 @@ See the action README, section "Inputs".`
         const reasons = reach.reasons.length ? reach.reasons.join(", ") : "no reason was reported";
         const driftDetail = [
           ...formatDrift(reach.drift),
-          ...formatUnresolvedSources(reach).map((u2) => `unresolved: ${u2}`),
+          ...formatUnresolvedSources(reach).map((u) => `unresolved: ${u}`),
           ...reach.detail
         ].join("; ");
         core.setFailed(
@@ -77086,17 +76798,17 @@ See the action README, section "Inputs".`
       } else if (failOn === "never" && report) {
         core.info(`CodeCharter found ${tally(report).total} finding(s); not failing the build (fail-on: never).`);
       } else if (report) {
-        const c2 = tally(report);
+        const c = tally(report);
         core.setFailed(
-          `CodeCharter found ${c2.error} error / ${c2.warn} warning / ${c2.info} info finding(s) and the \`fail-on: ${failOn}\` gate failed the build. What to do: fix the findings above, or relax \`fail-on\` (\`warn\`, \`info\`, or \`never\`) to stop them from failing the build.`
+          `CodeCharter found ${c.error} error / ${c.warn} warning / ${c.info} info finding(s) and the \`fail-on: ${failOn}\` gate failed the build. What to do: fix the findings above, or relax \`fail-on\` (\`warn\`, \`info\`, or \`never\`) to stop them from failing the build.`
         );
       } else if (code === CLI_EXIT_CONFIG_INVALID) {
         const errors = configErrorsFromLog(output);
-        const files = [...new Set(errors.map((e2) => e2.file))];
-        const shown = errors.slice(0, 5).map((e2) => `${e2.file}: ${e2.error.replace(/\.$/, "")}`);
+        const files = [...new Set(errors.map((e) => e.file))];
+        const shown = errors.slice(0, 5).map((e) => `${e.file}: ${e.error.replace(/\.$/, "")}`);
         const more = errors.length - shown.length;
         core.setFailed(
-          `CodeCharter rejected its configuration (exit code ${code}), so nothing was analyzed and no check, comment or SARIF was produced` + (shown.length ? `: ${shown.join("; ")}${more > 0 ? `; and ${more} more` : ""}. ` : ". The CLI did not name the error; see the CodeCharter log above. ") + `What to do: fix ${files.length ? files.map((f2) => `\`${f2}\``).join(", ") : "`.codecharter/config.yml`"} as the error says (a \`.codecharter/config.local.yml\` next to it is read too), then re-run.`
+          `CodeCharter rejected its configuration (exit code ${code}), so nothing was analyzed and no check, comment or SARIF was produced` + (shown.length ? `: ${shown.join("; ")}${more > 0 ? `; and ${more} more` : ""}. ` : ". The CLI did not name the error; see the CodeCharter log above. ") + `What to do: fix ${files.length ? files.map((f) => `\`${f}\``).join(", ") : "`.codecharter/config.yml`"} as the error says (a \`.codecharter/config.local.yml\` next to it is read too), then re-run.`
         );
       } else {
         const shown = code === null ? "null (the CodeCharter process was terminated)" : code;
@@ -77106,7 +76818,7 @@ See the action README, section "Inputs".`
       }
     }
   } finally {
-    await io2.rmRF(tmp);
+    await io.rmRF(tmp);
   }
 }
 function isMainModule(moduleUrl, entryArg) {
