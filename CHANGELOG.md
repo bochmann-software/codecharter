@@ -13,8 +13,8 @@ the latest release in its line.
 
 - Dependency maintenance only; no change to inputs, outputs or behavior.
   The bundled `undici` (6.26.0 → 6.29.2), `fast-xml-parser` (5.8.0 → 5.12.2),
-  `semver` (7.8.4 → 7.8.6), `minimatch` (3.1.5 → 11.0.31) and `brace-expansion`
-  (1.1.15 → 5.1.6) carry the fixes of their published security advisories, and
+  `semver` (7.8.4 → 7.8.6), `minimatch` (3.1.5 → 6.2.3) and `brace-expansion`
+  (1.1.15 → 2.1.8) carry the fixes of their published security advisories, and
   `@actions/cache` moves from 6.2.0 to 6.3.0, so the shipped `dist/` bundle was
   rebuilt. Dev dependencies `eslint` 10.17.0, `eslint-config-prettier` 10.2.0,
   `globals` 17.15.1 and `prettier` 3.10.3.
