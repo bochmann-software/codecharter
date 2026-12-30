@@ -19,3 +19,6 @@ content-type/dist/index.js:
 @octokit/request/dist-bundle/index.js:
   /* v8 ignore next -- @preserve */
   /* v8 ignore else -- @preserve */
+
+@octokit/graphql/dist-bundle/index.js:
+  /* v8 ignore if -- @preserve */

@@ -7,6 +7,18 @@ the latest release in its line.
 
 ## [Unreleased]
 
+## [1.12.1] - 2026-12-30
+
+### Changed
+
+- Dependency maintenance only; no change to inputs, outputs or behavior.
+  The bundled `undici` (6.26.0 → 6.29.2), `fast-xml-parser` (5.8.0 → 5.12.2),
+  `semver` (7.8.4 → 7.8.6), `minimatch` (3.1.5 → 11.0.31) and `brace-expansion`
+  (1.1.15 → 5.1.6) carry the fixes of their published security advisories, and
+  `@actions/cache` moves from 6.2.0 to 6.3.0, so the shipped `dist/` bundle was
+  rebuilt. Dev dependencies `eslint` 10.17.0, `eslint-config-prettier` 10.2.0,
+  `globals` 17.15.1 and `prettier` 3.10.3.
+
 ## [1.12.0] - 2026-11-19
 
 ### Added
@@ -315,7 +327,8 @@ the latest release in its line.
 See the [GitHub Releases](https://github.com/bochmann-software/codeguard/releases)
 page for the history of the `1.6.x` and earlier lines.
 
-[Unreleased]: https://github.com/bochmann-software/codeguard/compare/v1.12.0...HEAD
+[Unreleased]: https://github.com/bochmann-software/codeguard/compare/v1.12.1...HEAD
+[1.12.1]: https://github.com/bochmann-software/codeguard/compare/v1.12.0...v1.12.1
 [1.12.0]: https://github.com/bochmann-software/codeguard/compare/v1.11.0...v1.12.0
 [1.11.0]: https://github.com/bochmann-software/codeguard/compare/v1.10.0...v1.11.0
 [1.10.0]: https://github.com/bochmann-software/codeguard/compare/v1.9.2...v1.10.0
