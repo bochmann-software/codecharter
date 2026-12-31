@@ -596,7 +596,7 @@ for (const failing of ['numstat', 'text']) {
     answerDiffs({ patch: BINARY_PATCH, numstat: '-\t-\tA.cs\0', codes: { [failing]: 128 } });
     assert.equal(await resolveDiffArgs('a..b', workspace, tmp), null);
     assert.equal(failures.length, 1);
-    assert.match(failures[0], /Could not compute the diff/);
+    assert.match(failures[0], /Could not compute the diff.*`persist-credentials: false`/);
     assert.equal(fs.existsSync(path.join(tmp, 'codecharter.diff')), false);
   });
 }
