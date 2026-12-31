@@ -1042,6 +1042,11 @@ function isPercentInput(value) {
   return /^\d+(\.\d+)?$/.test(value) && Number(value) <= 100;
 }
 
+/** A `test-timeout` input: whole seconds from 1 to 86400 (one day), the range the CLI accepts. */
+function isTestTimeoutInput(value) {
+  return /^\d+$/.test(value) && Number(value) >= 1 && Number(value) <= 86400;
+}
+
 /**
  * Turns the coverage-mode `diff` and `min-diff-coverage` inputs into the CLI's
  * diff-gate arguments. Returns an args array ([] when no diff gate runs), or
@@ -2699,6 +2704,7 @@ async function runCoverage(ctx) {
   if (options.minCoverage) args.push('--min-coverage', options.minCoverage);
   if (options.skipTests) args.push('--skip-tests');
   if (options.resultsRoot) args.push('--results-root', path.resolve(workspace, options.resultsRoot));
+  if (options.testTimeout) args.push('--test-timeout', options.testTimeout);
   args.push(...diffArgs);
 
   const hasDotnet = (await io.which('dotnet', false)) || process.env.DOTNET_ROOT;
@@ -2966,8 +2972,13 @@ async function run() {
     core.info(`Auto-discovered solution: ${solution}`);
   }
 
-  // A misconfigured changed-lines gate fails here, before the CLI download.
+  // A misconfigured timeout or changed-lines gate fails here, before the CLI download.
+  const testTimeout = core.getInput('test-timeout');
   if (mode === 'coverage') {
+    if (testTimeout && !isTestTimeoutInput(testTimeout)) {
+      core.setFailed(`Invalid \`test-timeout\` "${testTimeout}": use a whole number of seconds from 1 to 86400.`);
+      return;
+    }
     const rangeFlagInputs = {
       affectedBy: core.getInput('affected-by'),
       failOnUnmeasuredProjects: core.getInput('fail-on-unmeasured-projects'),
@@ -3033,6 +3044,7 @@ async function run() {
           failOnUnmeasuredProjects: core.getInput('fail-on-unmeasured-projects'),
           skipTests: (core.getInput('skip-tests') || 'false').toLowerCase() === 'true',
           resultsRoot: core.getInput('results-root'),
+          testTimeout,
           failOnThreshold: (core.getInput('fail-on-threshold') || 'true').toLowerCase() !== 'false',
           reportOutput: core.getInput('coverage-report'),
           badge: wantBadge,
