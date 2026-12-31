@@ -7,6 +7,22 @@ the latest release in its line.
 
 ## [Unreleased]
 
+## [1.13.0] - 2027-01-01
+
+**Check before you upgrade**, because `@v1` picks this version up by itself:
+
+- A coverage run without a verdict sets `coverage-met`, `coverage-percent`,
+  `diff-coverage-met` and `diff-coverage-percent` to empty instead of a number
+  or `"false"`. A workflow that tests `coverage-met == 'false'` should also
+  test for `''`. This applies to CLI 1.8.x as well.
+- `affected-by` and `fail-on-unmeasured-projects` accept only `true`, `false`
+  or empty. Any other value, such as `yes`, fails the step.
+- With `diff: true` on a pull request, the step fails when the checked-out
+  commit is neither the pull request head nor its merge commit, for example
+  under `pull_request_target` with the default checkout.
+- Coverage mode with `diff: true` on the default merge checkout needs
+  `fetch-depth: 2` or `0`.
+
 ### Added
 
 - Coverage mode: the `test-timeout` input sets how long one test project may
@@ -421,7 +437,8 @@ the latest release in its line.
 See the [GitHub Releases](https://github.com/bochmann-software/codeguard/releases)
 page for the history of the `1.6.x` and earlier lines.
 
-[Unreleased]: https://github.com/bochmann-software/codeguard/compare/v1.12.1...HEAD
+[Unreleased]: https://github.com/bochmann-software/codeguard/compare/v1.13.0...HEAD
+[1.13.0]: https://github.com/bochmann-software/codeguard/compare/v1.12.1...v1.13.0
 [1.12.1]: https://github.com/bochmann-software/codeguard/compare/v1.12.0...v1.12.1
 [1.12.0]: https://github.com/bochmann-software/codeguard/compare/v1.11.0...v1.12.0
 [1.11.0]: https://github.com/bochmann-software/codeguard/compare/v1.10.0...v1.11.0
