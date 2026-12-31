@@ -75151,29 +75151,97 @@ async function fetchBestEffort(workspace, sha) {
     silent: true
   });
 }
+var SOURCE_SUFFIX = /\.(?:cs|razor|cshtml)$/i;
+var BINARY_SOURCE_LINE = /^Binary files .*\.(?:cs|razor|cshtml)"? differ$/i;
+var WHOLE_FILE_CONTEXT = "--unified=1000000000";
+var MAX_PATHSPEC_CHARS = 16e3;
+async function gitBytes(args) {
+  const chunks = [];
+  const code = await exec2.exec("git", args, {
+    ignoreReturnCode: true,
+    silent: true,
+    listeners: {
+      stdout: (d) => {
+        chunks.push(d);
+      }
+    }
+  });
+  return { code, bytes: Buffer.concat(chunks) };
+}
+function patchSections(patch) {
+  return patch.split(/(?<=\n)(?=diff --git )/);
+}
+function sectionHeader(section) {
+  return section.slice(0, section.indexOf("\n"));
+}
+function isBinarySourceSection(section) {
+  return section.split("\n").some((line) => BINARY_SOURCE_LINE.test(line));
+}
+function isReadableTextSection(section) {
+  return !section.split("\n").some((line) => line.startsWith("Binary files ") || /^[+ ]/.test(line) && line.includes("\0"));
+}
+function binarySourceBatches(numstat) {
+  const fields = numstat.split("\0");
+  const batches = [];
+  let length = Infinity;
+  for (let i = 0; i < fields.length - 1; i++) {
+    const [added, deleted, ...name] = fields[i].split("	");
+    let paths = [name.join("	")];
+    if (paths[0] === "") {
+      paths = [fields[i + 1], fields[i + 2]];
+      i += 2;
+    }
+    if (added !== "-" || deleted !== "-" || !SOURCE_SUFFIX.test(paths.at(-1))) continue;
+    const pathspecs = paths.map((p) => `:(top,literal)${p}`);
+    const size = pathspecs.reduce((sum, p) => sum + p.length + 3, 0);
+    if (length + size > MAX_PATHSPEC_CHARS) {
+      batches.push([]);
+      length = 0;
+    }
+    batches.at(-1).push(...pathspecs);
+    length += size;
+  }
+  return batches;
+}
+async function withBinarySourcesAsText(patch, workspace, range2) {
+  const sections = patchSections(patch);
+  if (!sections.some(isBinarySourceSection)) return patch;
+  const numstat = await gitBytes(["-C", workspace, "diff", "--numstat", "-z", ...range2]);
+  if (numstat.code !== 0) return null;
+  const textSections = /* @__PURE__ */ new Map();
+  for (const pathspecs of binarySourceBatches(numstat.bytes.toString("utf8"))) {
+    const args = ["-C", workspace, "diff", "--text", WHOLE_FILE_CONTEXT, ...range2, "--", ...pathspecs];
+    const text2 = await gitBytes(args);
+    if (text2.code !== 0) return null;
+    for (const section of patchSections(text2.bytes.toString("latin1"))) {
+      textSections.set(sectionHeader(section), isReadableTextSection(section) ? section : "");
+    }
+  }
+  return sections.map((section) => isBinarySourceSection(section) && textSections.get(sectionHeader(section)) || section).join("");
+}
 async function resolveDiffArgs(diffInput, workspace, tmp) {
   const value = (diffInput || "").trim();
   const lower = value.toLowerCase();
   if (!value || lower === "false") return [];
-  const gitDiffArgs = ["-C", workspace, "diff", "--unified=0"];
+  let range2;
   if (lower === "true") {
-    const range2 = await resolveEventRange(workspace);
-    if (range2.failed) {
-      core.setFailed(range2.failed);
+    const eventRange = await resolveEventRange(workspace);
+    if (eventRange.failed) {
+      core.setFailed(eventRange.failed);
       return null;
     }
-    if (range2.skipped) {
-      core.warning(`\`diff: true\` did not scope this run: ${range2.skipped}. Analyzing the whole solution.`);
+    if (eventRange.skipped) {
+      core.warning(`\`diff: true\` did not scope this run: ${eventRange.skipped}. Analyzing the whole solution.`);
       return [];
     }
-    gitDiffArgs.push(range2.base, range2.head);
+    range2 = [eventRange.base, eventRange.head];
   } else {
     const asWorkspace = path15.resolve(workspace, value);
     if (fs10.existsSync(asWorkspace) && fs10.statSync(asWorkspace).isFile()) {
       return ["--diff", asWorkspace];
     }
     if (value.includes("..")) {
-      gitDiffArgs.push(value);
+      range2 = [value];
     } else {
       core.setFailed(
         `Invalid \`diff\` input "${value}". Use 'true'/'false', a git ref range (e.g. main..HEAD), or a path to a unified diff file.`
@@ -75181,24 +75249,16 @@ async function resolveDiffArgs(diffInput, workspace, tmp) {
       return null;
     }
   }
-  let out = "";
-  const code = await exec2.exec("git", gitDiffArgs, {
-    ignoreReturnCode: true,
-    silent: true,
-    listeners: {
-      stdout: (d) => {
-        out += d.toString();
-      }
-    }
-  });
-  if (code !== 0) {
+  const diff = await gitBytes(["-C", workspace, "diff", "--unified=0", ...range2]);
+  const out = diff.code === 0 ? await withBinarySourcesAsText(diff.bytes.toString("latin1"), workspace, range2) : null;
+  if (out === null) {
     core.setFailed(
       "Could not compute the diff for `diff` mode. Ensure the compared commits are available (check out enough history, e.g. `actions/checkout` with `fetch-depth: 0`)."
     );
     return null;
   }
   const diffFile = path15.join(tmp, "codecharter.diff");
-  fs10.writeFileSync(diffFile, out);
+  fs10.writeFileSync(diffFile, out, "latin1");
   if (!out.trim()) {
     core.warning("The resolved diff is empty; in diff mode that means nothing is analyzed.");
   }

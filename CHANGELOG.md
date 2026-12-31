@@ -69,6 +69,10 @@ the latest release in its line.
 
 ### Fixed
 
+- Diff mode: changed C# and Razor files that git shows as binary, for example
+  through `*.Designer.cs -diff` in `.gitattributes`, are now checked line by
+  line instead of making CLI 1.9.0 end the run as inconclusive. UTF-16 files
+  stay unreadable for git and are still reported that way.
 - `diff: true` on a pull request, both modes: with the default checkout of
   `actions/checkout` (the merge commit) the range was `merge-base..head`, so the
   line numbers came from the pull request head while the analysed and tested

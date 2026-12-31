@@ -11,6 +11,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 import { core, exec, github } from '../src/deps.js';
 import { resolveDiffArgs, resolveEventRange } from '../src/index.js';
@@ -370,4 +371,266 @@ test('resolveEventRange: names an unknown event when the context has none', asyn
   github.context.eventName = undefined;
   const result = await resolveEventRange(workspace);
   assert.match(result.skipped, /this is a `unknown` event$/);
+});
+
+// ---------------------------------------------------------------------------
+// source files git shows as binary
+// ---------------------------------------------------------------------------
+
+const git = (...args) =>
+  execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.com', ...args], {
+    cwd: workspace,
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+
+function write(file, content) {
+  const target = path.join(workspace, file);
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.writeFileSync(target, content);
+}
+
+const lines = (...content) => content.map((line) => `${line}\n`).join('');
+const numbered = (prefix, count) => lines(...Array.from({ length: count }, (_, i) => `// ${prefix} ${i + 1}`));
+const BOM = String.fromCharCode(0xfeff);
+const utf16 = (content) => Buffer.from(BOM + content, 'utf16le');
+
+function initRepository() {
+  git('init', '-q', '-b', 'main');
+  git('config', 'core.autocrlf', 'false');
+}
+
+function commit(message) {
+  git('add', '-A');
+  git('commit', '-q', '-m', message);
+  return git('rev-parse', 'HEAD').toString().trim();
+}
+
+/** Records the git subcommand arguments while git runs for real. */
+function recordRealGit() {
+  const calls = [];
+  const real = saved.execExec;
+  exec.exec = (cmd, args, opts) => {
+    calls.push(args.slice(2));
+    return real(cmd, args, opts);
+  };
+  return calls;
+}
+
+/** The added line numbers per new path of a patch, read hunk by hunk. */
+function addedLines(patch) {
+  const files = {};
+  let file;
+  let next = 0;
+  let inHunk = false;
+  for (const line of patch.split('\n')) {
+    if (line.startsWith('diff --git ')) inHunk = false;
+    else if (!inHunk && line.startsWith('+++ ')) file = line.slice(4).replace(/\t$/, '');
+    const hunk = /^@@ -\S+ \+(\d+)/.exec(line);
+    if (hunk) {
+      next = Number(hunk[1]);
+      inHunk = true;
+    } else if (inHunk && line.startsWith('+')) {
+      (files[file] ??= []).push(next++);
+    } else if (inHunk && line.startsWith(' ')) {
+      next++;
+    }
+  }
+  return files;
+}
+
+/** The header-to-section map of a patch. */
+const sectionsOf = (patch) =>
+  Object.fromEntries(patch.split(/(?<=\n)(?=diff --git )/).map((s) => [s.slice(0, s.indexOf('\n')), s]));
+
+const sectionFor = (patch, name) => Object.entries(sectionsOf(patch)).find(([header]) => header.includes(name))?.[1];
+
+// Windows takes no quote in a file name.
+const QUOTED = process.platform === 'win32' ? 'Plain name.Designer.cs' : 'Say "hi".Designer.cs';
+
+function binarySourcesRepository() {
+  initRepository();
+  write(
+    '.gitattributes',
+    lines('*.Designer.cs -diff', '*.razor -diff', '*.CSHTML -diff', 'Legacy.cs -diff', 'Crlf.cs -diff')
+  );
+  write('My Forms/Über uns.Designer.cs', numbered('a', 5));
+  write('Old.Designer.cs', numbered('renamed', 20));
+  write('Gone.Designer.cs', numbered('gone', 3));
+  write(QUOTED, numbered('q', 3));
+  write('Page.razor', numbered('r', 3));
+  write('View.CSHTML', numbered('v', 3));
+  write('Crlf.cs', 'one\r\ntwo\r\n');
+  write('Legacy.cs', Buffer.from('// caf\xe9\n// two\n', 'latin1'));
+  write('Wide.cs', utf16('// one\r\n// two\r\n'));
+  write('image.png', Buffer.from([0x89, 0x50, 0, 1]));
+  write('Plain.cs', numbered('p', 3));
+  const base = commit('base');
+
+  write('My Forms/Über uns.Designer.cs', numbered('a', 5).replace('// a 3', '// changed'));
+  git('mv', 'Old.Designer.cs', 'New name.Designer.cs');
+  write('New name.Designer.cs', numbered('renamed', 20).replace('// renamed 7', '// changed'));
+  fs.rmSync(path.join(workspace, 'Gone.Designer.cs'));
+  write(QUOTED, numbered('q', 4));
+  write('Page.razor', numbered('r', 4));
+  write('View.CSHTML', numbered('v', 4));
+  write('Added.Designer.cs', numbered('new', 2));
+  write('Crlf.cs', 'one\r\ntwo\r\nthree\r\n');
+  write('Legacy.cs', Buffer.from('// caf\xe9\n// cr\xe8me\n', 'latin1'));
+  write('Wide.cs', utf16('// one\r\n// two\r\n// three\r\n'));
+  write('image.png', Buffer.from([0x89, 0x50, 0, 2]));
+  write('Plain.cs', numbered('p', 4));
+  return { base, head: commit('head') };
+}
+
+/** Checks the patch a run of resolveDiffArgs wrote for binarySourcesRepository. */
+function assertBinarySourcesRead(result, base) {
+  const file = path.join(tmp, 'codecharter.diff');
+  assert.deepEqual(result, ['--diff', file]);
+  assert.deepEqual(failures, []);
+  const bytes = fs.readFileSync(file);
+  const patch = bytes.toString('utf8');
+
+  // git quotes a non-ASCII name with octal escapes and ends one holding a space with a TAB.
+  const quoted = process.platform === 'win32' ? 'b/Plain name.Designer.cs' : '"b/Say \\"hi\\".Designer.cs"';
+  assert.deepEqual(addedLines(patch), {
+    'b/Added.Designer.cs': [1, 2],
+    'b/Crlf.cs': [3],
+    'b/Legacy.cs': [2],
+    '"b/My Forms/\\303\\234ber uns.Designer.cs"': [3],
+    'b/New name.Designer.cs': [7],
+    'b/Page.razor': [4],
+    'b/Plain.cs': [4],
+    [quoted]: [4],
+    'b/View.CSHTML': [4],
+  });
+  assert.match(sectionFor(patch, 'New name'), /^rename from Old\.Designer\.cs$/m);
+  assert.match(sectionFor(patch, 'Wide.cs'), /^Binary files a\/Wide\.cs and b\/Wide\.cs differ$/m);
+  assert.match(sectionFor(patch, 'image.png'), /^Binary files a\/image\.png and b\/image\.png differ$/m);
+  assert.match(sectionFor(patch, 'Gone'), /^Binary files a\/Gone\.Designer\.cs and \/dev\/null differ$/m);
+  assert.ok(!patch.includes('\0'));
+  assert.ok(bytes.includes(Buffer.from('+// cr\xe8me\n', 'latin1')), "git's bytes are kept");
+  assert.ok(bytes.includes(Buffer.from('+three\r\n')), 'line breaks are kept');
+
+  // git itself takes the sections with text for a patch of the base.
+  git('checkout', '-q', '--force', base);
+  const skipped = ['Wide.cs', 'image.png', 'Gone.Designer.cs'].map((name) => `--exclude=${name}`);
+  git('apply', '--check', '--cached', '--whitespace=nowarn', ...skipped, file);
+}
+
+test('resolveDiffArgs: an explicit range shows changed source files git calls binary as text', async () => {
+  const { base, head } = binarySourcesRepository();
+  const calls = recordRealGit();
+  const result = await resolveDiffArgs(`${base}..${head}`, workspace, tmp);
+  assert.deepEqual(
+    calls.map((args) => args.slice(0, 2)),
+    [
+      ['diff', '--unified=0'],
+      ['diff', '--numstat'],
+      ['diff', '--text'],
+    ]
+  );
+  const asked = calls[2].slice(calls[2].indexOf('--') + 1);
+  assert.ok(asked.includes(':(top,literal)Old.Designer.cs'), 'both sides of a rename are asked for');
+  assert.ok(asked.every((spec) => !spec.endsWith('image.png') && !spec.endsWith('Plain.cs')));
+  assertBinarySourcesRead(result, base);
+});
+
+test('resolveDiffArgs: "true" shows changed source files git calls binary as text', async () => {
+  const { base, head } = binarySourcesRepository();
+  github.context.eventName = 'push';
+  github.context.payload = { before: base };
+  github.context.sha = head;
+  assertBinarySourcesRead(await resolveDiffArgs('true', workspace, tmp), base);
+});
+
+test('resolveDiffArgs: binary files that are no source cause no second git call', async () => {
+  initRepository();
+  write('.gitattributes', '*.Designer.cs -diff\n');
+  write('image.png', Buffer.from([0, 1]));
+  write('Gone.Designer.cs', 'a\n');
+  write('Kept.cs', 'a\n');
+  const base = commit('base');
+  write('image.png', Buffer.from([0, 2]));
+  fs.rmSync(path.join(workspace, 'Gone.Designer.cs'));
+  write('Kept.cs', 'Binary files a/x.cs and b/x.cs differ\n');
+  const head = commit('head');
+  const calls = recordRealGit();
+  await resolveDiffArgs(`${base}..${head}`, workspace, tmp);
+  assert.deepEqual(calls, [['diff', '--unified=0', `${base}..${head}`]]);
+  assert.match(fs.readFileSync(path.join(tmp, 'codecharter.diff'), 'utf8'), /^Binary files a\/image\.png/m);
+});
+
+test('resolveDiffArgs: a symlink that became a binary source file is read as the new file', async (t) => {
+  if (process.platform === 'win32') return t.skip('symlinks need a privilege on Windows');
+  initRepository();
+  write('.gitattributes', '*.Designer.cs -diff\n');
+  write('Target.txt', 'x\n');
+  fs.symlinkSync('Target.txt', path.join(workspace, 'Link.Designer.cs'));
+  const base = commit('base');
+  fs.rmSync(path.join(workspace, 'Link.Designer.cs'));
+  write('Link.Designer.cs', 'a\nb\n');
+  const head = commit('head');
+  await resolveDiffArgs(`${base}..${head}`, workspace, tmp);
+  const patch = fs.readFileSync(path.join(tmp, 'codecharter.diff'), 'utf8');
+  assert.deepEqual(addedLines(patch), { 'b/Link.Designer.cs': [1, 2] });
+  assert.match(patch, /^deleted file mode 120000$/m);
+  assert.match(patch, /^-Target\.txt$/m);
+});
+
+/** Answers the three diff calls from the given outputs and records them. */
+function answerDiffs({ patch, numstat = '', codes = {} }) {
+  const calls = [];
+  exec.exec = async (cmd, args, opts) => {
+    const kind = args.includes('--numstat') ? 'numstat' : args.includes('--text') ? 'text' : 'patch';
+    calls.push({ kind, args });
+    opts.listeners.stdout(Buffer.from({ patch, numstat, text: '' }[kind]));
+    return codes[kind] ?? 0;
+  };
+  return calls;
+}
+
+const BINARY_PATCH = 'diff --git a/A.cs b/A.cs\nindex 1..2 100644\nBinary files a/A.cs and b/A.cs differ\n';
+
+for (const failing of ['numstat', 'text']) {
+  test(`resolveDiffArgs: a failing ${failing} call for binary sources fails like the first diff`, async () => {
+    answerDiffs({ patch: BINARY_PATCH, numstat: '-\t-\tA.cs\0', codes: { [failing]: 128 } });
+    assert.equal(await resolveDiffArgs('a..b', workspace, tmp), null);
+    assert.equal(failures.length, 1);
+    assert.match(failures[0], /Could not compute the diff/);
+    assert.equal(fs.existsSync(path.join(tmp, 'codecharter.diff')), false);
+  });
+}
+
+test('resolveDiffArgs: without a binary source in numstat no text diff of everything runs', async () => {
+  const calls = answerDiffs({ patch: BINARY_PATCH, numstat: '1\t0\tB.cs\0-\t-\timage.png\0' });
+  await resolveDiffArgs('a..b', workspace, tmp);
+  assert.deepEqual(
+    calls.map((c) => c.kind),
+    ['patch', 'numstat']
+  );
+  assert.equal(fs.readFileSync(path.join(tmp, 'codecharter.diff'), 'utf8'), BINARY_PATCH);
+});
+
+test('resolveDiffArgs: many binary sources are asked for in batches that keep a rename together', async () => {
+  const name = (i) => `${'d'.repeat(200)}/${i}.cs`;
+  const numstat = [
+    // A renamed text file: its two path fields are not records.
+    '1\t1\t\0-\t-\told.cs\0b.cs\0',
+    ...Array.from({ length: 100 }, (_, i) => `-\t-\t\0${name(`old${i}`)}\0${name(`new${i}`)}\0`),
+  ].join('');
+  const calls = answerDiffs({ patch: BINARY_PATCH, numstat });
+  await resolveDiffArgs('a..b', workspace, tmp);
+  const batches = calls.filter((c) => c.kind === 'text').map((c) => c.args.slice(c.args.indexOf('--') + 1));
+  assert.ok(batches.length > 1);
+  for (const batch of batches) {
+    assert.ok(batch.join('   ').length <= 16000);
+    assert.equal(batch.length % 2, 0);
+    for (let i = 0; i < batch.length; i += 2) assert.equal(batch[i].replace('/old', '/new'), batch[i + 1]);
+  }
+  assert.deepEqual(
+    batches.flat(),
+    Array.from({ length: 100 }, (_, i) => [name(`old${i}`), name(`new${i}`)])
+      .flat()
+      .map((p) => `:(top,literal)${p}`)
+  );
 });
