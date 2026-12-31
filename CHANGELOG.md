@@ -97,7 +97,9 @@ the latest release in its line.
   merge. These runs compared line numbers with files they did not belong to.
 - Coverage mode on a merge commit needs `fetch-depth: 2` (or `0`) and fails
   before any test runs without it. Analyze mode works at the default
-  `fetch-depth: 1`: it fetches the first parent and diffs it against `HEAD`.
+  `fetch-depth: 1`: it fetches the first parent and diffs it against `HEAD`. In a
+  private repository that needs the credentials `actions/checkout` keeps by
+  default; with `persist-credentials: false` use `fetch-depth: 2` or `0`.
 
 ## [1.12.1] - 2026-12-30
 

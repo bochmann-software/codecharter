@@ -105,7 +105,10 @@ inputs:
           connected in the checkout fails the step before any test runs: a merge
           commit needs fetch-depth 2 or 0, a head checkout fetch-depth 0. Analyze
           mode works at the default fetch-depth 1 on a merge commit, and on a
-          head checkout without the merge-base diffs the base tip directly.
+          head checkout without the merge-base diffs the base tip directly. Both
+          fetch the missing commit, which in a private repository needs the
+          credentials actions/checkout keeps by default: with
+          persist-credentials: false use the depth coverage mode needs.
         - a git ref range, e.g. 'main..HEAD' or 'origin/main..HEAD'. It has to
           end at the checked-out commit, as line numbers are read from the files
           in the checkout.

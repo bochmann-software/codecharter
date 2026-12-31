@@ -879,7 +879,8 @@ async function resolveDiffArgs(diffInput, workspace, tmp) {
   if (out === null) {
     core.setFailed(
       'Could not compute the diff for `diff` mode. Ensure the compared commits are available ' +
-        '(check out enough history, e.g. `actions/checkout` with `fetch-depth: 0`).'
+        '(check out enough history, e.g. `actions/checkout` with `fetch-depth: 0`). With ' +
+        '`persist-credentials: false` the action cannot fetch a missing commit of a private repository.'
     );
     return null;
   }

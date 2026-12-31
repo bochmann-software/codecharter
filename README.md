@@ -391,9 +391,14 @@ tested:
 
 | Checked-out commit | Range | `fetch-depth` |
 |---|---|---|
-| a merge commit whose second parent is the pull request head (the default of `actions/checkout`) | `HEAD^1..HEAD` | analyze: any (at `1` the first parent is fetched); coverage: `2` or `0` |
+| a merge commit whose second parent is the pull request head (the default of `actions/checkout`) | `HEAD^1..HEAD` | analyze: any (at `1` the first parent is fetched, see below); coverage: `2` or `0` |
 | the pull request head (`ref: ${{ github.event.pull_request.head.sha }}`) | `merge-base..head` | `0`; with less, coverage mode fails and analyze mode diffs the base tip against the head |
 | anything else, or unreadable | none: the step fails and names both commits | |
+
+Where analyze mode fetches a missing commit itself, it uses the credentials that
+`actions/checkout` keeps in the checkout by default. In a private repository with
+`persist-credentials: false` that fetch is refused and the step fails, so check out
+with `fetch-depth: 2` (merge commit) or `0` there.
 
 "Anything else" covers the default branch (what `pull_request_target` checks out
 by default), the base branch, a head or merge commit that is newer than the one
