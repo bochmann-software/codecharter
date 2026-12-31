@@ -255,6 +255,14 @@ inputs:
       the repository root. Defaults to the CLI's own location under the coverage root.
     required: false
     default: ''
+  test-timeout:
+    description: |
+      Coverage mode only. How long one test project may run, in whole seconds from
+      1 to 86400, passed to the CLI as `--test-timeout`. Leave empty for the CLI's
+      default of 1800 (30 minutes). It bounds one test project, not the whole run,
+      and has no effect with `skip-tests: true`. Any other value fails the step.
+    required: false
+    default: ''
   fail-on-threshold:
     description: |
       Coverage mode only. When `false`, coverage below the minimum is reported but

@@ -1188,6 +1188,41 @@ test('coverage mode: run() hands affected-by and fail-on-unmeasured-projects to 
   assert.deepEqual(failures, []);
 });
 
+for (const seconds of ['1', '3600', '86400']) {
+  test(`coverage mode: run() passes test-timeout ${seconds} to the CLI`, async () => {
+    await coverageRunViaRun({ 'INPUT_TEST-TIMEOUT': seconds }, realReport('coverage-affected-no-scope.json'));
+    assert.deepEqual(cliArgs.slice(4), ['--test-timeout', seconds]);
+    assert.deepEqual(failures, []);
+  });
+}
+
+test('coverage mode: run() passes no --test-timeout for an empty test-timeout', async () => {
+  await coverageRunViaRun({ 'INPUT_TEST-TIMEOUT': '' }, realReport('coverage-affected-no-scope.json'));
+  assert.deepEqual(cliArgs.slice(4), []);
+  assert.deepEqual(failures, []);
+});
+
+test('coverage mode: test-timeout with skip-tests is passed on like results-root, without a warning of its own', async () => {
+  await coverageRunViaRun({ 'INPUT_SKIP-TESTS': 'true' }, realReport('coverage-affected-no-scope.json'));
+  const without = [...warnings];
+  warnings = [];
+  await coverageRunViaRun(
+    { 'INPUT_SKIP-TESTS': 'true', 'INPUT_TEST-TIMEOUT': '60' },
+    realReport('coverage-affected-no-scope.json')
+  );
+  assert.deepEqual(cliArgs.slice(4), ['--skip-tests', '--test-timeout', '60']);
+  assert.deepEqual(warnings, without);
+  assert.deepEqual(failures, []);
+});
+
+test('analyze mode: test-timeout is ignored, even an invalid one', async () => {
+  await analyzeRun({ 'INPUT_TEST-TIMEOUT': 'soon' });
+  assert.equal(cliArgs[0], 'analyze');
+  assert.ok(!cliArgs.includes('--test-timeout'));
+  assert.ok(!warnings.some((w) => w.includes('test-timeout')));
+  assert.ok(!failures.some((f) => f.includes('test-timeout')));
+});
+
 test('coverage mode: run() rejects an invalid affected-by before the CLI download', async () => {
   await coverageRunViaRun({ INPUT_DIFF: 'origin/main..HEAD', 'INPUT_AFFECTED-BY': 'yes' }, {});
   assert.equal(cliArgs, null, 'the CLI never ran');
@@ -1336,6 +1371,13 @@ for (const [label, inputs, message] of [
     { 'INPUT_MIN-DIFF-COVERAGE': '100' },
     /^`min-diff-coverage` is set, but `diff` is off/,
   ],
+  ...['0', '86401', '1.5', 'ten', '-5'].map((value) => [
+    `test-timeout ${value}`,
+    { 'INPUT_TEST-TIMEOUT': value },
+    new RegExp(
+      `^Invalid \\x60test-timeout\\x60 "${value.replace('.', '\\.')}": use a whole number of seconds from 1 to 86400\\.$`
+    ),
+  ]),
 ]) {
   test(`coverage mode: ${label} fails before the CLI download`, async () => {
     const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'cg-wiring-cfg-'));

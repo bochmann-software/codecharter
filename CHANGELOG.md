@@ -9,6 +9,9 @@ the latest release in its line.
 
 ### Added
 
+- Coverage mode: the `test-timeout` input sets how long one test project may
+  run, in whole seconds from 1 to 86400, and is passed to the CLI as
+  `--test-timeout`. Left empty, the CLI's default of 1800 applies.
 - Coverage mode with `affected-by: true` (CLI 1.9.0+ and the `coverageScope`
   and `gates` sections of its report): the Test selection block says when the
   selection escalated to every test project, with the CLI's reasons, and warns
