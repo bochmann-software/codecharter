@@ -701,6 +701,123 @@ async function fetchBestEffort(workspace, sha) {
   });
 }
 
+/** The C# and Razor sources the CLI reports findings in. */
+const SOURCE_SUFFIX = /\.(?:cs|razor|cshtml)$/i;
+
+/**
+ * git's line for a binary file whose new side is such a source. The new side
+ * ends the line, quoted or not; a deleted file's new side is /dev/null.
+ */
+const BINARY_SOURCE_LINE = /^Binary files .*\.(?:cs|razor|cshtml)"? differ$/i;
+
+/** More context than any file has lines, so a `--text` section shows the whole new file. */
+const WHOLE_FILE_CONTEXT = '--unified=1000000000';
+
+/** Well below the longest command line Windows takes. */
+const MAX_PATHSPEC_CHARS = 16000;
+
+/** Runs a silent git command and returns its exit code and its output as raw bytes. */
+async function gitBytes(args) {
+  const chunks = [];
+  const code = await exec.exec('git', args, {
+    ignoreReturnCode: true,
+    silent: true,
+    listeners: {
+      stdout: (d) => {
+        chunks.push(d);
+      },
+    },
+  });
+  return { code, bytes: Buffer.concat(chunks) };
+}
+
+/** Splits a patch before every `diff --git` line; the parts joined are the patch. */
+function patchSections(patch) {
+  return patch.split(/(?<=\n)(?=diff --git )/);
+}
+
+function sectionHeader(section) {
+  return section.slice(0, section.indexOf('\n'));
+}
+
+function isBinarySourceSection(section) {
+  return section.split('\n').some((line) => BINARY_SOURCE_LINE.test(line));
+}
+
+/**
+ * Whether a `--text` section shows lines the CLI can number. A NUL on the new
+ * side means UTF-16 or UTF-32: git ends a line at every LF byte, which can sit
+ * inside a character there, so such a file stays binary.
+ */
+function isReadableTextSection(section) {
+  return !section
+    .split('\n')
+    .some((line) => line.startsWith('Binary files ') || (/^[+ ]/.test(line) && line.includes('\0')));
+}
+
+/**
+ * The pathspecs naming the binary source files of a `git diff --numstat -z`
+ * output, from the repository root and literally, in batches that fit a command
+ * line. A rename keeps both paths in one batch, so git pairs them again.
+ */
+function binarySourceBatches(numstat) {
+  const fields = numstat.split('\0');
+  const batches = [];
+  let length = Infinity;
+  // The output ends with a NUL, so the last field is empty.
+  for (let i = 0; i < fields.length - 1; i++) {
+    const [added, deleted, ...name] = fields[i].split('\t');
+    let paths = [name.join('\t')];
+    // A rename has no name in its record: the old and the new path follow it.
+    if (paths[0] === '') {
+      paths = [fields[i + 1], fields[i + 2]];
+      i += 2;
+    }
+    if (added !== '-' || deleted !== '-' || !SOURCE_SUFFIX.test(paths.at(-1))) continue;
+    const pathspecs = paths.map((p) => `:(top,literal)${p}`);
+    // Two quotes and a space per argument.
+    const size = pathspecs.reduce((sum, p) => sum + p.length + 3, 0);
+    if (length + size > MAX_PATHSPEC_CHARS) {
+      batches.push([]);
+      length = 0;
+    }
+    batches.at(-1).push(...pathspecs);
+    length += size;
+  }
+  return batches;
+}
+
+/**
+ * git prints only "Binary files differ" for a source file that an attribute
+ * (`*.Designer.cs -diff`) or its content makes binary, which hides the changed
+ * lines from the CLI. Such files, and only those, are diffed again with
+ * `--text`, and their sections replaced, as the CLI does for its own
+ * `--git-ref`. Returns the patch, or null when a git command failed.
+ */
+async function withBinarySourcesAsText(patch, workspace, range) {
+  const sections = patchSections(patch);
+  if (!sections.some(isBinarySourceSection)) return patch;
+
+  const numstat = await gitBytes(['-C', workspace, 'diff', '--numstat', '-z', ...range]);
+  if (numstat.code !== 0) return null;
+
+  // By header line. A type change prints a deletion and then a new file under
+  // one header; the new file, which comes last, is the one that counts.
+  const textSections = new Map();
+  for (const pathspecs of binarySourceBatches(numstat.bytes.toString('utf8'))) {
+    const args = ['-C', workspace, 'diff', '--text', WHOLE_FILE_CONTEXT, ...range, '--', ...pathspecs];
+    const text = await gitBytes(args);
+    if (text.code !== 0) return null;
+    for (const section of patchSections(text.bytes.toString('latin1'))) {
+      textSections.set(sectionHeader(section), isReadableTextSection(section) ? section : '');
+    }
+  }
+
+  return sections
+    .map((section) => (isBinarySourceSection(section) && textSections.get(sectionHeader(section))) || section)
+    .join('');
+}
+
 /**
  * Resolves the `diff` input into CLI arguments that scope the analysis to
  * changed lines. The single input is interpreted by value:
@@ -712,29 +829,31 @@ async function fetchBestEffort(workspace, sha) {
  *   - a value with '..'   -> treated as a git ref range (e.g. main..HEAD).
  * The diff is always computed on the runner (git is available, ownership is
  * correct) and passed to the CLI via `--diff`, so it does not depend on the
- * CLI's working directory. Returns an args array, or null when the input is
- * invalid or the diff could not be computed (a failure is already reported).
+ * CLI's working directory. Changed source files that git shows as binary are
+ * included as text (see withBinarySourcesAsText). Returns an args array, or
+ * null when the input is invalid or the diff could not be computed (a failure
+ * is already reported).
  */
 async function resolveDiffArgs(diffInput, workspace, tmp) {
   const value = (diffInput || '').trim();
   const lower = value.toLowerCase();
   if (!value || lower === 'false') return [];
 
-  const gitDiffArgs = ['-C', workspace, 'diff', '--unified=0'];
+  let range; // the revision arguments of every `git diff` below
 
   // Reserved keywords are matched before any file/range interpretation, so a
   // file literally named "true"/"false" cannot hijack the mode.
   if (lower === 'true') {
-    const range = await resolveEventRange(workspace);
-    if (range.failed) {
-      core.setFailed(range.failed);
+    const eventRange = await resolveEventRange(workspace);
+    if (eventRange.failed) {
+      core.setFailed(eventRange.failed);
       return null;
     }
-    if (range.skipped) {
-      core.warning(`\`diff: true\` did not scope this run: ${range.skipped}. Analyzing the whole solution.`);
+    if (eventRange.skipped) {
+      core.warning(`\`diff: true\` did not scope this run: ${eventRange.skipped}. Analyzing the whole solution.`);
       return [];
     }
-    gitDiffArgs.push(range.base, range.head);
+    range = [eventRange.base, eventRange.head];
   } else {
     // An explicit value: a diff file path wins over a range interpretation, so a
     // path that contains '..' still resolves as a file rather than a git range.
@@ -743,7 +862,7 @@ async function resolveDiffArgs(diffInput, workspace, tmp) {
       return ['--diff', asWorkspace];
     }
     if (value.includes('..')) {
-      gitDiffArgs.push(value);
+      range = [value];
     } else {
       core.setFailed(
         `Invalid \`diff\` input "${value}". Use 'true'/'false', a git ref range (e.g. main..HEAD), ` +
@@ -753,18 +872,11 @@ async function resolveDiffArgs(diffInput, workspace, tmp) {
     }
   }
 
-  let out = '';
   // silent: capture the diff without echoing it (it can be large) to the log.
-  const code = await exec.exec('git', gitDiffArgs, {
-    ignoreReturnCode: true,
-    silent: true,
-    listeners: {
-      stdout: (d) => {
-        out += d.toString();
-      },
-    },
-  });
-  if (code !== 0) {
+  const diff = await gitBytes(['-C', workspace, 'diff', '--unified=0', ...range]);
+  // latin1 maps every byte to one character, so the file gets git's bytes.
+  const out = diff.code === 0 ? await withBinarySourcesAsText(diff.bytes.toString('latin1'), workspace, range) : null;
+  if (out === null) {
     core.setFailed(
       'Could not compute the diff for `diff` mode. Ensure the compared commits are available ' +
         '(check out enough history, e.g. `actions/checkout` with `fetch-depth: 0`).'
@@ -773,7 +885,7 @@ async function resolveDiffArgs(diffInput, workspace, tmp) {
   }
 
   const diffFile = path.join(tmp, 'codecharter.diff');
-  fs.writeFileSync(diffFile, out);
+  fs.writeFileSync(diffFile, out, 'latin1');
   if (!out.trim()) {
     core.warning('The resolved diff is empty; in diff mode that means nothing is analyzed.');
   }
