@@ -74,7 +74,7 @@ jobs:
 | `fail-on-unmeasured-projects` | no | `false` | Coverage mode only. Pass `--fail-on-unmeasured-projects`: changed production projects that no test project references fail the gate. Needs `diff`, same validation as `affected-by`, including the `true`/`false` check. Requires CLI 1.8.0+; the action does not check the CLI version, so an older CLI fails with its own unknown-option error |
 | `skip-tests` | no | `false` | Coverage mode only. Analyze the coverage files already present under the results root instead of running the tests |
 | `results-root` | no | `''` (CLI default) | Coverage mode only. Directory for test and coverage artifacts |
-| `test-timeout` | no | `''` (CLI default, 1800) | Coverage mode only. How long one test project may run, in whole seconds from 1 to 86400 (`--test-timeout`). Any other value fails the step. No effect with `skip-tests` |
+| `test-timeout` | no | `''` (CLI default, 1800) | Coverage mode only. How long one test project may run, in whole seconds from 1 to 86400 (`--test-timeout`). Any other value fails the step. No effect with `skip-tests`. Requires CLI 1.4.5+ |
 | `fail-on-threshold` | no | `true` | Coverage mode only. Set `false` to report coverage below the minimum without failing the step (with `diff`, the changed-lines minimum). Failing tests, missing data and config errors still fail |
 | `coverage-report` | no | `''` | Coverage mode only. Path to write the JSON coverage report to, for later steps to upload or post-process |
 
