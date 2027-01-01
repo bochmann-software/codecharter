@@ -7,29 +7,57 @@ the latest release in its line.
 
 ## [Unreleased]
 
+## [1.13.0] - 2027-01-01
+
+**Check before you upgrade**, because `@v1` picks this version up by itself. To
+stay on the previous behaviour, pin `bochmann-software/codecharter@v1.12.1`.
+
+- A coverage run without a verdict (exit code 2 or 3, or a `noDataReason` from
+  CLI 1.9.0+) sets `coverage-met`, `coverage-percent`, `diff-coverage-met` and
+  `diff-coverage-percent` to empty instead of a number, `"true"` or `"false"`.
+  This applies to CLI 1.8.x as well. Test for `coverage-met != 'true'` rather
+  than `coverage-met == 'false'`.
+- Coverage mode: `affected-by` and `fail-on-unmeasured-projects` accept only
+  `true`, `false` or empty. Any other value, such as `yes`, fails the step.
+- Coverage mode: an `affected-by` run no longer updates the coverage badge; only
+  unfiltered runs do.
+- With `diff: true` on a pull request, the changed lines now follow the
+  checked-out commit, so results can differ. The step fails when that commit is
+  neither the pull request head nor its merge commit, for example under
+  `pull_request_target` with the default checkout or after an earlier step
+  committed.
+- Analyze mode with `diff`: changed C# and Razor files that git shows as binary
+  are now checked, so new findings can fail the run.
+
+Entries marked CLI 1.9.0+ take effect once that CLI is released. The action
+works with CLI 1.8.x, which writes neither `gates`, `coverageScope` nor
+`noDataReason` to its report.
+
 ### Added
 
 - Coverage mode: the `test-timeout` input sets how long one test project may
   run, in whole seconds from 1 to 86400, and is passed to the CLI as
-  `--test-timeout`. Left empty, the CLI's default of 1800 applies.
+  `--test-timeout`. Left empty, the CLI's default of 1800 applies. Any other
+  value fails the step before the CLI download. Needs CLI 1.4.5 or newer.
 - Coverage mode with `affected-by: true` (CLI 1.9.0+ and the `coverageScope`
   and `gates` sections of its report): the Test selection block says when the
   selection escalated to every test project, with the CLI's reasons, and warns
   about affected projects that no test project measured
   (`gates.selection.unmeasuredProjects`).
-- Coverage mode: a run without data (exit code 3) names the CLI's
-  `summary.noDataReason` in the summary, the check title and the failure message:
-  no coverage files, a failed test project, a failed completeness check, or no
-  measurable lines.
+- Coverage mode (CLI 1.9.0+): a run without data (exit code 3) names the CLI's
+  `summary.noDataReason` in the summary, the check title and the failure
+  message: no coverage files, a failed test project, a failed completeness
+  check, or no measurable lines.
 - Coverage mode with `affected-by: true`: the summary and the pull request
   comment gain a **Test selection** block naming how many test projects ran
   and, when the CLI's JSON report carries `coverageScope`, which ones were
   skipped and the changed file a failed completeness check found without
   coverage data (also named in the failure message). The overall percent is
   labelled as coverage of the affected selection instead of the whole solution.
-- Coverage mode: when the CLI fails the run on the overall coverage of the
-  selection although the changed lines met their minimum, the check title,
-  footer and failure message name that gate instead of the changed-lines one.
+- Coverage mode (CLI 1.9.0+): when the CLI fails the run on the overall coverage
+  of the selection although the changed lines met their minimum, the check
+  title, footer and failure message name that gate instead of the changed-lines
+  one.
 - README: a pull request and push workflow that narrows pull requests with
   `affected-by` and keeps full runs on pushes.
 - Coverage mode with `affected-by: true` (CLI 1.9.0+): both gates of the run,
@@ -42,23 +70,26 @@ the latest release in its line.
 
 - Coverage mode: a run without a verdict (the CLI wrote a `noDataReason`, or
   exited with code 2 or 3) now sets `coverage-percent`, `coverage-met`,
-  `diff-coverage-percent` and `diff-coverage-met` to empty, instead of a
-  number or `"false"`. Empty means no verdict and is distinct from `"false"`.
+  `diff-coverage-percent` and `diff-coverage-met` to empty, instead of a number,
+  `"true"` or `"false"`. Empty means no verdict and is distinct from `"false"`.
   This also applies to reports of CLI 1.8.x. A workflow that checks
   `coverage-met == 'false'` (for example after `continue-on-error`) should also
   handle `coverage-met == ''`. Such a run sends no coverage badge. A run with a
   `noDataReason`, a null percent or exit code 3 also shows the no-data card in
   its summary and pull request comment.
-- Coverage mode: an incomplete run (exit code 2) with a `noDataReason` names the
-  reason in the check title and the failure message; paths outside the
-  workspace are shown as the CLI wrote them, and the workspace root as `.`;
-  escalation reasons are capped like the other lists; a plain `diff` run
-  without a `gates` section reads exit code 1 as the changed-lines gate.
-- Coverage mode: the verdicts come from the report's `gates` section and
-  `summary.hasMetTotalThreshold`, never from the summary percent. A percent the
-  report carries as null, such as a changed-lines gate over zero measured lines,
-  renders as `–` instead of `unknown`, 0 % or 100 %. Only exit code 1 fails a
-  gate; exit codes 2 and 3 are reported as before, whatever the gates section says.
+- Coverage mode (CLI 1.9.0+): an incomplete run (exit code 2) with a
+  `noDataReason` names the reason in the check title and the failure message;
+  escalation reasons are capped like the other lists.
+- Coverage mode: a plain `diff` run without a `gates` section reads exit code 1
+  as the changed-lines gate.
+- Both modes: a path outside the workspace is shown as the CLI wrote it, and the
+  workspace root as `.`.
+- Coverage mode (CLI 1.9.0+): the verdicts come from the report's `gates`
+  section and `summary.hasMetTotalThreshold`, never from the summary percent.
+  With CLI 1.8.x they are worked out as before. A percent the report carries as
+  null, such as a changed-lines gate over zero measured lines, renders as `–`
+  instead of `unknown`, 0 % or 100 %. Only exit code 1 fails a gate; exit codes
+  2 and 3 are reported as before, whatever the gates section says.
 - Coverage mode: a run narrowed by `affected-by` no longer sends or updates the
   coverage badge; the badge comes only from unfiltered runs. The job summary and
   the pull request comment say so in one line when `badge: true` is set.
@@ -72,10 +103,13 @@ the latest release in its line.
 
 ### Fixed
 
-- Diff mode: changed C# and Razor files that git shows as binary, for example
-  through `*.Designer.cs -diff` in `.gitattributes`, are now checked line by
-  line instead of making CLI 1.9.0 end the run as inconclusive. UTF-16 files
-  stay unreadable for git and are still reported that way.
+- Analyze mode with `diff`: changed C# and Razor files that git shows as binary,
+  for example through `*.Designer.cs -diff` in `.gitattributes`, are now checked
+  line by line. **Behaviour change:** with CLI 1.8.x their changed lines were
+  silently not checked, so a run that passed before can now report findings on
+  them and fail; CLI 1.9.0 would have ended such a run as inconclusive. UTF-16
+  files stay unreadable for git: CLI 1.9.0 reports them, CLI 1.8.x still skips
+  them.
 - `diff: true` on a pull request, both modes: with the default checkout of
   `actions/checkout` (the merge commit) the range was `merge-base..head`, so the
   line numbers came from the pull request head while the analysed and tested
@@ -95,11 +129,12 @@ the latest release in its line.
   checkout of a newer head than the run was started for, a commit made on top of
   the checkout by an earlier step, and a `closed` run after a squash or rebase
   merge. These runs compared line numbers with files they did not belong to.
-- Coverage mode on a merge commit needs `fetch-depth: 2` (or `0`) and fails
-  before any test runs without it. Analyze mode works at the default
-  `fetch-depth: 1`: it fetches the first parent and diffs it against `HEAD`. In a
-  private repository that needs the credentials `actions/checkout` keeps by
-  default; with `persist-credentials: false` use `fetch-depth: 2` or `0`.
+- Coverage mode with `diff: true` on a merge commit needs `fetch-depth: 2` (or
+  `0`) and fails before any test runs without it. Analyze mode works at the
+  default `fetch-depth: 1`: it fetches the first parent and diffs it against
+  `HEAD`. In a private repository that needs the credentials `actions/checkout`
+  keeps by default; with `persist-credentials: false` use `fetch-depth: 2` or
+  `0`.
 
 ## [1.12.1] - 2026-12-30
 
@@ -421,8 +456,9 @@ the latest release in its line.
 See the [GitHub Releases](https://github.com/bochmann-software/codeguard/releases)
 page for the history of the `1.6.x` and earlier lines.
 
-[Unreleased]: https://github.com/bochmann-software/codeguard/compare/v1.12.1...HEAD
-[1.12.1]: https://github.com/bochmann-software/codeguard/compare/v1.12.0...v1.12.1
+[Unreleased]: https://github.com/bochmann-software/codecharter/compare/v1.13.0...HEAD
+[1.13.0]: https://github.com/bochmann-software/codecharter/compare/v1.12.1...v1.13.0
+[1.12.1]: https://github.com/bochmann-software/codecharter/compare/v1.12.0...v1.12.1
 [1.12.0]: https://github.com/bochmann-software/codeguard/compare/v1.11.0...v1.12.0
 [1.11.0]: https://github.com/bochmann-software/codeguard/compare/v1.10.0...v1.11.0
 [1.10.0]: https://github.com/bochmann-software/codeguard/compare/v1.9.2...v1.10.0
